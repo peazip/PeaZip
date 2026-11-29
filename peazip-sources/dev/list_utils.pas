@@ -1781,12 +1781,18 @@ s:=StringReplace(s,' '+DirectorySeparator,'_'+DirectorySeparator,[rfReplaceAll])
 end;
 
 function sanitizenamestr(var s:ansistring):integer;
+var
+   prev:ansistring;
 begin
 result:=-1;
 if s='' then begin result:=0; exit; end;
-s:=StringReplace(s,'../','', [rfReplaceAll]);
-s:=StringReplace(s,'..\','', [rfReplaceAll]);
-s:=StringReplace(s,'..'+DirectorySeparator,'', [rfReplaceAll]);
+//a single StringReplace pass can be bypassed by nested patterns (e.g. '......///' collapses to '../'), repeat until the string is stable
+repeat
+   prev:=s;
+   s:=StringReplace(s,'../','', [rfReplaceAll]);
+   s:=StringReplace(s,'..\','', [rfReplaceAll]);
+   s:=StringReplace(s,'..'+DirectorySeparator,'', [rfReplaceAll]);
+until s=prev;
 {s:=StringReplace(s,'./','', [rfReplaceAll]);
 s:=StringReplace(s,'.\','', [rfReplaceAll]);
 s:=StringReplace(s,'.'+DirectorySeparator,'', [rfReplaceAll]);}
