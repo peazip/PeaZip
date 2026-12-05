@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Japanese - 日本語
-11.4
+11.5
 Translated by: taka
 Last rev. by: Umoxfo
 Last rev.: 2022-04-15
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: 最高圧縮, 7z形式 ウルトラレベル
 txt_5_3_profileadvanced: 高圧縮, 7z形式
 txt_5_3_profilenormal: 通常圧縮, ZIP形式（多くの解凍ソフトと互換）
 txt_5_3_profileveryfast: 高速圧縮, ZIP形式 高速（多くの解凍ソフトと互換）
-txt_5_3_profilepassword: パスワードによる保護, 7z形式
+txt_5_3_profilepassword: パスワードによる保護,
 txt_5_3_profile10mb: 25MB未満で出力する, メールの添付ファイル制限向け
 txt_5_3_profilesfx: 自己解凍形式, 解凍ソフトウェア不要
 txt_5_3_cml: システムのコンテキストメニューの言語

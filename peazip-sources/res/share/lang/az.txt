@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Azerbaijani
-11.4
+11.5
 Translated by: khanhkhanhlele
 Last rev. by: khanhkhanhlele
 Last rev.: 20251103
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Həddindən artıq sıxılma, 7Z ultra
 txt_5_3_profileadvanced: Yüksək sıxılma, 7Z
 txt_5_3_profilenormal: Orta sıxılma, ZIP (əksər çıxarıcılara uyğundur)
 txt_5_3_profileveryfast: Sürətli sıxılma, sürətli ZIP (əksər çıxarıcılara uyğundur)
-txt_5_3_profilepassword: Parolla qoruyun, 7Z formatı
+txt_5_3_profilepassword: Parolla qoruyun,
 txt_5_3_profile10mb: Poçt qoşma məhdudiyyətləri üçün çıxışı 25 MB-dan aşağı saxlayın
 txt_5_3_profilesfx: Avtomatik çıxarma, alıcının çıxarış proqramına ehtiyacı olmayacaq
 txt_5_3_cml: Sistem kontekst menyusu dili

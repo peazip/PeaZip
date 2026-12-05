@@ -1,12 +1,16 @@
 === PeaZip language file ===
 Български / Bulgarian
-11.4
+11.5
 Превод: Любомир Симеонов
 Корекция: Живко Жеков
 Последна корекция: 20261003
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Ниво на компресия
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Максимална компресия, формат 7Z у
 txt_5_3_profileadvanced: Усъвършенствана компресия, формат 7Z
 txt_5_3_profilenormal: Стандартна ZIP компресия, съвместима с повечето декомпресори
 txt_5_3_profileveryfast: Бърза ZIP компресия, препоръчителна за обемни мултимедийни файлове
-txt_5_3_profilepassword: Защита с парола, формат 7Z
+txt_5_3_profilepassword: Защита с парола,
 txt_5_3_profile10mb: Ограничаване на размера до 25 MБ (за прикачване към ел. поща)
 txt_5_3_profilesfx: Саморазархивиращ се архив, получателят няма нужда от допълнителен софтуер
 txt_5_3_cml: Език на контекстното меню

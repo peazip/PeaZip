@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Italian - Italiano
-11.4
+11.5
 Tradotto da: Giorgio Tani
 Ultima rev. di: Giorgio Tani
 Ultima rev.: 20260114
 
 === PeaZip text group ===
 
+txt_11_5_dest: La destinazione sembra contenere redirezioni fuori dal percorso stabilito. Procedere comunque? "No" per salvare i dati in una nuova cartella.
+txt_11_5_mc: Controllo forzato dei metacaratteri nei comandi
+txt_11_5_sh: Gruppi barra laterale
+txt_11_5_st: Opzioni standard
 txt_11_4_maxsize: L'input supera la dimensione massima supportata
 txt_11_4_mc: Lo script conterrà metacaratteri potenzialmente rischiosi (es. concatenzazione di comandi, espansione variabili), procedere comunque?
 txt_11_3_cr: Rapporto di Compressione
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Compressione estrema, 7Z ultra
 txt_5_3_profileadvanced: Compressione alta, 7Z
 txt_5_3_profilenormal: Compressione media, ZIP (compatibile con la maggior parte dei software)
 txt_5_3_profileveryfast: Compressione veloce, ZIP veloce (compatibile con la maggior parte dei software)
-txt_5_3_profilepassword: Proteggi con password, formato 7Z
+txt_5_3_profilepassword: Proteggi con password, 
 txt_5_3_profile10mb: Mantieni l'output sotto i 25 MB, raccomandato per allegati mail
 txt_5_3_profilesfx: Auto estraente, il destinatario non necessiterà di un software di estrazione
 txt_5_3_cml: Lingua del menu contestuale di sistema
@@ -793,7 +797,7 @@ txt_about: Informazioni
 txt_action: Azione
 txt_action_hint: Azione su apertura o anteprima con l'applicazione associata
 txt_add: Aggiungi
-txt_add_existing_archive: aggiungi (se l'archivio esiste)
+txt_add_existing_archive: Aggiungi (se l'archivio esiste)
 txt_add_archive: Aggiungi archivio
 txt_add_files: Aggiungi file
 txt_add_folder: Aggiungi cartella
@@ -1067,7 +1071,7 @@ txt_list_na: n/a
 txt_name: Nome
 txt_naming: Nomi
 txt_unit_remote: Unità di rete
-txt_newarchive: nuovo archivio
+txt_newarchive: Nuovo archivio
 txt_cnewfolder: Nuova cartella
 txt_news: Notizie
 txt_no: No
@@ -1258,7 +1262,7 @@ txt_units: unità
 txt_unit_unknown: Unità di tipo sconosciuto
 txt_un7z_pw_untested: Non verificato
 txt_up: Su
-txt_update: aggiorna (se l'archivio esiste)
+txt_update: Aggiorna (se l'archivio esiste)
 txt_type_description_upx: UPX: compressione di eseguibili
 txt_advfilters: Usa filtri avanzati
 txt_openfiles_hint: Usare questa opzione per archiviare file aperti in scrittura da altre applicazioni (utile per lavori di backup)

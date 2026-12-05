@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Татарча
-11.4
+11.5
 Translated by: ArDee (соңгы яңарту ArDee)nevaruri@gmail.com
 Last rev. by: ArDee
 Last rev.: 18.09.2026
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Максималь кысу, 7z форматы үтә
 txt_5_3_profileadvanced: Көчле кысу, 7z форматы
 txt_5_3_profilenormal: Гадәти кысу, ZIP (күпчелек архив ачу программалары белән яраклаша)
 txt_5_3_profileveryfast: Тиз кысу, ZIP (зур мультимедия файллары өчен тәкъдим ителә)
-txt_5_3_profilepassword: Серсүз белән якларга, 7z форматы
+txt_5_3_profilepassword: Серсүз белән якларга,
 txt_5_3_profile10mb: Архивның күләме 25 МБ дан кимрәк (е-майл аша җибәрү өчен)
 txt_5_3_profilesfx: Алучыдан махсус тәэминат булуны таләп итми торган үз-үзен чыгара торган архив
 txt_5_3_cml: Системаның контекстлы меню теле

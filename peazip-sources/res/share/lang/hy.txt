@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Armenian - Հայերեն
-11.4
+11.5
 Translated by: Հրանտ Հակոբյան
 Last rev. by: Հրանտ Հակոբյան
 Last rev.: 20251010
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Ծայրահեղ սեղմում, 7Z ուլտրա
 txt_5_3_profileadvanced: Բարձր սեղմում, 7Z
 txt_5_3_profilenormal: Միջին սեղմում, ZIP (համատեղելի է շատ արտահանիչների հետ)
 txt_5_3_profileveryfast: Արագ սեղմում, ZIP արագ (համատեղելի է շատ արտահանիչների հետ)
-txt_5_3_profilepassword: Պաշտպանել գաղտնաբառով, 7Z ձեւաչափ
+txt_5_3_profilepassword: Պաշտպանել գաղտնաբառով,
 txt_5_3_profile10mb: Արտածել ելքը 25 ՄԲ-ից ցածր, էլփոստի կցորդների սահմանափակումների համար
 txt_5_3_profilesfx: Ինքնաբացվող, ստացողը չի պահանջի արտահանման ծրագիր
 txt_5_3_cml: Համակարգի համատեքստային ընտրացանկի լեզու

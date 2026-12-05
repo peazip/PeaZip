@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Česky
-11.4
+11.5
 Translated by: José Sabata
 Last rev. by: José Sabata
 Last rev.: 20251030
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Nejvyšší komprese, formát 7Z Ultra level
 txt_5_3_profileadvanced: Pokročilá komprese, formát 7Z
 txt_5_3_profilenormal: Normální ZIP komprese, kompatibilní s většinou programů pro rozbalení
 txt_5_3_profileveryfast: Velmi rychlá ZIP komprese, doporučeno pro velké multimediální soubory
-txt_5_3_profilepassword: Chránit heslem, formát 7Z
+txt_5_3_profilepassword: Chránit heslem,
 txt_5_3_profile10mb: Omezit výtup na 25MB kvůli velikosti přílohy e-mailu
 txt_5_3_profilesfx: Samorozbalovací archiv, příjemce nepotřebuje žádný program na rozbalení
 txt_5_3_cml: Jazyk kontextového menu

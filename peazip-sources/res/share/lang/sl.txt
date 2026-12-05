@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Slovenski jezik
-11.4
+11.5
 Prevod         : Jadran Rudec, jrudec@gmail.com
 Zadnja revizija: Jadran Rudec 
 Zadnja revizija: 20240211
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Najboljše stiskanje. 7Z format Ultra stopnja
 txt_5_3_profileadvanced: Napredno stiskanje. 7Z format
 txt_5_3_profilenormal: Običajno ZIP stiskanje. Združljivo z večino razširjevalcev
 txt_5_3_profileveryfast: Zelo hitro ZIP stiskanje. Priporočeno za velike večpredstavnostne datoteke
-txt_5_3_profilepassword: Zaščiti z geslom, 7Z format
+txt_5_3_profilepassword: Zaščiti z geslom,
 txt_5_3_profile10mb: Ohrani izhod pod 25 MB. Za omejitve prilog elektronske pošte
 txt_5_3_profilesfx: Samodejno razširjanje. Prejemnik ne bo potreboval programa za razširjanje
 txt_5_3_cml: Jezik sistemskega priročnega menija

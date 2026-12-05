@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Swahili
-11.4
+11.5
 Translated by: khanhkhanhlele
 Last rev. by: khanhkhanhlele
 Last rev.: 20251103
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Mfinyazo wa hali ya juu, 7Z Ultra
 txt_5_3_profileadvanced: Mfinyazo wa juu, 7Z
 txt_5_3_profilenormal: Mfinyazo wa wastani, ZIP (inayoendana na vichimbaji vingi)
 txt_5_3_profileveryfast: Mfinyazo wa haraka, ZIP haraka (sambamba na vichimbaji vingi)
-txt_5_3_profilepassword: Linda kwa nenosiri, umbizo la 7Z
+txt_5_3_profilepassword: Linda kwa nenosiri,
 txt_5_3_profile10mb: Weka pato chini ya MB 25, kwa vikwazo vya viambatisho vya barua
 txt_5_3_profilesfx: Kuchimba kiotomatiki, mpokeaji hatahitaji programu ya uchimbaji
 txt_5_3_cml: Lugha ya menyu ya muktadha wa mfumo

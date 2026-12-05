@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Finnish
-11.4
+11.5
 Translated by: Veikko M.
 Last rev. by: Giorgio Tani
 Last rev.: 20251030
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Paras pakkaus, 7Z formaatti Ultra taso
 txt_5_3_profileadvanced: Kehittynyt pakkaus, 7Z formaatti
 txt_5_3_profilenormal: Normaali ZIP pakkaus, yhteensopiva useimmille pakkausohjelmille
 txt_5_3_profileveryfast: Erittäin nopea ZIP pakkaus, suositellaan suurille multimediatiedostoille
-txt_5_3_profilepassword: 7Z formaatti, salasanalla suojattu
+txt_5_3_profilepassword: Salasanalla suojattu
 txt_5_3_profile10mb: Ulostulo alle 25 megatavua liitetiedostorajoituksen vuoksi
 txt_5_3_profilesfx: Automaattinen purku, vastaanottaja ei tarvitse pakkausohjelmaa
 txt_5_3_cml: Järjestelmäpikavalikon kieli

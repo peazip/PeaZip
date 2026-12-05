@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Chinese (Simplified)
-11.4
+11.5
 Translated by: Aerowolf, Junde Yhi, Dingzhong Chen, yangyangdaji, ddzzkunye, 無情天, 风之暇想, Booskz, gksj
 Last rev. by: gksj
 Last rev.: 20261017
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: 输入大小超过支持的最大值
 txt_11_4_mc: 脚本将包含可能存在危险的元字符（例如命令拼接、变量展开），是否仍要继续？
 txt_11_3_cr: 压缩比
@@ -433,7 +437,7 @@ txt_5_3_profilebest: 极限压缩，7Z ultra
 txt_5_3_profileadvanced: 高压缩率，7Z
 txt_5_3_profilenormal: 中等压缩率，ZIP (兼容大多数解压器)
 txt_5_3_profileveryfast: 快速压缩，ZIP fast (兼容大多数解压器)
-txt_5_3_profilepassword: 使用密码保护，7Z 格式
+txt_5_3_profilepassword: 使用密码保护，
 txt_5_3_profile10mb: 保持输出大小在 25 MB 以下，适用于邮件附件限制
 txt_5_3_profilesfx: 自解压格式，接收者无需安装解压软件
 txt_5_3_cml: 系统右键菜单语言

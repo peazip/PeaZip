@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 - Euskara (Basque)
-11.4
+11.5
 - Itzultzailea: Xabier Aramendi
 - Azken berrikustzailea: Xabier Aramendi
 - Azken berrikuspena: 2018-03-03
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Konpresio hoberena, 7Z heuskarriaren Ultra maila
 txt_5_3_profileadvanced: Konpresio aurreratua, 7Z heuskarria
 txt_5_3_profilenormal: Arrunta ZIP konpresioa, bateragarria ateratzaile gehienekin
 txt_5_3_profileveryfast: Oso azkarra ZIP konpresioa, gomendatua multimedia agiri handientzat
-txt_5_3_profilepassword: Sarhitzez babestuta, 7Z heuskarria
+txt_5_3_profilepassword: Sarhitzez babestuta,
 txt_5_3_profile10mb: Heutsi irteera 25 MB-tik behera, post@ eranspen mugetarako
 txt_5_3_profilesfx: Berez aterapena, edukiontziak ez du aterapen softwarerik behar
 txt_5_3_cml: Sistemako hitzinguru menuaren hizkuntza

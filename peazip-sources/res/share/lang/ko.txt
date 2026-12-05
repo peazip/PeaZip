@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Korean - 한국어
-11.4
+11.5
 번역자: Sleepy, EhangB
 최근 교정: 20261017 by EhangB
 교정 일자: 20110531 by Sleep
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: 입력 크기가 지원되는 최대 크기를 초과합니다
 txt_11_4_mc: 스크립트에는 잠재적으로 위험한 메타 문자(예: 명령 연결, 변수 확장)가 포함되어 있습니다. 계속하시겠습니까?
 txt_11_3_cr: 압축 비율
@@ -433,7 +437,7 @@ txt_5_3_profilebest: 극한적 압축, 7Z 최강
 txt_5_3_profileadvanced: 고급 압축, 7Z
 txt_5_3_profilenormal: 일반 ZIP 압축, 대부분의 추출기와 호환 가능
 txt_5_3_profileveryfast: 매우 빠른 ZIP 압축, 대용량 멀티미디어 파일에 권장
-txt_5_3_profilepassword: 비밀번호로 보호, 7Z 형식
+txt_5_3_profilepassword: 비밀번호로 보호,
 txt_5_3_profile10mb: 출력을 25MB 미만으로 유지, 메일 첨부 제한 경우
 txt_5_3_profilesfx: 자동 추출 아카이브, 압축 해제 소프트웨어 필요 없음
 txt_5_3_cml: 시스템 상황에 맞는 메뉴 언어

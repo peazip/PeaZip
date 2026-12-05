@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Hindi हिन्दी
-11.4
+11.5
 Translated by: user-contributed
 Last rev. by: user-contributed
 Last rev.: 20251103
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: अत्यधिक संपीड़न, 7Z अल्�
 txt_5_3_profileadvanced: उच्च संपीड़न, 7Z
 txt_5_3_profilenormal: मध्यम संपीड़न, ZIP (अधिकांश एक्सट्रैक्टर्स के साथ संगत)
 txt_5_3_profileveryfast: तेज़ संपीड़न, ज़िप तेज़ (अधिकांश एक्सट्रैक्टर्स के साथ संगत)
-txt_5_3_profilepassword: पासवर्ड से सुरक्षित करें, 7Z प्रारूप
+txt_5_3_profilepassword: पासवर्ड से सुरक्षित करें,
 txt_5_3_profile10mb: मेल अनुलग्नक सीमाओं के लिए आउटपुट को 25 MB से कम रखें
 txt_5_3_profilesfx: स्वचालित निष्कर्षण, प्राप्तकर्ता को निष्कर्षण सॉफ़्टवेयर की आवश्यकता नहीं होगी
 txt_5_3_cml: सिस्टम संदर्भ मेनू भाषा

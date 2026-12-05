@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Belarusian-Cyrillic 
-11.4
+11.5
 Translated by: MiHLitvin (mih@mail-me.com, 18PzsMtLSzDqBhvwP7x32KRyS5ydt7xwnv)
 Last rev. by: MiHLitvin
 Last rev.: 03.09.2018
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Найлепшае сьцісканьне, ультра-ў�
 txt_5_3_profileadvanced: Павялічанае сьцісканьне, 7Z-фармат
 txt_5_3_profilenormal: Звычайнае ZIP-сьцісканьне, сумяшчальна з большасьцю вымальнікаў
 txt_5_3_profileveryfast: Хуткае ZIP-сьцісканьне, раіцца для буйных мультымэдыяфайлаў
-txt_5_3_profilepassword: Засьцерагчы паролем, 7Z-фармат
+txt_5_3_profilepassword: Засьцерагчы паролем,
 txt_5_3_profile10mb: Не перавышаць 25 Мб, ліміт для паштовага ўкладаньня
 txt_5_3_profilesfx: Самавыманьне, ня мае патрэбы ў адмысловых вымальніках
 txt_5_3_cml: Мова кантэкстнага мэню

@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Icelandic
-11.4
+11.5
 Translated by: khanhkhanhlele
 Last rev. by: khanhkhanhlele
 Last rev.: 20251103
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Öfgakennd þjöppun, 7Z ultra
 txt_5_3_profileadvanced: Mikil þjöppun, 7Z
 txt_5_3_profilenormal: Miðlungs þjöppun, ZIP (samhæft við flesta útdráttarforrit)
 txt_5_3_profileveryfast: Hraðþjöppun, ZIP hröð (samhæft við flesta útdráttarforrit)
-txt_5_3_profilepassword: Vernda með lykilorði, 7Z snið
+txt_5_3_profilepassword: Vernda með lykilorði,
 txt_5_3_profile10mb: Haltu úttaki undir 25 MB, vegna takmarkana á viðhengjum í tölvupósti
 txt_5_3_profilesfx: Sjálfvirk útdráttur, viðtakandinn þarf ekki útdráttarhugbúnað
 txt_5_3_cml: Tungumál kerfisvalmyndar

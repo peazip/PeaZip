@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Русский
-11.4
+11.5
 Перевод: Rytikov Slava, Dmitry Tsvetkov, xoxmodav, ViktorOn, Aleksandr (Git- @Vertuhai)
 Посл. пров.: ViktorOn
 Посл. ред.: 28.05.2026
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Максимальное сжатие, формат 7Z ул
 txt_5_3_profileadvanced: Сильное сжатие, формат 7Z
 txt_5_3_profilenormal: Обычное сжатие, ZIP (совместимо с большинством распаковщиков)
 txt_5_3_profileveryfast: Быстрое сжатие, ZIP (рекомендуется для больших мультимедийных файлов)
-txt_5_3_profilepassword: Защитить паролем, формат 7Z
+txt_5_3_profilepassword: Защитить паролем,
 txt_5_3_profile10mb: Размер архива менее 25 MБ (для отправки электронной почтой)
 txt_5_3_profilesfx: Самораспаковывающийся архив, не требующий от получателя наличия специального ПО
 txt_5_3_cml: Язык в системном контекстном меню

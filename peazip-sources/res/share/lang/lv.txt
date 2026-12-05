@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Latviski
-11.4
+11.5
 Translated by: Viesturs Eihentals
 Last rev. by: Viesturs Eihentals
 Last rev.: 20251030
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Labākā kompresija, 7Z Ultra level
 txt_5_3_profileadvanced: Advancēta kompresija, 7Z
 txt_5_3_profilenormal: Parasta ZIP kompresija, saderīga ar vairākumu atspiešanas programmām
 txt_5_3_profileveryfast: Ļoti ātra ZIP kompresija, rekomendēta lielām multimediju datnēm
-txt_5_3_profilepassword: Aizsargāt ar paroli, 7Z formāts
+txt_5_3_profilepassword: Aizsargāt ar paroli,
 txt_5_3_profile10mb: Saspiest kā e-pasta pielikumu ( izvadītā faila lielums nepārsniedz 25 MB )
 txt_5_3_profilesfx: Pašizpildes arhīvs, saņēmējam nevajadzēs atspiešanas programmatūra
 txt_5_3_cml: Sistēmas kontekstizvēlnes valoda

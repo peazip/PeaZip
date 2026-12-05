@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Bahasa Indonesia
-11.4
+11.5
 Diterjemahkan oleh: Muhammad Mauli Mubassari, Lieba Natur Brilian
 Terakhir direvisi oleh: Lieba Natur Brilian
 Terakhir direvisi: 18/10/2025
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Kompresi terbaik, tingkatan Ultra format 7Z
 txt_5_3_profileadvanced: Kompresi lanjutan, format 7Z
 txt_5_3_profilenormal: Kompresi ZIP normal, mendukung kebanyakan pengekstrak
 txt_5_3_profileveryfast: Kompresi ZIP sangat cepat, direkomendasikan untuk file multimedia berukuran besar
-txt_5_3_profilepassword: Lindungi dengan kata sandi, format 7Z
+txt_5_3_profilepassword: Lindungi dengan kata sandi,
 txt_5_3_profile10mb: Jaga keluaran dibawah 25 MB, untuk pembatasan untuk lampiran email
 txt_5_3_profilesfx: Mengekstrak otomatis, penerima tidak membutuhkan perangkat lunak untuk mengekstrak
 txt_5_3_cml: Bahasa menu sistem konteks

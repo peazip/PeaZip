@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Français
-11.4
+11.5
 Traduit par: Drake4478
 Dernière version par: Drake4478
 Date du: 17.10.2026
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: La taille de l'entrée dépasse la taille maximale autorisée
 txt_11_4_mc: Le script contiendra des métacaractères potentiellement dangereux (c’est-à-dire concaténation de commandes, expansion de variables), continuer quand même ?
 txt_11_3_cr: Taux de compression
@@ -433,7 +437,7 @@ txt_5__3_profilebest: Meilleure compression, format 7z niveau Ultra
 txt_5_3_profileadvanced: Compression avancée, le format 7z
 txt_5_3_profilenormal: Compression Zip normal, compatible avec la plupart des extracteurs
 txt_5_3_profileveryfast: Compression Zip très rapide, recommandée pour les fichiers multimédias volumineux
-txt_5_3_profilepassword: Protéger par mot de passe, le format 7z
+txt_5_3_profilepassword: Protéger par mot de passe,
 txt_5_3_profile10mb: Garder la sortie moins de 10 Mo, pour les limitations de pièce jointe de courrier
 txt_5_3_profilesfx: Auto extraction, bénéficiaires n'auront pas un logiciel d'extraction
 txt_5_3_cml: Langue du menu contexte système

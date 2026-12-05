@@ -1,12 +1,18 @@
 ﻿=== PeaZip language file ===
 Kabyle / Taqbaylit
-11.3
+11.5
 Translated by: Agurzil
 Last rev. by: Agurzil
 Last rev.: 20261017
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
+txt_11_4_maxsize: Input size exceeds maximum supported size
+txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Assaɣ n usekkussem
 txt_11_3_showcr: Sken asekkussem s talɣa n wassaɣ n usekkussem
 txt_11_2_comp: Isem aneṣli n ufaylu d usiɣzef-is ttwaḥerzen yal tikkelt mi ara ttwasqedcen yimasalen n usekkussem aḥerfi (Brotli, BZip2, GZip, XZ, Zstd...), ala ma tettwaseqdec textiṛt « TAR uqbel », i yettbeddilen isem n ufaylu n tuffɣa.
@@ -431,7 +437,7 @@ txt_5_3_profilebest: Asekkussem imixfiw, 7Z ultra
 txt_5_3_profileadvanced: Asekkussem ɛlayen, 7Z
 txt_5_3_profilenormal: Asekkussem alemmas, ZIP (yemṣada d tuget n yisuffaɣen)
 txt_5_3_profileveryfast: Asekkussem arurad, ZIP arurad (yemṣada d tuget n yisuffaɣen)
-txt_5_3_profilepassword: Ḥrez s wawal uffir, amasal 7Z
+txt_5_3_profilepassword: Ḥrez s wawal uffir,
 txt_5_3_profile10mb: Ḥrez tiddi n tuffɣa ddaw 25 MB, ilmend n tilisa n yimeddayen n yimayl
 txt_5_3_profilesfx: Tussfa tawurmant, aɣerwaḍ ur yesri ara aseɣẓan n tussfa
 txt_5_3_cml: Tutlayt n wumuɣ n usatal n unagraw

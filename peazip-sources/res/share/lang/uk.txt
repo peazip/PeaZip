@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Ukrainian - Українська
-11.4
+11.5
 Переклад: Aleksandr (Git- @Vertuhai), Василь Мельник(GIT = VMelnikV), Решетнюк В.В.(IxI_JOKER_IxI), Міщенко О.С., sasha[at]mishchenko.tk, Пилипчук О.П., pilipchukap[at]rambler[dot]ru, ViktorOn
 Останній раз ред.: Aleksandr (Git- @Vertuhai)
 Останнє ред.: 18.04.2026
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Максимальне стискання, формат 7Z 
 txt_5_3_profileadvanced: Сильне стискання, формат 7Z
 txt_5_3_profilenormal: Звичайне ZIP стискання, сумісне з більшістю пакувальників
 txt_5_3_profileveryfast: Дуже швидке ZIP стискання, рекомендується для великих мультимедійних файлів
-txt_5_3_profilepassword: Захистити паролем, формат 7Z
+txt_5_3_profilepassword: Захистити паролем,
 txt_5_3_profile10mb: Розмір архіву менше 25 МБ (для відправки електронною поштою)
 txt_5_3_profilesfx: Саморозпакувальний архів, що не вимагає від одержувача наявності спеціального ПЗ
 txt_5_3_cml: Мова контекстного меню системи

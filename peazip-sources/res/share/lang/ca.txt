@@ -1,12 +1,16 @@
 ﻿=== PeaZip language file ===
 Català
-11.4
+11.5
 Traduït per: Marc Roca Musach
 Última revisió per: Marc Roca Musach
 Última revisió el: 20230424
 
 === PeaZip text group ===
 
+txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
+txt_11_5_mc: Force checking metacharacters in commands
+txt_11_5_sh: Side bar groups
+txt_11_5_st: Standard options
 txt_11_4_maxsize: Input size exceeds maximum supported size
 txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
 txt_11_3_cr: Compression Ratio
@@ -433,7 +437,7 @@ txt_5_3_profilebest: Compressió extrema, 7Z ultra
 txt_5_3_profileadvanced: Compressió alta, 7Z
 txt_5_3_profilenormal: Compressió mitjana, ZIP (compatible amb la majoria d'extractors)
 txt_5_3_profileveryfast: Compressió ràpida, ZIP ràpid (compatible amb la majoria d'extractors)
-txt_5_3_profilepassword: Protegeix amb contrasenya, format 7Z
+txt_5_3_profilepassword: Protegeix amb contrasenya,
 txt_5_3_profile10mb: Mantén el resultat per sota dels 25 MB, per les limitacions d'enviament
 txt_5_3_profilesfx: Auto-extraïble, el destinatari no necessitarà cap programa d'extracció
 txt_5_3_cml: Idioma del menú contextual del sistema
