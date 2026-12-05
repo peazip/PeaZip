@@ -3,14 +3,14 @@ Français
 11.5
 Translated by: Jean-Michel Coinus
 Last rev. by: Jean-Michel Coinus
-Last rev.: 20261017
+Last rev.: 20261205
 
 === PeaZip text group ===
 
-txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
-txt_11_5_mc: Force checking metacharacters in commands
-txt_11_5_sh: Side bar groups
-txt_11_5_st: Standard options
+txt_11_5_dest: Le chemin de destination semble comporter une ou plusieurs redirections vers des répertoires autres que celui défini. Continuer quand même ? En répondant “Non”, les données seront enregistrées dans un nouveau dossier.
+txt_11_5_mc: Forcer la vérification des méta-caractères dans les commandes
+txt_11_5_sh: Éléments de la barre latérale
+txt_11_5_st: Options communes
 txt_11_4_maxsize: La taille dépasse celle maximale prise en charge
 txt_11_4_mc: Le script contient des méta-caractères potentiellement dangereux (concaténation de commande, substitution de variable). Continuer quand même ?
 txt_11_3_cr: Taux de compression
@@ -120,7 +120,7 @@ txt_9_2_tfaq: Mise à jour des traductions
 txt_9_2_compact: Compact
 txt_9_2_swt: Permuter barre d'onglets/barre d'adresse
 txt_9_2_tos: CGU, confidentialité
-txt_9_2_doc: Consulter la documentation, les bugs…
+txt_9_2_doc: Consulter la documentation, les bogues…
 txt_9_2_updates: Vérifier les mises à jour, exécutables, extensions…
 txt_9_1_7zs: Niveau de syntaxe 7z/p7zip
 txt_9_1_ac: L'interaction avec l'utilisateur est possible pour la conversion d'archives via scripts
