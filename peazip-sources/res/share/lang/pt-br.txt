@@ -7,10 +7,10 @@ Last rev.: 20260114
 
 === PeaZip text group ===
 
-txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
-txt_11_5_mc: Force checking metacharacters in commands
-txt_11_5_sh: Side bar groups
-txt_11_5_st: Standard options
+txt_11_5_dest: O caminho de destino parece conter redirecionamentos fora dos diretórios pretendidos, deseja continuar mesmo assim? "Não" salvará os dados extraídos em uma nova pasta.
+txt_11_5_mc: Forçar a verificação de metacaracteres em comandos
+txt_11_5_sh: Grupos da barra lateral
+txt_11_5_st: Opções padrão
 txt_11_4_maxsize: O tamanho da entrada excede o tamanho máximo suportado
 txt_11_4_mc: O script conterá meta-caracteres potencialmente perigosos (ex.: concatenação de comandos, expansão de variáveis). Deseja prosseguir mesmo assim?
 txt_11_3_cr: Taxa de Compactação
