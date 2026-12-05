@@ -121,7 +121,7 @@
     <value>Lägg till i arkiv</value>
   </data>
   <data name="AddToSeparateArchive" xml:space="preserve">
-    <value>Lägg i separata arkiv</value>
+    <value>Lägg varje objekt i ett separat arkiv</value>
   </data>
   <data name="Add7z" xml:space="preserve">
     <value>Lägg till i 7Z-arkiv</value>
@@ -135,7 +135,7 @@
   <data name="Add7zUltra" xml:space="preserve">
     <value>Arkivera som 7Z, ultra</value>
   </data>
-  <data name="Encrypt7Z" xml:space="preserve">
+  <data name="Encrypt7z" xml:space="preserve">
     <value>Kryptera (7Z)</value>
   </data>
   <data name="AddZip" xml:space="preserve">
@@ -151,7 +151,7 @@
     <value>Arkivera som ZIP, ultra</value>
   </data>
   <data name="AddToZipAndMail" xml:space="preserve">
-    <value>Arkivera som ZIP och skicka som e-post</value>
+    <value>Komprimera till ZIP och skicka med e-post</value>
   </data>
   <data name="AddToSelfExtracting" xml:space="preserve">
     <value>Lägg till i självuppackande arkiv</value>
@@ -160,28 +160,28 @@
     <value>Öppna som arkiv</value>
   </data>
   <data name="BrowsePath" xml:space="preserve">
-    <value>Utforska sökvägen med PeaZip</value>
+    <value>Öppna sökvägen i PeaZip</value>
   </data>
   <data name="SplitFile" xml:space="preserve">
     <value>Dela filen</value>
   </data>
   <data name="Convert" xml:space="preserve">
-    <value>Konvertera</value>
+    <value>Konvertera arkiv</value>
   </data>
   <data name="SecureDelete" xml:space="preserve">
-    <value>Säker filborttagning</value>
+    <value>Radera säkert</value>
   </data>
   <data name="ExtHere" xml:space="preserve">
     <value>Packa upp här</value>
   </data>
   <data name="ExtSmart" xml:space="preserve">
-    <value>Packa upp här (smart)</value>
+    <value>Packa upp här (ny mapp vid behov)</value>
   </data>
   <data name="ExtFolder" xml:space="preserve">
-    <value>Packa upp här (i ny mapp)</value>
+    <value>Packa upp här (i en ny mapp)</value>
   </data>
   <data name="Ext" xml:space="preserve">
-    <value>Packa upp..</value>
+    <value>Packa upp…</value>
   </data>
   <data name="ExtArchive" xml:space="preserve">
     <value>Packa upp arkiv</value>
@@ -190,6 +190,42 @@
     <value>Testa arkiv</value>
   </data>
   <data name="Analyze" xml:space="preserve">
-    <value>CRC, hash och fil verktyg</value>
+    <value>Kontrollsummor, hashvärden och filverktyg</value>
+  </data>
+  <data name="AddBrotli" xml:space="preserve">
+    <value>Komprimera med Brotli</value>
+  </data>
+  <data name="AddBZip2" xml:space="preserve">
+    <value>Komprimera med BZip2</value>
+  </data>
+  <data name="AddGZip" xml:space="preserve">
+    <value>Komprimera med GZip</value>
+  </data>
+  <data name="AddPea" xml:space="preserve">
+    <value>Lägg till i PEA-arkiv</value>
+  </data>
+  <data name="AddTar" xml:space="preserve">
+    <value>Lägg till i TAR-arkiv</value>
+  </data>
+  <data name="AddWim" xml:space="preserve">
+    <value>Lägg till i WIM-arkiv</value>
+  </data>
+  <data name="AddXz" xml:space="preserve">
+    <value>Komprimera med XZ</value>
+  </data>
+  <data name="AddZqap" xml:space="preserve">
+    <value>Lägg till i Zpaq-arkiv</value>
+  </data>
+  <data name="AddZstd" xml:space="preserve">
+    <value>Komprimera med Zstd</value>
+  </data>
+  <data name="ExtDesktop" xml:space="preserve">
+    <value>Packa upp till skrivbordet</value>
+  </data>
+  <data name="ExtDL" xml:space="preserve">
+    <value>Packa upp till Hämtade filer</value>
+  </data>
+  <data name="ExtDoc" xml:space="preserve">
+    <value>Packa upp till Dokument</value>
   </data>
 </root>

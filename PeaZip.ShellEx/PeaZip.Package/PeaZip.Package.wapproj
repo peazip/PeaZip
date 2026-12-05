@@ -95,6 +95,7 @@
   <ItemGroup>
     <None Include="PeaZip.Package_TemporaryKey.pfx" />
     <PRIResource Include="Strings\en\ManifestResources.resw" />
+    <PRIResource Include="Strings\sv\ManifestResources.resw" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\input\**\*" Exclude="..\input\res\portable;..\input\res\share\lang-wincontext\*;..\input\res\share\batch\**">
