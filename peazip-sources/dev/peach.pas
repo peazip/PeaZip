@@ -209,31 +209,47 @@ unit peach; //Main form of PeaZip, organized in file browser, archiving, extract
  1.88     20260708  G.Tani     11.2.0
  1.89     20260924  G.Tani     11.3.0
  1.90     20261013  G.Tani     11.4.0
+ 1.91     20261129  G.Tani     11.5.0
 
 BACKEND
-7z 26.04
-Pea 1.34
+7z/p7zip 26.06
+McMilk 7-Zip ZS 26.05-v1.5.7-R1 codecs and 7zalt for Linux systems
+ improved interoperability with McMilk 7-Zip ZS, added support for additional encryption and key derivation options
+  extra compression and encryption algorithms are available in Advanced archive creation tabs, the dropdown menus hint shows which options are available to vanilla 7z / p7zip
+Brotli 1.2.1
+Pea 1.35
 
 CODE
-Started enabling range check whenever possible preserving performances
-Various fixes
- (Linux) Delete after archiving/extraction option is now correctly set to "Quick delete" by default
- Improved sanitization of input file names in multiple stages of the scripting engine, reducing false positives when metacharacters are employed
-  moved most checks on input file names to warn user, and prevent possible dangerous operations, as early as possible
-  removed use of a full console instance (cmd, bash, ...) for archiving/extraction tasks, and for any task receiving variable input, preserving the text-only "Console" operation mode
+(Linux) Fixed handling of Samba shares file names
+Added option to checking metacharacters use in commands even if not strictly necessary (default off), from Options > Settings > General tab, "Privacy and Security" group
+ this option can add a safety layer against unknow system bugs unexpectedly mishandling metacharacters, and can increase cross-platform interoperability preventing use of problematic characters, but will err on the safe likely preventing legitimate commands in some instances
+Added "Open with helpers" .bat scripts which can be used as aliases for most common PeaZip actions and be added to Windows' "Open with" menu; the scripts are available in (peazip)res\share\batch\Windows and works being copied to PeaZip's executable path
+Added safeguard routine to detect possible traversal path evasion on extraction with "Extract then move to destination" option enabled
+ currently testing is limited to junctions on Windows systems
+ this allows to override and uniform backend-specific behaviors
+ on detection the user can accept to move the data anyway, or to abort the operation
+  in this case extracted data will be saved to a new folder in the output path, as with "Extract to new folder" option but with a random string attached to name for further security
+Range checking fully enabled in application's units
 
 FILE MANAGER
-(Windows) It is now possible to follow .lnk files links in PeaZip file browser with Ctrl+P, or context menu Navigation > "Explore path (PeaZip)"
- The function opens the target directory, or parent directory if the link points to a file, in PeaZip's file browser rather than launching the link as with double click
-Improved auto-refresh of file browser
+(Windows) Added quick links to INetCache\Ie and CrossDevice directories in Filesystem subtree of navigation treeview, to quickly access to the cache of mounted Android devices
+Added archive name (for clarity) to the message asking to sync changes to archive, if files in archive have been edited
+Added option to selectively show/hide navigation side bar groups (Bookmarks, Filesystem, History) to focus on fewer user-selected items
+It is now possible to remove single entries from History, from status bar History view's context menu, to improve usability of History group
+Improved PeaUtils file utilities suite
+ the app is now integrated with the file manager (Crtl+Shift+F12 shortcut key), automatically adds selected items to the input list
+ the app now supports more file tools actions: check MoTW, save checksum/hash to file, search SHA256 online for known matches (Google, Iotti, VirusTotal...)
+Toggling "Use advanced filters" and "Apply advanced filters to archive browser" now automatically refresh browser content
 
 EXTRACTION and ARCHIVING
-Started implementing input size validation for legacy archive formats which can run into errors handling large files
+Added compression preset "Protect with password, PEA" using default .pea format encryption: cascaded AES+Twofish+Serpent in 256 bit EAX mode with scrypt key derivation
+Keyfile filed is now auto-hidden when creating sfx archives
+When a wrong password is provided to open an encrypted item inside an archive, the wrong password is reset and the password prompt is re-issued at following attempts to open encrypted items in the archive until a correct password is provided
 
 INSTALLERS
+Improved macOS service menus, added entries for add to 7Z, ZIP, and Zpaq
 
-
-244 file extensions supported, added .ar Unix archiver
+244 file extensions supported
 
 Translations updated and replaced in the package
 
@@ -420,6 +436,49 @@ while slower ones need wider loops with sleep times to keep CPU usage low while
 expecting output from the backend.
 
 --------------------------------------------------------------------------------
+Mitigation of traversal path evasion on extraction due to existing redirections
+in the target filesystem path
+
+1. On “Extract to new folder”, collision with existing filesystem items is
+prevented by design, each backend is immune to this class of issues. Please note
+PEA format mandatorily enforce this strategy.
+
+2. Without “Extract to new folder” option enabled (default)
+2.1. On direct extraction, with "Extract then move to destination" option
+disabled, the backend is in control of handling possible traversal path evasion
+with possible backend specific safeguards. Each backend can behave differently.
+2.2. On extraction with "Extract then move to destination" option (default)
+possible traversal evasion is tested through a safeguard function before the
+move step, uniforming the behaviour of different extraction backends.
+On detection the user can accept continuing anyway moving to destination, or to
+stop the operation; in this case the output will be moved on a fresh folder in
+output path, with random string added to the name for extra safety (output path
+cannot be trivially forecast), working as in "Extract to new folder" described
+in case 1.
+The safeguard function (test_traversal) is not applied to standard copy / move
+operations, as it is designed to expect as input the temporary extraction root
+directory containing only the items (dirs) to be tested.
+The safeguard function is applied only to archive extraction operations:
+extraction from extraction screen, direct extraction (from context menus,
+scripts etc), copy-paste extraction, and internal drag and drop extraction;
+other (Windows-only) drag and drop extraction cases are excluded as detailed in
+cases 3.
+The safeguard function currently only tests for junctions on Windows systems.
+
+3. On drag and drop extraction:
+3.1. Internal drag and drop (cross-platform) is performed as standard
+extraction, as in cases 1, 2.1, or 2.2 depending on “Extract to new folder” and
+"Extract then move to destination" settings.
+3.2. Custom drag and drop (Windows) does not apply the safeguard test, but apply
+possible backend specific safeguards as it is performed as a direct extraction
+as in case 2.1 (“Extract to new folder” and "Extract then move to destination"
+settings are ignored).
+3.3. Native drag and drop (Windows) does not apply neither safeguard test nor
+possible backend specific safeguards, as by Windows design the move operation is
+handled by the system and the application is not returned the destination path
+to efficiently test possible issues of this class.
+
+--------------------------------------------------------------------------------
 
 (C) Copyright 2006 Giorgio Tani giorgio.tani.software@gmail.com
 Official PeaZip site: see const FIRSTDOM and SECONDDOM in pea_utils unit
@@ -557,7 +616,16 @@ type
    { TFormPeach }
 
    TFormPeach = class(TForm)
+     CheckBoxMetacharacters: TCheckBox;
      mbksp: TMenuItem;
+     mprofilepeaenc: TMenuItem;
+     Separator59: TMenuItem;
+     mhremove: TMenuItem;
+     mshowgroups: TMenuItem;
+     mshowb: TMenuItem;
+     mshowfs: TMenuItem;
+     mshowh: TMenuItem;
+     Separator58: TMenuItem;
      pmdelfromarchive: TMenuItem;
      Separator52: TMenuItem;
      shiftE: TMenuItem;
@@ -3582,6 +3650,7 @@ type
       procedure altF1Execute(Sender: TObject);
       procedure cbcratioClick(Sender: TObject);
       procedure CheckBoxAutoBrowseClick(Sender: TObject);
+      procedure CheckBoxMetacharactersClick(Sender: TObject);
       procedure ctrlalt0Execute(Sender: TObject);
       procedure ctrlalt1Execute(Sender: TObject);
       procedure ctrlalt2Execute(Sender: TObject);
@@ -3792,8 +3861,13 @@ type
       procedure mextto_shpClick(Sender: TObject);
       procedure mextto_yClick(Sender: TObject);
       procedure mextto_videosClick(Sender: TObject);
+      procedure mhremoveClick(Sender: TObject);
       procedure mhrenamef2Click(Sender: TObject);
       procedure mlogClick(Sender: TObject);
+      procedure mprofilepeaencClick(Sender: TObject);
+      procedure mshowbClick(Sender: TObject);
+      procedure mshowfsClick(Sender: TObject);
+      procedure mshowhClick(Sender: TObject);
       procedure pmbatchtestClick(Sender: TObject);
       procedure pmdelfromarchiveClick(Sender: TObject);
       procedure pmextdeskClick(Sender: TObject);
@@ -5861,16 +5935,17 @@ procedure cleandragtmp;
 function cleardir(var st:ansistring; cleardirname,force_skip_ptmpcode:boolean):integer;
 function cleardirsimple(st:ansistring):integer;
 //password and keyfile request
-function ask_pwkeyfile(sfxmode:boolean=false):integer;
+function ask_pwkeyfile:integer;
 procedure hideconfirmation;
 procedure showconfirmation;
 //request input
 function pInputQuery ( const FCaption, FPrompt, Fwarning : ansistring; var UserValue : ansistring; chkb:boolean ) : Boolean;
 //launch command with progress window
 function launch_cl(cl,jobcode,outname:ansistring):integer;
-//get temp work path
+//compose command helper functions
+function notrailingsep(s:ansistring):ansistring;
 procedure getworkpath(var work_path:ansistring; out_param:ansistring);
-//compose command line
+//compose command
 function compose_un7z_cl(var cl,jobcode,outname:ansistring; real_extract:boolean; mode,selection:ansistring):integer;
 function compose_unace_cl(var cl,jobcode,outname:ansistring; real_extract:boolean; mode,selection:ansistring):integer;
 function compose_unarc_cl(var cl,jobcode,outname:ansistring; real_extract:boolean; mode,selection:ansistring):integer;
@@ -5884,7 +5959,7 @@ function compose_unpea_cl(var cl,jobcode,outname:ansistring; mode:ansistring):in
 function compose_uncustom_cl(var cl,jobcode,outname:ansistring; real_extract:boolean):integer;
 function compose_rarspecfun_cl(var cl,jobcode,outname:ansistring; specfun:ansistring):integer;
 procedure check_files(var in_param,cl,oper:ansistring);
-//execute command line
+//execute command
 function execute_cl(cl,mode:ansistring):integer;
 function execute_cl_simple(cl:ansistring):integer;
 procedure execute_cl_process(cl:ansistring);
@@ -5936,7 +6011,9 @@ procedure exit_nosave;
 procedure quickextract(dest,fol,sel:ansistring);
 procedure directextractfromname(var in_param,out_param:ansistring; optype:ansistring; intitems:ansistring);
 //extract then move to destination
-procedure moveafterextract(var outname:ansistring);
+procedure moveafterextract(var outname:ansistring; inname:ansistring);
+//test possible path traversal evasion on extract then move to destination, currently only test junctions on Windows
+function test_traversal(fin,fout:ansistring):integer;
 //optionally remove dir nesting from extracted content
 procedure extraction_checkintermediatedir(var outname:ansistring; optype:ansistring);
 //move zpaq content after extraction
@@ -6071,7 +6148,7 @@ const
   HSHAREPATH    = '';//hardcoded path for other data (non binary, non configuration)
   WS_EX_LAYERED = $80000;
   LWA_ALPHA     = $2;
-  PEAZIPVERSION = '11.4';
+  PEAZIPVERSION = '11.5';
   PEAZIPREVISION= '.0';
   SPECEXTCONST  = '001 bat exe htm html msi r01 z01';
   {$IFDEF MSWINDOWS}
@@ -6176,7 +6253,7 @@ var
    vopt1,vopt1b,vopt1c,vopt7c,vopt12t,vopt19e,vopt19esec,vopt19f,vopt5d3t:ansistring;
    vopt2,vopt3,vopt4,vopt4browse,vopt4b,vopt4c,vopt4d,vopt4e,vopt4f,vopt4g,vopt4h,vopt5b,vopt5c,vopt5d,vopt5dt,vopt5d4,vopt5utc,vopt5d1,vopt5d2,vopt5d3,vopt5e,
    vopt5f,vopt5f1,vopt5g,vopt5dup,vopt5dsh,vopt5gtar,vopt5gtar1,vopt5h,vopt5sw,vopt5ca,vopt6,vopt7,vopt7b,vopt8,vopt9,vopt10,vopt11,vopt12,voptlibre,
-   voptprivacy,vopt13,voptts,vopt15c,vopt15d,vopt15e,vopt15e2,vopt15e3,vopt15e4,vopt15e5,vopt15f,vopt15g,vopt15gg,vopt15h,vopt15i,vopt15i2,vopt17,vopt18,vopt18b,
+   voptprivacy,vopt13,voptts,vopt15c,vopt15d,vopt15e,vopt15e2,vopt15e3,vopt15e4,vopt15e5,vopt15e6,vopt15f,vopt15g,vopt15gg,vopt15h,vopt15i,vopt15i2,vopt17,vopt18,vopt18b,
    vopt19,vopt19b,vopt19c,vopt19csec,vopt19d,vopt20,vopt20b,vopt21,vopt22,vopt22b,vopt22c,vopt23,vopt23b,vopt24,vopt24b,vopt24c,vopt25,valg1,valg2,valg3,valg4,valg5,
    valg6,valg7,valg8,valg9,valg10,valg11,valg12,valg13,valg14,valg15:integer;
 
@@ -6224,7 +6301,7 @@ var
    prev_method,prev_level,method_7z,dmethod_7z,method_zip,dmethod_zip,ptmpcode,ptmpdir,pstmpdir,graphicsfolder,graphicsfolderd,
    archive_content,wincomspec,delimiter,desktop_path,prevpanel,winver,majmin,indir,destdir,
    prev_destdir,local_desktop,home_path,confpath,currentcomp,currentfs,usr_documents,usr_music,usr_videos,usr_pictures,users_root,
-   public_documents,public_home,usr_recent,usr_searches,applebk,usr_libraries,usr_downloads,usr_sendto,
+   public_documents,public_home,usr_recent,usr_searches,applebk,usr_libraries,usr_downloads,usr_sendto,usr_android_usb,usr_android_wireless,
    shared_dropbox,shared_googledrive,shared_onedrive,shared_sharepointwork,shared_yandex,
    usr_name,lastobj,lastobjarch,custedit1,custedit2,custedit3,custedit4,custedit5,
    custedit6,custedit7,custedit8,custedit9,custedit10,custedit11,custedit12,custedit13,
@@ -6266,7 +6343,8 @@ var
    advopword,advoppasses,advopblocksize,noconfdel,specialmoderar,pforceconsole,closeonsingleextract,movetorelativepath,
    forcebrowse,forceconvert,forcelayout,nitems,storecreated,max_cl,temperature,temperatured,contrast,
    contrastd,lsize,ntoolstyle,pperc,dirbeforefiles,decostyle,decostyled,abt,altmenu,seccond,allowvirtual,sizevirtual,virtualopt,
-   curselcount,prevselcount,setsequenceerror,pmode,kflimit,mbaction,maxndirtree,renderinterpolation,poslastobj,docr:integer;
+   curselcount,prevselcount,setsequenceerror,pmode,metacharsmode,kflimit,mbaction,maxndirtree,
+   renderinterpolation,poslastobj,docr,pshowb,pshowfs,pshowhistory,algo_7zenc:integer;
 
    ltime,stime:longint;
 
@@ -6291,7 +6369,6 @@ var
    dragtargetprotect,whenspecialopen,howspecialopen,ptsync,taskpriority,defaultactionst,displayfoldercontent,filterbrowser,
    immediate_execution,defaultarchiveaction,showsearchbar,tar_atomic,tar_atomic_convert,syntaxlevel7z,convint,
    qdup,restoretabbar,scripttarpipe,scriptuntarpipe,zstderr,executesmallbk,logcommands:byte;
-   algo_7zenc,crypto7zalt:integer;
 
    call_validated,keyf_opened,no_more_files,az,
    using_tarbefore,tarbeforenameexception,seemencrypted,imgloaded,imgloading,
@@ -6307,7 +6384,7 @@ var
    keeppreview,loadadvdefaults,havewinrar,singleextract,specialopen,pclicked,
    willbemoved,forcewillbemoved,forcenotwillbemoved,pdrop,prebrowsing,imported_tarbeforejob,
    darwinsimulatedrop,starttaberror,updatingconf,intdd,consolecl,piperar,settingadv,
-   navbarhidden,pshowh,oafromgrid,frompc,dolistupdate,countingunits:boolean;
+   navbarhidden,pshowhidden,oafromgrid,frompc,dolistupdate,countingunits,kfhidden,kfvisible:boolean;
 
    activelabel_options,activelabel_add,activelabel_extract,activelabel_apps:TLabel;
 
@@ -6324,6 +6401,7 @@ var
 
    lang_file:ansistring;
    //text strings
+   txt_11_5_sh,txt_11_5_mc,txt_11_5_st,txt_11_5_dest,
    txt_11_4_mc,txt_11_4_maxsize,
    txt_11_3_cr,txt_11_3_showcr,
    txt_11_2_comp,txt_11_2_funexp,
@@ -11186,15 +11264,15 @@ function testname(name:ansistring; sg:TStringGrid):integer; //test if an object 
 var
    i:integer;
 begin
-testname:=1;
-if checkfiledirname(name)<>0 then begin pMessageWarningOK(txt_2_7_validatefn+' '+name); exit; end;
+result:=1;
+if checkfiledirname(name)<>0 then exit;//begin pMessageWarningOK(txt_2_7_validatefn+' '+name); exit; end;
 for i:=1 to sg.RowCount-1 do
    if sg.Cells[8,i]=name then
       begin
-      testname:=1;
+      result:=1;
       exit;
       end;
-testname:=0;
+result:=0;
 end;
 
 procedure deselectingrid(sg:tstringgrid);
@@ -13566,6 +13644,9 @@ with FormPeach do
       SplitterBottom.top:=PanelFilters.Height-splittersize;
       pmmstatus_ra.Checked:=true;
       LabelInfoGeneral.Caption:=txt_list_history;
+      mhremove.Visible:=True;
+      mhremove.Enabled:=True;
+      Separator59.Visible:=True;
       end;
       'sessionrecent' :
       begin
@@ -13578,6 +13659,9 @@ with FormPeach do
       SplitterBottom.top:=PanelFilters.Height-splittersize;
       pmmstatus_r.Checked:=true;
       LabelInfoGeneral.Caption:=txt_5_0_sh;
+      mhremove.Visible:=False;
+      mhremove.Enabled:=False;
+      Separator59.Visible:=False;
       end;
       'clip' :
       begin
@@ -14435,8 +14519,7 @@ procedure on_ComboBox7zalgochange;
 begin
 getarccaption(FormPeach.cbType.Text);
 if archive_type='zip' then algo_zipenc:=FormPeach.ComboBox7zalgo.ItemIndex;
-if archive_type='7z' then
-   if FormPeach.ComboBox7zalgo.ItemIndex>=0 then algo_7zenc:=FormPeach.ComboBox7zalgo.ItemIndex;
+if archive_type='7z' then algo_7zenc:=FormPeach.ComboBox7zalgo.ItemIndex;
 end;
 
 procedure cbSplit_onchange;
@@ -15331,6 +15414,7 @@ if CheckBox7zunrar5.State=cbchecked then vopt15e:=1 else vopt15e:=0;
 if CheckBoxParams.State=cbchecked then vopt15e3:=1 else vopt15e3:=0;
 if CheckBoxBackground.State=cbchecked then vopt15e4:=1 else vopt15e4:=0;
 if CheckBoxLog.State=cbchecked then vopt15e5:=1 else vopt15e5:=0;
+if CheckBoxMetacharacters.State=cbchecked then vopt15e6:=1 else vopt15e6:=0;
 if CheckBoxExtrac32.State=cbchecked then vopt15e2:=1 else vopt15e2:=0;
 if CheckBoxIgnoreDisp.State=cbchecked then vopt17:=1 else vopt17:=0;
 if CheckBoxIntDir.State=cbchecked then vopt25:=1 else vopt25:=0;
@@ -15834,6 +15918,12 @@ if FormPeach.CheckBoxLog.State=cbChecked then logcommands:=1 else logcommands:=0
 setlogcommands;
 end;
 
+procedure on_CheckBoxMetacharacters_click;
+begin
+if FormPeach.CheckBoxMetacharacters.State=cbChecked then metacharsmode:=1 else metacharsmode:=0;
+list_utils.metacharsmode:=metacharsmode;
+end;
+
 procedure settabs;
 begin
 if (alttabstyle=2) or (alttabstyle=5) then tablabelheight:=30
@@ -15925,9 +16015,9 @@ end;
 
 procedure on_cbshowhiddenclick;
 begin
-if FormPeach.cbshowhidden.State=cbChecked then pshowh:=true else pshowh:=false;
-FormPeach.mshowhidden.Checked:=pshowh;
-list_utils.showhidden:=pshowh;
+if FormPeach.cbshowhidden.State=cbChecked then pshowhidden:=true else pshowhidden:=false;
+FormPeach.mshowhidden.Checked:=pshowhidden;
+list_utils.showhidden:=pshowhidden;
 end;
 
 procedure restorestatus_defaults;
@@ -16003,6 +16093,7 @@ if vopt15e=1 then CheckBox7zunrar5.State:=cbchecked else CheckBox7zunrar5.State:
 if vopt15e3=1 then CheckBoxParams.State:=cbchecked else CheckBoxParams.State:=cbunchecked; on_CheckBoxParams_click;
 if vopt15e4=1 then CheckBoxBackground.State:=cbchecked else CheckBoxBackground.State:=cbunchecked; on_CheckBoxBackground_click;
 if vopt15e5=1 then CheckBoxLog.State:=cbchecked else CheckBoxLog.State:=cbunchecked; on_CheckBoxLog_click;
+if vopt15e6=1 then CheckBoxMetacharacters.State:=cbchecked else CheckBoxMetacharacters.State:=cbunchecked; on_CheckBoxMetacharacters_click;
 if vopt15e2=1 then CheckBoxExtrac32.State:=cbchecked else CheckBoxExtrac32.State:=cbunchecked; on_CheckBoxExtrac32_click;
 ComboBoxBrowser.ItemIndex:=vopt15c; on_CheckBoxPrebrowse_click;
 ComboBoxMaxArg.ItemIndex:=vopt15h; on_CheckBoxmaxarg_click;
@@ -17562,7 +17653,8 @@ HUPX_WIN32_X
 {$ENDIF}
 {$ELSE}
 {$IFDEF DARWIN}
-H7Z_MACOS,
+H7Z_MACOS_A,
+H7Z_MACOS_X,
 H7ZALT_MACOS,
 HPEA_MACOS_A,
 HBROTLI_MACOS_A,
@@ -18077,6 +18169,20 @@ else Result:=0;
 {$ENDIF}
 end;
 
+function wingetandroid:integer;
+begin
+Result:=-1;
+{$IFDEF MSWINDOWS}
+usr_android_usb:='';
+usr_android_wireless:='';
+if checkdirexists(home_path+'AppData\Local\Microsoft\Windows\INetCache\Ie\') then
+   usr_android_usb:=home_path+'AppData\Local\Microsoft\Windows\INetCache\Ie\';
+if checkdirexists(home_path+'CrossDevice\') then
+   usr_android_wireless:=home_path+'CrossDevice\';
+Result:=0;//only check if function terminated as expected
+{$ENDIF}
+end;
+
 function getapplebk:integer;
 begin
 Result:=-1;
@@ -18404,6 +18510,10 @@ begin
 valorize_text:=-1;
 try
 readln(t,s);
+readln(t,s); txt_11_5_dest:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
+readln(t,s); txt_11_5_mc:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
+readln(t,s); txt_11_5_sh:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
+readln(t,s); txt_11_5_st:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
 readln(t,s); txt_11_4_maxsize:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
 readln(t,s); txt_11_4_mc:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
 readln(t,s); txt_11_3_cr:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
@@ -20562,6 +20672,10 @@ ButtonUn7zaAdd.Caption:=txt_add;
 ButtonUn7zaConvert.Caption:=txt_2_8_convert;
 cbUn7zaRecursive.Caption:=txt_filters_recourse;
 cbUn7zaRecursiveExclude.Caption:=txt_exclude_recourse;
+mhpea.Caption:=txt_go_path;
+mhexplore.Caption:=txt_explore_path;
+mhcl.Caption:=txt_cphere;
+mhremove.Caption:=txt_2_5_remove;
 MenuItemHistoryBook.Caption:=txt_add_tobookmarks;
 ButtonUn7zaAdd.Hint:=txt_add_tolayout;
 EditUn7zaFilterInteractive.Hint:=txt_address_hint;
@@ -20716,6 +20830,7 @@ LabelSysBin.Caption:=txt_9_5_sb;
 CheckBoxParams.Caption:=txt_10_8_params;
 CheckBoxBackground.Caption:=txt_10_8_bk+' (16 MB)';
 CheckBoxLog.Caption:=txt_10_8_log;
+CheckBoxMetacharacters.Caption:=txt_11_5_mc;
 ComboBoxSysbin.Items[0]:=txt_no;
 ComboBoxSysbin.Items[1]:='7z / p7zip';
 ComboBoxSysbin.Items[2]:=txt_9_5_all;
@@ -21084,6 +21199,10 @@ mshowsidebar.Caption:=txt_9_6_scside;
 msidebar.Caption:=txt_9_6_cside;
 MenuItemOrganizeStatusbar.Caption:=txt_4_5_shstatus;
 mshowstatusbar.Caption:=txt_4_5_shstatus;
+mshowgroups.Caption:=txt_11_5_sh;
+mshowb.Caption:=txt_bookmarks;
+mshowfs.Caption:=txt_fs;
+mshowh.Caption:=txt_list_history;
 MenuItemProperties.Caption:=txt_4_5_properties;
 pmproperties.Caption:=txt_4_5_properties;
 mproperties.Caption:=txt_4_5_properties;
@@ -21544,6 +21663,10 @@ end;
 
 procedure load_default_texts;
 begin
+txt_11_5_dest:='Destination seem containing redirection(s) outside the intended path. Proceed anyway? "No" will save extracted data to a fresh new folder.';
+txt_11_5_mc:='Force checking metacharacters in commands';
+txt_11_5_sh:='Side bar groups';
+txt_11_5_st:='Standard options';
 txt_11_4_maxsize:='Input size exceeds maximum supported size';
 txt_11_4_mc:='The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?';
 txt_11_3_cr:='Compression Ratio';
@@ -21970,7 +22093,7 @@ txt_5_3_profilebest:='Extreme compression, 7Z ultra';
 txt_5_3_profileadvanced:='High compression, 7Z';
 txt_5_3_profilenormal:='Medium compression, ZIP (compatible with most extractors)';
 txt_5_3_profileveryfast:='Fast compression, ZIP fast (compatible with most extractors)';
-txt_5_3_profilepassword:='Protect with password, 7Z format';
+txt_5_3_profilepassword:='Protect with password,';
 txt_5_3_profile10mb:='Keep output under 10 MB, for mail attachment limitations';
 txt_5_3_profilesfx:='Auto extracting, recipient will not need an extraction software';
 txt_5_3_cml:='System context menu language';
@@ -22891,6 +23014,9 @@ max_cl:=32768;
 max_cl:=131072;
 {$ENDIF} //customized later in configuration
 pmode:=0;//0 pass command line to process 1 pass parameters list to process
+metacharsmode:=0;//default do not test for metachars in command if not strictly needed
+kfhidden:=false;
+kfvisible:=false;
 poslastobj:=-1;
 fthumbs:=false;
 gofthumbs:=false;
@@ -22996,6 +23122,7 @@ wingetrecent;
 wingetdownloads;
 wingetsearches;
 wingetlibraries;
+wingetandroid;
 sysgetshared;
 {$ELSE}
 sysgetshared;
@@ -23050,8 +23177,8 @@ uacneeded:=false;
 nffromdrag:=false;
 convertverbose:=0;
 convertpw:=0;
-libre_directive:=0;
-privacy_mode:=0;
+libre_directive:=HLIBRE_DIR;
+privacy_mode:=HPRIVACY_MODE;
 unrar5shown:=false;
 unaceshown:=false;
 restartingapp:=false;
@@ -23189,6 +23316,7 @@ FormPeach.EditCustomParamExt.Caption:='';
 FormPeach.EditCustomExtension.Caption:='';
 FormPeach.LabelForceLayout.Caption:='';
 pmode:=0;
+metacharsmode:=0;
 executesmallbk:=0;
 logcommands:=0;
 FormPeach.Editalias.Caption:='7z';
@@ -23282,8 +23410,7 @@ solid_arc:=1; //default solid mode for ARC 0 non-solid 1 solid, auto-adjust
 rr_arc:=1; //default recovery records for ARC: ON
 algo_arc:=0; //default encryption algorithm for ARC: 0 AES 1 Serpent 2 Twofish 3 Blowfish (always max keysize)
 algo_zipenc:=0; //default encryption algorithm for ZIP: 0 AES 1 ZipCrypto
-algo_7zenc:=0; //default encryption algorithm for 7Z: 0 AES256 1 XChaCha20 2 XChaCha20-Poly1305 3 AES+XChaCha20-Poly1305 4 AES+XChaCha20+Ascon 5 XChaCha20+AES+AEGIS
-crypto7zalt:=-1; //-1 not checked yet, 0 new 7z encryption methods not available, 1 available (7-Zip-zstd-crypto backend)
+algo_7zenc:=0; //default encryption algorithm for 7Z: 0 AES256 1 XChaCha20 2 XChaCha20-Poly1305 3 AES+XChaCha20-Poly1305 4 AES+XChaCha20+Ascon 5 XChaCha20+AES+AEGIS (>0 requires 7-Zip-ZS-crypto backend)
 level_bzip2:=2; //default Compression level for bzip2: average
 level_gz:=2; //default Compression level for gzip: average
 level_paq:=1; //default Compression level for zpaq: normal
@@ -23392,6 +23519,9 @@ showmenu:=true;
 navbar:=0;
 addressbar:=1;
 ptabbar:=0;
+pshowb:=1;
+pshowfs:=1;
+pshowhistory:=1;
 psidebar:=0;
 filterbrowser:=0;
 showthumbnails:=0;
@@ -23434,7 +23564,7 @@ autoopentar:=1;
 tar_atomic:=1;
 tar_atomic_convert:=0;
 qdup:=1;
-pshowh:=true;
+pshowhidden:=true;
 noconfdel:=0;
 swzipx:=0;
 convint:=1;
@@ -23502,7 +23632,7 @@ if (autopz>1) then autopz:=0;
 if (autotest>1) then autotest:=0;
 if (convertpw<0) or (convertpw>1) then convertpw:=0;
 if (convertverbose<0) or (convertverbose>1) then convertverbose:=0;
-if (libre_directive<0) or (libre_directive>2) then libre_directive:=0;
+if (libre_directive<0) or (libre_directive>2) then libre_directive:=HLIBRE_DIR;
 if (mailkeep>1) then mailkeep:=0;
 if (nameaspartent>1) then nameaspartent:=1;
 if (df>18) then df:=18;
@@ -23601,6 +23731,7 @@ if (disableintscript>1) then disableintscript:=1;
 if (nonverboselog>1) then nonverboselog:=1;
 if (use7zunrar5>1) then use7zunrar5:=1;
 if (pmode<0) or (pmode>1) then pmode:=0;
+if (metacharsmode<0) or (metacharsmode>1) then metacharsmode:=0;
 if (executesmallbk>1) then executesmallbk:=0;
 if (logcommands>1) then logcommands:=0;
 if (useextrac32>1) then useextrac32:=0;
@@ -23622,7 +23753,7 @@ if (userarsavestreams>1) then userarsavestreams:=1;
 if (userarlastmodtime>2) then userarlastmodtime:=0;
 if (userarlock>1) then userarlock:=0;
 if (addencext>1) then addencext:=0;
-if (privacy_mode<0) or (privacy_mode>2) then privacy_mode:=0;
+if (privacy_mode<0) or (privacy_mode>2) then privacy_mode:=HPRIVACY_MODE;
 if (addtstext>1) then addtstext:=0;
 if (scripttarpipe>1) then scripttarpipe:=0;
 if (scriptuntarpipe>1) then scriptuntarpipe:=0;
@@ -23677,7 +23808,7 @@ if (level_arc>9) then level_arc:=4;
 if (solid_arc>2) then solid_arc:=1;
 if (rr_arc>1) then rr_arc:=1;
 if (algo_arc>3) then algo_arc:=0;
-if (algo_zipenc>1) then algo_arc:=1;
+if (algo_zipenc>1) then algo_zipenc:=0;
 if (algo_7zenc<0) or (algo_7zenc>5) then algo_7zenc:=0;
 if (level_bzip2>4) then level_bzip2:=2;
 if (level_gz>4) then level_gz:=2;
@@ -23789,6 +23920,9 @@ if (lsize<0) or (lsize>1) then lsize:=0;
 if (navbar<0) or (navbar>3) then navbar:=0;
 if (addressbar<0) or (addressbar>1) then addressbar:=1;
 if (ptabbar<0) or (ptabbar>1) then ptabbar:=0;
+if (pshowb<0) or (pshowb>1) then pshowb:=1;
+if (pshowfs<0) or (pshowfs>1) then pshowfs:=1;
+if (pshowhistory<0) or (pshowhistory>1) then pshowhistory:=1;
 if (psidebar<0) or (psidebar>1) then psidebar:=0;
 if (filterbrowser>1) then filterbrowser:=0;
 if (showthumbnails<0) or (showthumbnails>1) then showthumbnails:=0;
@@ -25551,12 +25685,6 @@ readln(conf,s); convertverbose:=strtoint(s);
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); libre_directive:=strtoint(s);
-if HLIBRE_DIR>0 then //set at compile time to hardcode use of libre software
-   begin
-   libre_directive:=HLIBRE_DIR;
-   FormPeach.ComboBoxLibre.ItemIndex:=libre_directive;
-   FormPeach.ComboBoxLibre.enabled:=false;
-   end;
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); nonverboselog:=strtoint(s);
@@ -25589,12 +25717,6 @@ readln(conf,s); ptabbar:=strtoint(s);
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); privacy_mode:=strtoint(s);
-if HPRIVACY_MODE>0 then
-   begin
-   privacy_mode:=HPRIVACY_MODE;
-   FormPeach.ComboBoxPrivacy.ItemIndex:=privacy_mode;
-   FormPeach.ComboBoxPrivacy.enabled:=false;
-   end;
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); sni7z:=strtoint(s);
@@ -25759,13 +25881,6 @@ readln(conf,s); ptsync:=strtoint(s);
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); sys7zlin:=strtoint(s);
-if HSYSBIN>0 then
-   begin
-   sys7zlin:=HSYSBIN;
-   FormPeach.LabelSysBin.enabled:=false;
-   FormPeach.ComboBoxSysbin.enabled:=false;
-   FormPeach.ComboBoxSysbin.ItemIndex:=HSYSBIN;
-   end;
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); movetorelativepath:=strtoint(s);
@@ -25956,7 +26071,7 @@ readln(conf,s); seccond:=strtoint(s);
 readln(conf,s); FormPeach.editExtEvForSec.Caption:=s; setsecurityextensions;
 readln(conf,s);
 readln(conf,s);
-readln(conf,s); if(strtoint(s))=1 then pshowh:=true else pshowh:=false; list_utils.showhidden:=pshowh;
+readln(conf,s); if(strtoint(s))=1 then pshowhidden:=true else pshowhidden:=false; list_utils.showhidden:=pshowhidden;
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); virtualopt:=strtoint(s);
@@ -26004,13 +26119,40 @@ readln(conf,s); docr:=strtoint(s);
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); autopz:=strtoint(s);
-try
+readln(conf,s);
+readln(conf,s);
+readln(conf,s); pshowb:=strtoint(s);
+readln(conf,s); pshowfs:=strtoint(s);
+readln(conf,s); pshowhistory:=strtoint(s);
+readln(conf,s);
+readln(conf,s);
+readln(conf,s); try metacharsmode:=strtoint(s); except metacharsmode:=0; end; list_utils.metacharsmode:=metacharsmode;
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); algo_7zenc:=strtoint(s);
-except
-algo_7zenc:=0;
 end;
+
+procedure conf_overrides;//optional hardcoded directives are evaluated later than configuration
+begin
+if HLIBRE_DIR>0 then //set at compile time to hardcode use of libre software
+   begin
+   libre_directive:=HLIBRE_DIR;
+   FormPeach.ComboBoxLibre.ItemIndex:=libre_directive;
+   FormPeach.ComboBoxLibre.enabled:=false;
+   end;
+if HPRIVACY_MODE>0 then
+   begin
+   privacy_mode:=HPRIVACY_MODE;
+   FormPeach.ComboBoxPrivacy.ItemIndex:=privacy_mode;
+   FormPeach.ComboBoxPrivacy.enabled:=false;
+   end;
+if HSYSBIN>0 then
+   begin
+   sys7zlin:=HSYSBIN;
+   FormPeach.LabelSysBin.enabled:=false;
+   FormPeach.ComboBoxSysbin.enabled:=false;
+   FormPeach.ComboBoxSysbin.ItemIndex:=HSYSBIN;
+   end;
 end;
 
 procedure writeconf_colors;
@@ -26905,7 +27047,7 @@ writeln(conf,inttostr(seccond));
 writeln(conf,FormPeach.editExtEvForSec.Caption);
 writeln(conf,'');
 writeln(conf,'[show hidden files and folders in the filesystem]');
-if pshowh=true then writeln(conf,'1') else writeln(conf,'0');
+if pshowhidden=true then writeln(conf,'1') else writeln(conf,'0');
 writeln(conf,'');
 writeln(conf,'[dynamically set file browser in virtual mode over 0 4 K items, 1 8 K items, 2 16 K items, 3 never]');
 writeln(conf,inttostr(virtualopt));
@@ -26942,6 +27084,14 @@ writeln(conf,inttostr(docr));
 writeln(conf,'');
 writeln(conf,'[browse output directory with PeaZip when task ends]');
 writeln(conf,inttostr(autopz));
+writeln(conf,'');
+writeln(conf,'[show Side bar groups: Bookmarks, Filesystem, History]');
+writeln(conf,inttostr(pshowb));
+writeln(conf,inttostr(pshowfs));
+writeln(conf,inttostr(pshowhistory));
+writeln(conf,'');
+writeln(conf,'[metacharacters mode: 0 test when needed, recommended (default) 1 force always to test for use of metacharacters in commands, may prevent legitimate commands to run but may also prevent cross-platform interoperability problems, and prevent running into metacharacters mishandling in case of system bugs]');
+writeln(conf,inttostr(metacharsmode));
 writeln(conf,'');
 writeln(conf,'[encryption algorithm for 7Z 0 AES256 (default), 1 XChaCha20, 2 XChaCha20-Poly1305, 3 AES+XChaCha20-Poly1305, 4 AES+XChaCha20+Ascon, 5 XChaCha20+AES+AEGIS; methods other than AES256 require a 7-Zip-zstd-crypto backend]');
 writeln(conf,inttostr(algo_7zenc));
@@ -27105,6 +27255,7 @@ if use7zunrar5=1 then FormPeach.CheckBox7zunrar5.State:=cbChecked else FormPeach
 if pmode=1 then FormPeach.CheckBoxParams.State:=cbChecked else FormPeach.CheckBoxParams.State:=cbUnChecked;
 if executesmallbk=1 then FormPeach.CheckBoxBackground.State:=cbChecked else FormPeach.CheckBoxBackground.State:=cbUnChecked;
 if logcommands=1 then FormPeach.CheckBoxLog.State:=cbChecked else FormPeach.CheckBoxLog.State:=cbUnChecked;
+if metacharsmode=1 then FormPeach.CheckBoxMetacharacters.State:=cbChecked else FormPeach.CheckBoxMetacharacters.State:=cbUnChecked;
 if useextrac32=1 then FormPeach.CheckBoxExtrac32.State:=cbChecked else FormPeach.CheckBoxExtrac32.State:=cbUnChecked;
 if enumd=1 then FormPeach.CheckBoxEnumd.State:=cbChecked else FormPeach.CheckBoxEnumd.State:=cbUnChecked;
 if userar=1 then FormPeach.cbRAR.State:=cbChecked else FormPeach.cbRAR.State:=cbUnChecked;
@@ -27132,8 +27283,8 @@ if savehistory=1 then FormPeach.CheckBoxArchiveHistory.State:=cbChecked else For
 if showvolatile=1 then FormPeach.CheckBoxShowvolatile.State:=cbChecked else FormPeach.CheckBoxShowvolatile.State:=cbUnChecked;
 if autoopentar=1 then FormPeach.CheckBoxAutoOpenTar.State:=cbChecked else FormPeach.CheckBoxAutoOpenTar.State:=cbUnChecked;
 if qdup=1 then FormPeach.cbqdup.State:=cbChecked else FormPeach.cbqdup.State:=cbUnChecked;
-if pshowh=true then FormPeach.cbshowhidden.State:=cbChecked else FormPeach.cbshowhidden.State:=cbUnChecked;
-FormPeach.mshowhidden.checked:=pshowh;
+if pshowhidden=true then FormPeach.cbshowhidden.State:=cbChecked else FormPeach.cbshowhidden.State:=cbUnChecked;
+FormPeach.mshowhidden.checked:=pshowhidden;
 if tar_atomic=1 then FormPeach.CheckBoxAutoExtTar.State:=cbChecked else FormPeach.CheckBoxAutoExtTar.State:=cbUnChecked;
 if tar_atomic_convert=1 then FormPeach.CheckBoxAutoExtTarConvert.State:=cbChecked else FormPeach.CheckBoxAutoExtTarConvert.State:=cbUnChecked;
 if noconfdel=1 then FormPeach.CheckBoxNoConf.State:=cbChecked else FormPeach.CheckBoxNoConf.State:=cbUnChecked;
@@ -28837,6 +28988,7 @@ else apply_theme;
 //check theming and configuration values, apply if correct
 check_defaults_failure;
 updateconf;
+conf_overrides;
 FormPeach.LabelConf.Caption:=confpath;
 end;
 
@@ -28869,7 +29021,7 @@ begin
 if s<>'' then
    begin
    in_param:=stringdelim(escapefilename(s,desk_env));
-   out_param:=stringdelim('-o'+escapefilename(confpath+'themes'+directoryseparator,desk_env));
+   out_param:=stringdelim('-o'+escapefilename(confpath+'themes',desk_env));
    bin_name:=stringdelim(escapefilename(binpath,desk_env)+'7z'+DirectorySeparator+alias7z+EXEEXT);
    if sys7zlin>0 then bin_name:=alias7z+EXEEXT;
    cl:=bin_name+' x -aoa '+out_param+' '+in_param;
@@ -29218,7 +29370,7 @@ cleardirsimple(confpath+'Scripts');
 cleardirsimple(confpath+'themes');
 //extract new profile
 in_param:=stringdelim(escapefilename(sprofile,desk_env));
-out_param:=stringdelim('-o'+escapefilename(confpath,desk_env));
+out_param:=stringdelim('-o'+escapefilename(notrailingsep(confpath),desk_env));
 bin_name:=stringdelim(escapefilename(binpath,desk_env)+'7z'+DirectorySeparator+alias7z+EXEEXT);
 if sys7zlin>0 then bin_name:=alias7z+EXEEXT;
 cl:=bin_name+' x -aoa ';
@@ -29707,7 +29859,7 @@ check_presets_name(sharepath+'presets'+DirectorySeparator+'12.txt',s);
 if s='12' then s:=txt_10_0_ptarzst;
 FormPeach.mprofiletarzst.Caption:=s;
 check_presets_name(sharepath+'presets'+DirectorySeparator+'13.txt',s);
-if s='13' then s:=txt_5_3_profilepassword;
+if s='13' then s:=txt_5_3_profilepassword+' 7Z';
 FormPeach.mprofileencrypt7z.Caption:=s;
 check_presets_name(sharepath+'presets'+DirectorySeparator+'14.txt',s);
 if s='14' then s:=txt_5_3_profile10mb;
@@ -29715,6 +29867,9 @@ FormPeach.mprofilesplitzip.Caption:=s;
 check_presets_name(sharepath+'presets'+DirectorySeparator+'15.txt',s);
 if s='15' then s:=txt_5_3_profilesfx;
 FormPeach.mprofileauto.Caption:=s;
+check_presets_name(sharepath+'presets'+DirectorySeparator+'16.txt',s);
+if s='16' then s:=txt_5_3_profilepassword+' PEA';
+FormPeach.mprofilepeaenc.Caption:=s;
 end;
 
 procedure load_presets(presetfilename: ansistring; tconv: boolean);
@@ -30878,7 +31033,7 @@ if s='off' then //disallow multithread selection since Compression algorithms us
    end;
 end;
 
-{7z encryption methods added by 7-Zip-zstd-crypto builds, name of the -mem switch for each algorithm}
+//7z encryption methods added by 7-Zip-zstd-crypto builds, name of the -mem switch for each algorithm
 function crypto7z_mem(i:integer):ansistring;
 begin
 result:='';
@@ -30891,7 +31046,7 @@ case i of
    end;
 end;
 
-{label shown in the encryption algorithm combobox for each 7z algorithm}
+//label shown in the encryption algorithm combobox for each 7z algorithm
 function crypto7z_label(i:integer):ansistring;
 begin
 case i of
@@ -30904,7 +31059,7 @@ case i of
    end;
 end;
 
-{check once per session if the 7z backend supports the additional encryption methods, by reading the method list printed by "7z i"}
+{//possible implementation check once per session if the 7z backend supports the additional encryption methods, by reading the method list printed by "7z i", impact on startup times should be carefully evaluated as involves interprocess communication
 function crypto7z_supported:boolean;
 var
    P:TProcessUTF8;
@@ -30931,6 +31086,11 @@ try
    {$ELSE}
    P.Options:=[poUsePipes];
    {$ENDIF}
+   if validatecl(cl)<>0 then
+      begin
+      result:=false;
+      exit;
+      end;
    peapexecute(P,cl);
    BytesRead:=0;
    while P.Running do
@@ -30952,12 +31112,12 @@ try
       if pos('XChaCha20',s)>0 then crypto7zalt:=1;
       end;
 except
-   crypto7zalt:=0;
+crypto7zalt:=0;
 end;
 M.Free;
 P.Free;
 result:=crypto7zalt=1;
-end;
+end;}
 
 procedure set_values(archive_type,compression_method,compression_level:ansistring);
 var
@@ -30974,6 +31134,7 @@ FormPeach.ComboBox7zSolid.Enabled:=false;
 FormPeach.ComboBox7zSolid.ItemIndex:=0;
 FormPeach.Subtitle7zEncOpt.Visible:=false;
 FormPeach.CheckBoxSolidExtension.Enabled:=false;
+FormPeach.Combobox7zalgo.Hint:='';
 if archive_type='7z' then
    begin
    FormPeach.CheckBoxSolidExtension.Enabled:=true;
@@ -30995,6 +31156,11 @@ if archive_type='7z' then
    FormPeach.ComboBox7zMethod.Items.Append('Zstd');
    FormPeach.ComboBox7zMethod.Items.Append('Deflate');
    FormPeach.ComboBox7zMethod.Items.Append('Deflate64');
+   FormPeach.ComboBox7zMethod.Hint:='[ 7z / p7zip '+txt_11_5_st+' ]'+
+   char($0D)+char($0A)+'LZMA'+
+   char($0D)+char($0A)+'LZMA2'+
+   char($0D)+char($0A)+'PPMd'+
+   char($0D)+char($0A)+'BZip2';
    FormPeach.ComboBox7zLevel.Clear;
    FormPeach.ComboBox7zLevel.DropDownCount:=6;
    FormPeach.ComboBox7zLevel.Items.Append(txt_level_store);
@@ -31008,11 +31174,11 @@ if archive_type='7z' then
    FormPeach.Combobox7zalgo.Visible:=true;
    FormPeach.Combobox7zalgo.Clear;
    FormPeach.Combobox7zalgo.Items.Append('AES256');
-   if crypto7z_supported=true then
-      for i:=1 to 5 do FormPeach.Combobox7zalgo.Items.Append(crypto7z_label(i));
+   for i:=1 to 5 do FormPeach.Combobox7zalgo.Items.Append(crypto7z_label(i));
    FormPeach.Combobox7zalgo.DropDownCount:=FormPeach.Combobox7zalgo.Items.Count;
-   if algo_7zenc>FormPeach.Combobox7zalgo.Items.Count-1 then algo_7zenc:=0;
    FormPeach.Combobox7zalgo.ItemIndex:=algo_7zenc;
+   FormPeach.Combobox7zalgo.Hint:='[ 7z / p7zip '+txt_11_5_st+' ]'+
+   char($0D)+char($0A)+'AES256';
    if compression_level=txt_level_store then
       begin
       set_multi('off');
@@ -31358,7 +31524,6 @@ if archive_type='7z' then
          FormPeach.ComboBox7zSolid.ItemIndex:=7;
          end;
       end;
-   end;
    if (compression_method='Brotli') or
       (compression_method='Lizard_fastLZ4') or
       (compression_method='Lizard_LIZv1') or
@@ -31664,6 +31829,7 @@ if compression_method='Deflate64' then
       FormPeach.ComboBox7zPasses.ItemIndex:=9;
       FormPeach.ComboBox7zSolid.ItemIndex:=13;
       end;
+   end;
    end;
 if archive_type='xz' then
    begin
@@ -33779,12 +33945,11 @@ set_advfilters_enabled(true);
 setfiltericon(true);
 if (fun='7Z') or (fun='ARC') then setincludealso(true)
 else setincludealso(false);
-
 FormAdvf.Showmodal;
 if FormAdvf.ModalResult=1 then
    begin
    advfiltersupdate;
-   {$IFDEF MSWINDOWS}if FormPeach.PanelOpen.Visible=true{$ELSE}if FormPeach.PanelOpen.Top=0{$ENDIF} then navrefresh;
+   //{$IFDEF MSWINDOWS}if FormPeach.PanelOpen.Visible=true{$ELSE}if FormPeach.PanelOpen.Top=0{$ENDIF} then navrefresh; //moved at interactive action on adv filters main menu entry
    end
 else
    begin
@@ -35896,6 +36061,7 @@ if specbrowse<>'' then
 end;
 
 begin
+if (filterbrowser=1) and (FormPeach.madvfilters.checked=true) then exit;//do not apply when advanced filters are used
 FormPeach.StringGridAddressAllFolders.RowCount:=1;
 FormPeach.StringGridAddressOmittedFolders.RowCount:=1;
 FormPeach.StringGridAddressAllFolders.BeginUpdate;
@@ -41263,12 +41429,12 @@ if lastobj<>'' then
 if lastobjfound=false then
 else
    begin
+   try
    FormPeach.StringGridList.Cells[16,i]:='1';
    FormPeach.StringGridList.Row:=i;
    FormPeach.LabelExtHere.visible:=checkextinput_noduplicatecheck;
-   try
    poslastobj:=i-1;
-   FormPeach.ListViewBrowser.Items[poslastobj].MakeVisible(false);
+   //FormPeach.ListViewBrowser.Items[poslastobj].MakeVisible(false); //moved to view_lastobj
    //FormPeach.ListViewBrowser.Selected:=FormPeach.ListViewBrowser.Items[poslastobj];
    except
    end;
@@ -43230,6 +43396,20 @@ case jumpdest of
    FormPeach.EditOpenIn.Text:=s;
    listdir(s,false,false);
    end;
+   'INetCache\Ie':
+   begin
+   FormPeach.EditUn7zaFilter.Text:='*';
+   s:=usr_android_usb;
+   FormPeach.EditOpenIn.Text:=s;
+   listdir(s,false,false);
+   end;
+   'CrossDevice':
+   begin
+   FormPeach.EditUn7zaFilter.Text:='*';
+   s:=usr_android_wireless;
+   FormPeach.EditOpenIn.Text:=s;
+   listdir(s,false,false);
+   end;
    'Apple':
    begin
    FormPeach.EditUn7zaFilter.Text:='*';
@@ -44289,11 +44469,11 @@ if FormPeach.StringGridSessionHistory.RowCount>n then
    end;
 end;
 
-procedure openunitasarchive;
+procedure openunitasarchive; //disabled
 var
    s:ansistring;
 begin
-if fun='FILEBROWSER' then
+{if fun='FILEBROWSER' then
    if FormPeach.EditOpenIn.Text=txt_mypc then
       begin
       if checklistsel<>0 then
@@ -44319,9 +44499,9 @@ else
    s:=copy(FormPeach.EditOpenIn.Text, 1, 2);
    if s='\\' then exit;
    end;
-s:='\\.\'+s;
+s:='\\.\'+s; //not compatible with wintrailing check, function currently hidden anyway
 FormPeach.OpenDialogArchive.Filename:=s;
-open_inputselect;
+open_inputselect;}
 end;
 
 procedure set_rowselect;
@@ -45606,6 +45786,15 @@ beingpreviewed:='';
 create_ptmpcode(ptmpcode);
 end;
 
+procedure extraction_error;
+begin
+pMessageWarningOK(txt_extraction_error);
+FormPW.EditPWpass.Text:='';
+FormPW.EditPWconfirm.Text:='';
+FormPW.EditPWkeyfile.Text:='';
+setpwicons;
+end;
+
 procedure openwith_cust(act,custmode:ansistring; j:integer);
 //act preview, extandrun
 //custmode cust, adv, run
@@ -45635,7 +45824,7 @@ if checklistanysel<>0 then
             end;
             end
          else
-            pMessageWarningOK(txt_extraction_error);
+            extraction_error;
    if fun='UNARC' then
       if compose_unarc_cl(cl,jobcode,outname,true,act,sel)=0 then
          if execute_cl(cl,act)=0 then
@@ -45651,7 +45840,7 @@ if checklistanysel<>0 then
             end;
             end
          else
-            pMessageWarningOK(txt_extraction_error);
+            extraction_error;
    end
 else
    begin
@@ -45734,7 +45923,7 @@ else
                end;
             end
          else
-            pMessageWarningOK(txt_extraction_error);
+            extraction_error;
          end;
    end;
 end;
@@ -45785,7 +45974,7 @@ if checklistanysel<>0 then
                'custom': openw_obj(outname);
             end
          else
-            pMessageWarningOK(txt_extraction_error);
+            extraction_error;
    if fun='UNARC' then
       if compose_unarc_cl(cl,jobcode,outname,true,act,sel)=0 then
          if execute_cl(cl,act)=0 then
@@ -45796,7 +45985,7 @@ if checklistanysel<>0 then
                'custom': openw_obj(outname);
             end
          else
-            pMessageWarningOK(txt_extraction_error);
+            extraction_error;
    end
 else
    begin
@@ -45840,7 +46029,7 @@ else
                   end;
                end
          else
-            pMessageWarningOK(txt_extraction_error);
+            extraction_error;
          end;
    end;
 end;
@@ -46048,7 +46237,7 @@ else
             if compose_unlpaq_cl(cl,jobcode,outname,true,'preview')=0 then
                if execute_cl(cl,'preview')=0 then execute_obj(3,outname)
                else
-                  pMessageWarningOK(txt_extraction_error)
+                  extraction_error
             else
          else
             pMessageWarningOK(txt_error_partial); //never happens since LPAQ supports single file Compression
@@ -46064,7 +46253,7 @@ else
                outname:=outname+StringGridList.Cells[1,1];
                if execute_cl(cl,'preview')=0 then execute_obj(3,outname)
                else
-                  pMessageWarningOK(txt_extraction_error);
+                  extraction_error;
                end
             else
          else
@@ -46089,7 +46278,7 @@ else
                   execute_obj(3,outname);
                   end
                else
-                  pMessageWarningOK(txt_extraction_error);
+                  extraction_error;
                end
             else
                begin
@@ -46112,7 +46301,7 @@ else
             if compose_unquad_cl(cl,jobcode,outname,true,'preview')=0 then
                if execute_cl(cl,'preview')=0 then execute_obj(3,outname)
                else
-                  pMessageWarningOK(txt_extraction_error);
+                  extraction_error;
             end
          else
             pMessageWarningOK(txt_error_partial); //never happens since QUAD/BALZ/BCM supports single file compression
@@ -46125,7 +46314,7 @@ else
             if compose_unbrotli_cl(cl,jobcode,outname,true,'preview','single')=0 then
                if execute_cl(cl,'preview')=0 then execute_obj(3,outname)
                else
-                  pMessageWarningOK(txt_extraction_error);
+                  extraction_error;
             end
          else
             pMessageWarningOK(txt_error_partial); //never happens since Brotli supports single file compression
@@ -46139,10 +46328,11 @@ else
                if execute_cl(cl,'preview')=0 then
                   begin
                   if FileExists(outname) then execute_obj(3,outname)
-                  else pMessageWarningOK(txt_extraction_error);
+                  else
+                     extraction_error;
                   end
                else
-                  pMessageWarningOK(txt_extraction_error);
+                  extraction_error;
             end
          else
             pMessageWarningOK(txt_error_partial); //never happens since Zstd supports single file compression
@@ -46156,7 +46346,7 @@ else
                begin
                if execute_cl(cl,'extandrun')=0 then execute_obj(3,outname)
                else
-                  pMessageWarningOK(txt_extraction_error);
+                  extraction_error;
                end;
             end
          else
@@ -46219,7 +46409,7 @@ else
                   if execute_cl(cl,'preview')=0 then
                      execute_obj(4,outname+alt_tempstring)
                   else
-                     pMessageWarningOK(txt_extraction_error);
+                     extraction_error;
                specialopen:=false;
                end
             else
@@ -46228,7 +46418,7 @@ else
                   if execute_cl(cl,'preview')=0 then
                      execute_obj(3,outname)
                   else
-                     pMessageWarningOK(txt_extraction_error);
+                     extraction_error;
                end;
          exit;
          end;
@@ -46238,7 +46428,7 @@ else
                if execute_cl(cl,'preview')=0 then
                   execute_obj(3,outname)
                else
-                  pMessageWarningOK(txt_extraction_error);
+                  extraction_error;
          exit;
          end;
       end;
@@ -47332,6 +47522,12 @@ procedure populate_fs_windows;
 begin
 with FormPeach do
 begin
+with TreeViewNav.Items.Add(nil,txt_fs) do
+   begin
+   Selected:=true;
+   ImageIndex:=31;
+   SelectedIndex:=31;
+   end;
 with TreeViewNav.Items.AddChild(TreeViewNav.selected,txt_mypc) do
    begin
    Selected:=true;
@@ -47622,12 +47818,6 @@ with TreeViewNav.Items.Add(TreeViewNav.selected,'...') do
    ImageIndex:=3;
    SelectedIndex:=3;
    end;
-if applebk<>'' then
-   with TreeViewNav.Items.AddChild(TreeViewNav.selected,'Apple') do
-      begin
-      ImageIndex:=3;
-      SelectedIndex:=3;
-      end;
 if users_root<>'' then
    with TreeViewNav.Items.AddChild(TreeViewNav.selected,txt_4_6_users) do
       begin
@@ -47642,6 +47832,24 @@ if public_home<>'' then
       end;
 if public_documents<>'' then
    with TreeViewNav.Items.AddChild(TreeViewNav.selected,txt_2_4_documents+' - '+txt_2_9_public) do
+      begin
+      ImageIndex:=3;
+      SelectedIndex:=3;
+      end;
+if applebk<>'' then
+   with TreeViewNav.Items.AddChild(TreeViewNav.selected,'Apple') do
+      begin
+      ImageIndex:=3;
+      SelectedIndex:=3;
+      end;
+if usr_android_usb<>'' then
+   with TreeViewNav.Items.AddChild(TreeViewNav.selected,'INetCache\Ie') do
+      begin
+      ImageIndex:=3;
+      SelectedIndex:=3;
+      end;
+if usr_android_wireless<>'' then
+   with TreeViewNav.Items.AddChild(TreeViewNav.selected,'CrossDevice') do
       begin
       ImageIndex:=3;
       SelectedIndex:=3;
@@ -47666,6 +47874,7 @@ if usr_libraries<>'' then
 if expandmore=1 then TreeViewNav.Selected.Expand(false);
 TreeViewNav.Selected:=TreeViewNav.Selected.Parent;
 if expandfs=1 then TreeViewNav.Selected.Expand(false) else TreeViewNav.Selected.Collapse(true);
+TreeViewNav.Items.Add(nil,'');
 end;
 end;
 
@@ -47674,6 +47883,12 @@ begin
 {$IFNDEF MSWINDOWS}
 with FormPeach do
 begin
+with TreeViewNav.Items.Add(nil,txt_fs) do
+   begin
+   Selected:=true;
+   ImageIndex:=31;
+   SelectedIndex:=31;
+   end;
 with TreeViewNav.Items.AddChild(TreeViewNav.selected,txt_mypc) do
    begin
    ImageIndex:=32;
@@ -47780,6 +47995,7 @@ if checkempty_dir(home_path+'Library/Mobile Documents/') = false then
       end;
 {$ENDIF}
 if expandfs=1 then TreeViewNav.Selected.Expand(false) else TreeViewNav.Selected.Collapse(true);
+TreeViewNav.Items.Add(nil,'');
 end;
 {$ENDIF}
 end;
@@ -48071,6 +48287,7 @@ if mb23.visible=true then
       end;
    end;
 if expandbook=1 then TreeViewNav.Selected.Expand(true);
+TreeViewNav.Items.Add(nil,'');
 end;
 end;
 
@@ -48298,6 +48515,7 @@ if mRecent8.visible=true then
       end;
    end;
 if expandhistory=1 then TreeViewNav.Selected.Expand(true);
+TreeViewNav.Items.Add(nil,'');
 end;
 end;
 
@@ -48374,6 +48592,7 @@ with TreeViewNav.Items.Add(nil,txt_open) do
    TreeViewNav.Selected:=TreeViewNav.Selected.Parent;
 
 if expandrun=1 then TreeViewNav.Selected.Expand(false) else TreeViewNav.Selected.Collapse(true);
+TreeViewNav.Items.Add(nil,'');
 end;
 end;
 
@@ -48509,9 +48728,7 @@ FormPeach.StringGridAddressAllFolders.EndUpdate;
 FormPeach.TreeViewNav.Selected:=FormPeach.TreeViewNav.Items[0];
 FormPeach.TreeViewNav.Selected.collapse(true);
 aisexpanded:=false;
-
 FormPeach.TreeViewNav.Items.Add(nil,'');
-
 end;
 
 begin
@@ -48519,25 +48736,30 @@ with FormPeach do
 begin
 TreeViewNav.Items.beginupdate;
 TreeViewNav.Visible:=false;//prevent flickering during update on some systems
-populate_archive;
-populate_bookmarks;
-TreeViewNav.Items.Add(nil,'');
-with TreeViewNav.Items.Add(nil,txt_fs) do
+populate_archive;//include code to clear the menu
+if pshowb=1 then
    begin
-   Selected:=true;
-   ImageIndex:=31;
-   SelectedIndex:=31;
-   end;
-{$IFDEF MSWINDOWS}
-populate_fs_windows;
-{$ELSE}
-populate_fs_nonwindows;
-{$ENDIF}
-TreeViewNav.Items.Add(nil,'');
-populate_history;
-TreeViewNav.Items.Add(nil,'');
-populate_open;
-TreeViewNav.Items.Add(nil,'');
+   populate_bookmarks;
+   mshowb.Checked:=true;
+   end
+else
+   mshowb.Checked:=false;
+if pshowfs=1 then
+   begin
+   {$IFDEF MSWINDOWS}populate_fs_windows;{$ELSE}populate_fs_nonwindows;{$ENDIF}
+   mshowfs.Checked:=true;
+   end
+else
+   mshowfs.Checked:=false;
+if pshowhistory=1 then
+   begin
+   populate_history;
+   mshowh.Checked:=true;
+   end
+else
+   mshowh.Checked:=false;
+populate_open;//needed by functions menu and F12 functions screen
+if FormPeach.TreeViewNav.Items.Count=0 then TreeViewNav.Items.Add(nil,'');
 FormPeach.TreeViewNav.TopItem:=FormPeach.TreeViewNav.Items[0];
 if (fun='UN7Z') and (selnode>0) and (selnode<FormPeach.TreeViewNav.Items.Count) then
    if FormPeach.TreeViewNav.Items[selnode].IsVisible=false then FormPeach.TreeViewNav.Items[selnode].MakeVisible;
@@ -48761,6 +48983,8 @@ if (targetnode.parent<>nil) then
        if TargetNode.Text=txt_list_history then begin jumpto('sysrecent'); exit; end;
        if TargetNode.Text=txt_3_1_src then begin jumpto('syssearches'); exit; end;
        if TargetNode.Text=txt_3_1_lib then begin jumpto('syslibraries'); exit; end;
+       if TargetNode.Text='INetCache\Ie' then begin jumpto('INetCache\Ie'); exit; end;
+       if TargetNode.Text='CrossDevice' then begin jumpto('CrossDevice'); exit; end;
        if TargetNode.Text='Apple' then begin jumpto('Apple'); exit; end;
        end;
    if TargetNode.Parent.Text=txt_fs then
@@ -48972,6 +49196,8 @@ if addrfs=txt_2_4_documents+' - '+txt_2_9_public then result:=public_documents;
 if addrfs=txt_list_history then result:=usr_recent;
 if addrfs=txt_3_1_src then result:=usr_searches;
 if addrfs=txt_3_1_lib then result:=usr_libraries;
+if addrfs='INetCache\Ie' then result:=usr_android_usb;
+if addrfs='CrossDevice' then result:=usr_android_wireless;
 if addrfs='Apple' then result:=applebk;
 end;
 
@@ -49597,6 +49823,15 @@ else
    end;
 end;
 
+function notrailingsep(s:ansistring):ansistring;//remove trailing directory separator when the string is meant to be used as command parameter, do not change original string (assign original string to result in code if needed)
+var s1:AnsiString;
+begin
+s1:=s;
+if length(s1)>1 then
+   if s1[length(s1)]=DirectorySeparator then s1:=copy(s1,0,length(s1)-1);
+result:=s1;
+end;
+
 procedure getworkpath(var work_path:ansistring; out_param:ansistring);
 begin
 work_path:='';
@@ -49608,6 +49843,7 @@ case work_dir of
    //4: none, preview in temp
    //5: none for all actions (can't perform preview)
    end;
+work_path:=notrailingsep(work_path); //avoid trailing directory separator, consistently with other strings representing directories in commands
 if (work_path<>'') and (work_path<>'-w') then work_path:=stringdelim(checkescapedoutname(escapefilename(work_path,desk_env)))
 end;
 
@@ -49725,20 +49961,7 @@ if encalgo<>'' then cl:=cl+' '+encalgo;
 if FormPeach.EditOParc.Text<>'' then cl:=cl+' '+FormPeach.EditOParc.Text;
 //work path, without ending directory separator
 wpt:=outname;
-work_path:='';
-case work_dir of
-   0: work_path:='-w'+extractfilepath(wpt); //output
-   1: work_path:='-w'+extractfilepath(wpt); //output (preview in temp)
-   2: work_path:='-w'; //let 7z determinating appropriated temp folder for all actions
-   3: work_path:='-w'+custom_work_path; //custom for all actions
-   //4: none, preview in temp
-   //5: none for all actions (can't perform preview)
-   end;
-if (work_path<>'') and (work_path<>'-w') then
-   begin
-   if work_path[length(work_path)]=DirectorySeparator then setlength(work_path,length(work_path)-1);
-   work_path:=stringdelim(checkescapedoutname(escapefilename(work_path,desk_env)));
-   end;
+getworkpath(work_path,wpt);
 if work_path<>'' then cl:=cl+' '+work_path;
 cl:=cl+' '+out_param+' '+in_param+' '+exclude_param;//+' '+include_param;
 jobcode:=formatdatetime('yyyymmdd_hh.nn.ss.ms_',now)+fun;
@@ -51002,6 +51225,7 @@ if pw_option<>'' then
       end;
    end;
 //encryption algorithm
+encalgo:='';
 if FormPeach.ComboBox7zalgo.Visible=true then
    begin
    if archive_type='zip' then
@@ -51606,7 +51830,7 @@ else //check path to avoid extraction in peazip's temporary path, switch out of 
       if control_outpath(out_param)<>0 then exit;
    end;
 if out_param<>'' then
-   if out_param[length(out_param)]<>directoryseparator then out_param:=out_param+directoryseparator;
+   if out_param[length(out_param)]<>directoryseparator then out_param:=out_param+directoryseparator;//trailing separater removed later when needed to use the string as command parameter
 //folder policy
 if (specialopen=false) and (mode<>'info') and (mode<>'list') and (mode<>'test') and (mode<>'delete') and (mode<>'preview') then
    if mode<>'draganddrop' then
@@ -51795,7 +52019,7 @@ if mode='preview' then //preview special feature, replaces archive function and 
    tempstring:=FormPeach.StringGridList.Cells[12,FormPeach.StringGridList.Row];
    if selection='displayed' then tempstring:=ExtractFilePath(tempstring);
    replacespecialpathchars(tempstring);
-   overwrite_policy:='-aos';//do not overwrite previewed data
+   overwrite_policy:='-aoa';//overwrite previewed data, allow refresh in case of extraction error, e.g. wrong password; works OK with updating edited files
    keeppreview:=true;
    beingpreviewed:=FormPeach.EditOpenIn.Text;
    end;
@@ -51815,7 +52039,7 @@ if (archive_function='x') or (archive_function='e') or (archive_function='d') th
       1: path_option:='-spf2';
       2: path_option:='-spf';
       end;
-if out_param<>'' then out_param:=stringdelim('-o'+escapefilename(out_param,desk_env));
+if out_param<>'' then out_param:=stringdelim('-o'+escapefilename(notrailingsep(out_param),desk_env));
 bin_name:=stringdelim(escapefilename(binpath,desk_env)+'7z'+DirectorySeparator+alias7z+EXEEXT);
 if sys7zlin>0 then bin_name:=alias7z+EXEEXT;
 cl:=bin_name+' '+archive_function;
@@ -52553,6 +52777,9 @@ case FormPeach.RadioGroupPaq.ItemIndex of
       if pw<>'' then cl:=cl+' '+pw;
       if zthreads<>'' then cl:=cl+' '+zthreads;
       cl:=cl+' '+compression_level+' '+out_param+' '+in_param;
+      //it is possible to specify destination names for items added into te archive with -to switch followed by a list of internal names in the same order of in_param
+      //using this mechanism to create archive containing relative paths requires to find (at this step) a common root for input files, and such archive would prevent using absolute paths and full paths extraction options
+      //current implementation rely on chosing relative (default, with composite moving), full or absolute paths on extraction for the zpaq format
       end;
    end;
 jobcode:=formatdatetime('yyyymmdd_hh.nn.ss.ms_',now)+fun;
@@ -53741,7 +53968,7 @@ if upcase(extractfileext(in_param))='.TAR' then
    3: overwrite_policy:='-aoa';//overwrite all existing files
    4: begin overwrite_policy:=''; zaout:=0; end;//auto switch to console mode if needed
    end;
-   out_param:=stringdelim('-o'+escapefilename(out_param,desk_env));
+   out_param:=stringdelim('-o'+escapefilename(notrailingsep(out_param),desk_env));
    in_param:=stringdelim(escapefilename(in_param,desk_env));
    bin_name:=stringdelim(escapefilename(binpath,desk_env)+'7z'+DirectorySeparator+alias7z+EXEEXT);
    if sys7zlin>0 then bin_name:=alias7z+EXEEXT;
@@ -55803,16 +56030,7 @@ else listun7z_expandall;
 FormPeach.PanelProgress.Visible:=false;
 end;
 
-function sfxcreatepw:boolean; //true when the dialog is going to set the password for sfx archive creation
-begin
-{$IFDEF MSWINDOWS}
-sfxcreatepw:=(disable_twofactor=true) and (FormPeach.PanelArchive.Visible=true);
-{$ELSE}
-sfxcreatepw:=(disable_twofactor=true) and (FormPeach.PanelArchive.Top=0);
-{$ENDIF}
-end;
-
-function ask_pwkeyfile_core(sfxmode:boolean=false):integer;
+function ask_pwkeyfile_core:integer;
 var
    s1,s1b,s2:ansistring;
    encfn,eintpw,shp:boolean;
@@ -55820,38 +56038,17 @@ var
 begin
 result:=-1;
 //read previous values
+if kfhidden=false then kfvisible:=FormPW.PanelKF.Visible;
 s1:=FormPW.EditPWpass.Text;
 s1b:=FormPW.EditPWconfirm.Text;
 s2:=FormPW.EditPWkeyfile.Text;
-if sfxmode=true then //sfx archive creation: keyfile is not supported, hide keyfile input
-   begin
-   if kfhidden=false then kfvisible:=FormPW.PanelKF.Visible; //remember the panel state to restore it later
-   FormPW.LabelPWkeyfile.Visible:=false;
-   FormPW.EditPWkeyfile.Visible:=false;
-   FormPW.ButtonPWkeyfile.Visible:=false;
-   FormPW.PanelKF.Visible:=false;
-   FormPW.EditPWkeyfile.Text:='';
-   FormPW.PanelPWOpen1.AnchorSideTop.Control:=FormPW.EditPWconfirm; //close the gap left by the hidden keyfile row
-   FormPW.PanelPWOpen1.AnchorSideTop.Side:=asrBottom;
-   kfhidden:=true;
-   end
-else
-   begin
-   FormPW.LabelPWkeyfile.Visible:=true;
-   FormPW.EditPWkeyfile.Visible:=true;
-   FormPW.ButtonPWkeyfile.Visible:=true;
-   if kfhidden=true then FormPW.PanelKF.Visible:=kfvisible;
-   FormPW.PanelPWOpen1.AnchorSideTop.Control:=FormPW.ButtonPWkeyfile;
-   FormPW.PanelPWOpen1.AnchorSideTop.Side:=asrBottom;
-   kfhidden:=false;
-   end;
 if setencfn=1 then FormPW.CheckBoxEncFn.State:=cbChecked;
 if intpw=1 then
    begin
    FormPW.CheckBoxintpw.State:=cbChecked;
    FormPW.EditPWpass.Text:='';
    FormPW.EditPWconfirm.Text:='';
-   if kfhidden=false then FormPW.PanelKF.Visible:=true;
+   FormPW.PanelKF.Visible:=true;
    FormPW.EditPWpass.Enabled:=false;
    FormPW.EditPWconfirm.Enabled:=false;
    FormPW.LabelPWkeyfile.Enabled:=false;
@@ -55864,6 +56061,15 @@ else
    FormPW.EditPWpass.Enabled:=true;
    FormPW.EditPWconfirm.Enabled:=true;
    FormPW.LabelPWkeyfile.Enabled:=true;
+   kfhidden:=false;
+   if prevpanel='archive' then
+      if (FormPeach.cbType.Text=txt_sfx+' '+STR_7Z) or (FormPeach.cbType.Text=txt_sfx+' '+STR_ARC) then
+         begin
+         kfhidden:=true;
+         FormPW.PanelKF.Visible:=true;
+         FormPW.LabelPWkeyfile.enabled:=false;
+         end;
+   if kfhidden=false then FormPW.PanelKF.Visible:=kfvisible;
    FormPW.CheckBoxKeepPW.Enabled:=true;
    FormPW.CheckBoxShowPWField.Enabled:=true;
    end;
@@ -55994,12 +56200,12 @@ else
 setpwicons;
 end;
 
-function ask_pwkeyfile(sfxmode:boolean):integer;
+function ask_pwkeyfile:integer;
 begin
 //if FormPeach.StringGridList.RowCount<2 then exit;
 ask_pwkeyfile:=-1;
 repeat
-ask_pwkeyfile:=ask_pwkeyfile_core(sfxmode);
+ask_pwkeyfile:=ask_pwkeyfile_core;
 until ask_pwkeyfile>=0;
 if ask_pwkeyfile=0 then
    try //pw could be optionally tested here for extraction, caveats: 1) should not block unsupervised batch tasks; 2) multiple passwords can be used in the archive
@@ -56079,11 +56285,11 @@ function testencrypted:integer;
 var
    s:ansistring;
 begin
-testencrypted:=-1;
+result:=-1;
 if intpw=1 then begin result:=0; exit; end;
 if (fun<>'UNARC') and (fun<>'UN7Z') then //not needed for ZPAQ, encrypted ZPAQ archives always triggers appropriate pw request
    begin
-   testencrypted:=0;
+   result:=0;
    exit;
    end;
 if seemencrypted=true then
@@ -56101,7 +56307,7 @@ if seemencrypted=true then
       FormPW.Caption:=s;
       showconfirmation;
       end;
-testencrypted:=0;
+result:=0;
 end;
 
 function testencrypted_open:integer;
@@ -57885,7 +58091,7 @@ begin
                if out_param<>'' then if checkdirexists(out_param) then else CreateDir(out_param);
                filesetattr(out_param, faHidden);
                end;
-            out_param:=stringdelim('-o'+escapefilename(out_param,desk_env));
+            out_param:=stringdelim('-o'+escapefilename(notrailingsep(out_param),desk_env));
             in_param:=stringdelim(escapefilename(in_param,desk_env));
             bin_name:=stringdelim(escapefilename(binpath,desk_env)+'7z'+DirectorySeparator+alias7z+EXEEXT);
             if sys7zlin>0 then bin_name:=alias7z+EXEEXT;
@@ -57927,7 +58133,7 @@ begin
          end;
       end;
    untarafter(outname,inname,dummycl,true,optype);
-   moveafterextract(outname);
+   moveafterextract(outname,inname);
    extraction_checkintermediatedir(outname,optype);
 end;
 
@@ -59862,9 +60068,24 @@ Result:=0;
 {$ENDIF}
 end;
 
-procedure moveafterextract(var outname:ansistring);
+function test_traversal(fin,fout:ansistring):integer;
 var
-   relpath,altdest,outnameparent:ansistring;
+   s:AnsiString;
+   traversal:boolean;
+begin
+result:=0;
+{$IFDEF MSWINDOWS}
+s:='';
+traversal:=false;
+rTestTraversal(fin,fin,s,fout,traversal);
+if traversal=true then
+   if pMessageWarningYesNo(txt_11_5_dest)<>6 then result:=-1; //yes ignore detection and extract to original path, no extract to a fresh new folder inside output path
+{$ENDIF}
+end;
+
+procedure moveafterextract(var outname:ansistring; inname:ansistring);
+var
+   relpath,altdest,outnameparent,st:ansistring;
 begin
 if forcenotwillbemoved=true then
    begin
@@ -59924,6 +60145,14 @@ if (FormPeach.ComboBoxActionExtract.ItemIndex<2) and //extraction operations
    if relpath='*' then relpath:='';
 
    setaltdest(outname,altdest);
+
+   if test_traversal(outname+relpath,altdest)<>0 then
+      begin
+      st:=extractfilename(inname)+'-'+randfn;
+      if altdest[Length(altdest)]<>DirectorySeparator then altdest:=altdest+DirectorySeparator;
+      altdest:=altdest+st+directoryseparator;
+      ForceDirectories(altdest);
+      end;
 
    {$IFDEF MSWINDOWS}
    if (pos(STR_TMPEXT,outname)<>0) and (outname<>altdest) then fileop_fromnamelist(outname+relpath+'*',altdest,1,0);
@@ -60045,7 +60274,7 @@ if fun='FILEBROWSER' then
       if i=k-1 then if stayopen=true then FormPeach.Enabled:=false;
       untarafter(outname,FormPeach.StringGridExtract.Cells[8,FormPeach.StringGridExtract.Row],dummycl,true,'');
       if i=k-1 then if stayopen=true then FormPeach.Enabled:=true;
-      moveafterextract(outname);
+      moveafterextract(outname,FormPeach.StringGridExtract.Cells[8,FormPeach.StringGridExtract.Row]);
       extraction_checkintermediatedir(outname,'extract');
       FormPeach.StringGridExtract.Cells[11,FormPeach.StringGridExtract.Row]:='0';
       if FormPeach.StringGridExtract.Row<k then FormPeach.StringGridExtract.Row:=FormPeach.StringGridExtract.Row+1;
@@ -60086,7 +60315,7 @@ else
    FormPeach.Enabled:=false;
    untarafter(outname,FormPeach.EditOpenIn.Text,dummycl,true,'');
    FormPeach.Enabled:=true;
-   moveafterextract(outname);
+   moveafterextract(outname,FormPeach.EditOpenIn.Text);
    extraction_checkintermediatedir(outname,'extract');
    end;
 finally
@@ -60711,10 +60940,13 @@ end;
 
 procedure launchpjmulti(var s:ansistring);
 var
-   cl:ansistring;
+   cl,fcap:ansistring;
    P:tprocessutf8;
    linedelim:ansistring;
 begin
+fcap:=FormPeach.Caption;
+FormPeach.Caption:=txt_please_wait+'...';
+Application.ProcessMessages;
 if s<>'' then
    if ord(s[length(s)])<>$0a then s:=s+char($0d)+char($0a);
 {$IFDEF MSWINDOWS}
@@ -60745,6 +60977,7 @@ if length(cl)>3 then
    P.Free;
    end;
 until length(s)<3;
+FormPeach.Caption:=fcap;
 end;
 
 {///////////////////////////////////////////////////////////////////////////////
@@ -62419,6 +62652,7 @@ procedure populatefunmenu;
 begin
 with FormPeach do
 begin
+try
 pmfun1.caption:=TreeViewTmp.Items[0].Text;
 pmfun2.caption:=TreeViewTmp.Items[1].Text;
 pmfun3.caption:=TreeViewTmp.Items[2].Text;
@@ -62455,6 +62689,43 @@ pmfun33.caption:=TreeViewTmp.Items[32].Text;
 pmfun34.caption:=TreeViewTmp.Items[33].Text;
 {$IFDEF MSWINDOWS}pmfun35.caption:=TreeViewTmp.Items[34].Text;{$ELSE}pmfun35.visible:=false;{$ENDIF}
 CopyMenuItems(pmfunaz,po_functionsaz,0);
+except
+pmfun1.visible:=false;
+pmfun2.visible:=false;
+pmfun3.visible:=false;
+pmfun4.visible:=false;
+pmfun5.visible:=false;
+pmfun6.visible:=false;
+pmfun7.visible:=false;
+pmfun8.visible:=false;
+pmfun9.visible:=false;
+pmfun10.visible:=false;
+pmfun11.visible:=false;
+pmfun12.visible:=false;
+pmfun13.visible:=false;
+pmfun14.visible:=false;
+pmfun15.visible:=false;
+pmfun16.visible:=false;
+pmfun17.visible:=false;
+pmfun18.visible:=false;
+pmfun19.visible:=false;
+pmfun20.visible:=false;
+pmfun21.visible:=false;
+pmfun22.visible:=false;
+pmfun23.visible:=false;
+pmfun24.visible:=false;
+pmfun25.visible:=false;
+pmfun26.visible:=false;
+pmfun27.visible:=false;
+pmfun28.visible:=false;
+pmfun29.visible:=false;
+pmfun30.visible:=false;
+pmfun31.visible:=false;
+pmfun32.visible:=false;
+pmfun33.visible:=false;
+pmfun34.visible:=false;
+pmfun35.visible:=false;
+end;
 end;
 end;
 
@@ -62496,7 +62767,7 @@ if capt=txt_joinfiles then begin do_join; exit; end;
 if capt=txt_split_file then begin do_split; exit; end;
 if capt=txt_controlpanel then begin open_cpl; exit; end;
 if capt=txt_4_3_pwman then begin setpm(1); exit; end;
-if capt=txt_2_7_setpw then begin ask_pwkeyfile(sfxcreatepw); exit; end;
+if capt=txt_2_7_setpw then begin ask_pwkeyfile; exit; end;
 if capt=txt_searchfor then
    begin
    FormPeach.editun7zafilter.caption:='*';
@@ -63936,6 +64207,11 @@ begin
 on_CheckBoxAutoBrowseClick;
 end;
 
+procedure TFormPeach.CheckBoxMetacharactersClick(Sender: TObject);
+begin
+on_CheckBoxMetacharacters_click;
+end;
+
 procedure TFormPeach.ctrlalt0Execute(Sender: TObject);
 begin
 sortbrowser(13);
@@ -64919,7 +65195,7 @@ begin
 {$IFDEF MSWINDOWS}if PanelOpen.visible=true{$ELSE}if PanelOpen.top=0{$ENDIF} then ask_pwkeyfile
 else
    repeat
-   i:=ask_pwkeyfile_core(sfxcreatepw);
+   i:=ask_pwkeyfile_core;
    until i>=0;
 end;
 
@@ -65668,6 +65944,69 @@ begin
 quickextract(extractfilepath(usr_videos),'*neutral','selected');
 end;
 
+procedure TFormPeach.mhremoveClick(Sender: TObject);
+var
+   s:ansistring;
+   srec,srecf:Thistarray;
+begin
+s:=StringGridRecent.Cells[1,StringGridRecent.Row];
+if mRecent1.Caption=s then mRecent1.Caption:='';
+if mRecent2.Caption=s then mRecent2.Caption:='';
+if mRecent3.Caption=s then mRecent3.Caption:='';
+if mRecent4.Caption=s then mRecent4.Caption:='';
+if mRecent5.Caption=s then mRecent5.Caption:='';
+if mRecent6.Caption=s then mRecent6.Caption:='';
+if mRecent7.Caption=s then mRecent7.Caption:='';
+if mRecent8.Caption=s then mRecent8.Caption:='';
+if mRecent1f.Caption=s then mRecent1f.Caption:='';
+if mRecent2f.Caption=s then mRecent2f.Caption:='';
+if mRecent3f.Caption=s then mRecent3f.Caption:='';
+if mRecent4f.Caption=s then mRecent4f.Caption:='';
+if mRecent5f.Caption=s then mRecent5f.Caption:='';
+if mRecent6f.Caption=s then mRecent6f.Caption:='';
+if mRecent7f.Caption=s then mRecent7f.Caption:='';
+if mRecent8f.Caption=s then mRecent8f.Caption:='';
+srec[1]:=FormPeach.mRecent1.Caption;
+srec[2]:=FormPeach.mRecent2.Caption;
+srec[3]:=FormPeach.mRecent3.Caption;
+srec[4]:=FormPeach.mRecent4.Caption;
+srec[5]:=FormPeach.mRecent5.Caption;
+srec[6]:=FormPeach.mRecent6.Caption;
+srec[7]:=FormPeach.mRecent7.Caption;
+srec[8]:=FormPeach.mRecent8.Caption;
+checkrecent(srec);
+srecf[1]:=FormPeach.mRecent1f.Caption;
+srecf[2]:=FormPeach.mRecent2f.Caption;
+srecf[3]:=FormPeach.mRecent3f.Caption;
+srecf[4]:=FormPeach.mRecent4f.Caption;
+srecf[5]:=FormPeach.mRecent5f.Caption;
+srecf[6]:=FormPeach.mRecent6f.Caption;
+srecf[7]:=FormPeach.mRecent7f.Caption;
+srecf[8]:=FormPeach.mRecent8f.Caption;
+checkrecentf(srecf);
+StringGridRecent.DeleteRow(StringGridRecent.Row);
+FormPeach.pmhr1.Caption:=FormPeach.mRecent1.Caption;
+FormPeach.pmhr2.Caption:=FormPeach.mRecent2.Caption;
+FormPeach.pmhr3.Caption:=FormPeach.mRecent3.Caption;
+FormPeach.pmhr4.Caption:=FormPeach.mRecent4.Caption;
+FormPeach.pmhr5.Caption:=FormPeach.mRecent5.Caption;
+FormPeach.pmhr6.Caption:=FormPeach.mRecent6.Caption;
+FormPeach.pmhr7.Caption:=FormPeach.mRecent7.Caption;
+FormPeach.pmhr8.Caption:=FormPeach.mRecent8.Caption;
+FormPeach.pmhr1f.Caption:=FormPeach.mRecent1f.Caption;
+FormPeach.pmhr2f.Caption:=FormPeach.mRecent2f.Caption;
+FormPeach.pmhr3f.Caption:=FormPeach.mRecent3f.Caption;
+FormPeach.pmhr4f.Caption:=FormPeach.mRecent4f.Caption;
+FormPeach.pmhr5f.Caption:=FormPeach.mRecent5f.Caption;
+FormPeach.pmhr6f.Caption:=FormPeach.mRecent6f.Caption;
+FormPeach.pmhr7f.Caption:=FormPeach.mRecent7f.Caption;
+FormPeach.pmhr8f.Caption:=FormPeach.mRecent8f.Caption;
+sethistory;
+populaterecenticonsf;
+populaterecenticons;
+populatetree;
+end;
+
 procedure TFormPeach.mhrenamef2Click(Sender: TObject);
 begin
 if {$IFDEF MSWINDOWS}PanelOpen.Visible=true{$ELSE}PanelOpen.Top<>10000{$ENDIF} then rename_files('rename');
@@ -65680,6 +66019,24 @@ FormPaths.MemoPaths.Lines:=list_utils.cllog;
 FormPaths.Caption:=txt_10_8_log;
 //FormPaths.Visible:=true;
 FormPaths.ShowModal;
+end;
+
+procedure TFormPeach.mshowbClick(Sender: TObject);
+begin
+if pshowb=0 then pshowb:=1 else pshowb:=0;
+populatetree;
+end;
+
+procedure TFormPeach.mshowfsClick(Sender: TObject);
+begin
+if pshowfs=0 then pshowfs:=1 else pshowfs:=0;
+populatetree;
+end;
+
+procedure TFormPeach.mshowhClick(Sender: TObject);
+begin
+if pshowhistory=0 then pshowhistory:=1 else pshowhistory:=0;
+populatetree;
 end;
 
 procedure TFormPeach.pmbatchtestClick(Sender: TObject);
@@ -66389,7 +66746,7 @@ var
    i:integer;
 begin
 repeat
-i:=ask_pwkeyfile_core(disable_twofactor);
+i:=ask_pwkeyfile_core;
 until i>=0;
 getarccaption(FormPeach.cbType.Text);
 end;
@@ -68709,8 +69066,13 @@ end;
 procedure TFormPeach.mpeautilsClick(Sender: TObject);
 var
    cl:ansistring;
+   i:integer;
 begin
 cl:=stringdelim(escapefilename(executable_path,desk_env)+'pea'+EXEEXT);
+if StringGridList.RowCount>=2 then
+   if StringGridList.Cells[1,1]<>'' then
+      for i:=1 to FormPeach.StringGridList.RowCount-1 do
+         if FormPeach.StringGridList.Cells[16,i]='1' then cl:=cl+' '+stringdelim(escapefilename(FormPeach.StringGridList.Cells[12,i],desk_env));
 execute_cl_process(cl);
 end;
 
@@ -69408,6 +69770,7 @@ else
 pmadvf.Checked:=madvfilters.Checked;
 except
 end;
+if (fun='UN7Z') or (fun='UNARC') then f5refreshExecute(nil);
 end;
 
 procedure TFormPeach.shiftctrlGExecute(Sender: TObject);
@@ -75229,6 +75592,7 @@ end;
 procedure TFormPeach.mfilterbrowserClick(Sender: TObject);
 begin
 if filterbrowser=1 then setfilterbrowser(0) else setfilterbrowser(1);
+if (fun='UN7Z') or (fun='UNARC') then f5refreshExecute(nil);
 end;
 
 procedure TFormPeach.pmadvfClick(Sender: TObject);
@@ -75611,6 +75975,11 @@ end;
 procedure TFormPeach.mprofileencrypt7zClick(Sender: TObject);
 begin
 applypreset('13.txt');
+end;
+
+procedure TFormPeach.mprofilepeaencClick(Sender: TObject);
+begin
+applypreset('16.txt');
 end;
 
 procedure TFormPeach.mprofilefastzipClick(Sender: TObject);
@@ -76631,6 +77000,7 @@ if fun='FILEBROWSER' then
 if fun='UN7Z' then
    begin
    if checklistsel<>0 then exit;
+   if (filterbrowser=1) and (madvfilters.checked=true) then exit;
    if StringGridList.Cells[2,StringGridList.Row]=txt_list_isfolder then //open folder
       begin
       EditUn7zaFilter.Text:=StringGridList.Cells[12,StringGridList.Row]+directoryseparator+'*';
@@ -79683,7 +80053,7 @@ if FormPeach.StringGridList.RowCount<2 then exit;
             ltime:=0;
             rLast(ptmpdir+directoryseparator,'*',faAnyFile,true,ltime);
             if ltime>stime then
-               case pMessagePreview(txt_6_9_uconf+char($0d)+char($0a)+txt_8_6_clear) of
+               case pMessagePreview(extractfilename(FormPeach.EditOpenIn.Caption)+char($0d)+char($0a)+txt_6_9_uconf+char($0d)+char($0a)+txt_8_6_clear) of
                   7: tobrowser_fromarchiver; //no
                   6: syncedit_archive; //yes
                   1: begin //yes+clear temp edited files

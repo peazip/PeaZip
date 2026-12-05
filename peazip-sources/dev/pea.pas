@@ -262,6 +262,8 @@ unit pea; //Main form of pea executable, providing GUI to file tools, pea/unpea 
  1.34     20261011  G.Tani      Started enabling range check
                                 New cross-platform pure Pascal recoursive non-empty directory delete routine replaces use of system commands
                                 NONE mode in wipe routine adapted for background file deletion, previously alias of QUICK mode
+ 1.35     20261128  G.Tani      PeaUtils now supports check MoTW, save checksum/hash, search SHA256 online
+                                Improved range checking
 
 (C) Copyright 2006 Giorgio Tani giorgio.tani.software@gmail.com
 
@@ -282,7 +284,7 @@ The program is released under GNU LGPL http://www.gnu.org/licenses/lgpl.txt
     Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 }
 
-{$mode objfpc}{$H+}
+{$mode objfpc}{$H+}{$R+}
 {$IFDEF DARWIN}
 {$modeswitch ObjectiveC1}
 {$linkframework CoreFoundation}
@@ -451,7 +453,7 @@ type
   Type fileofbyte = file of byte;
 
 const
-  P_RELEASE          = '1.34'; //declares release version for the entire build
+  P_RELEASE          = '1.35'; //declares release version for the entire build
   //PEAUTILS_RELEASE   = '1.3'; //declares for reference last peautils release
   PEA_FILEFORMAT_VER = 1;
   PEA_FILEFORMAT_REV = 6; //version and revision declared to be implemented must match with the ones in pea_utils, otherwise a warning will be raised (form caption)
@@ -3045,7 +3047,7 @@ if upcase(algo)<>'NOALGO' then
    case upcase(algo) of
       'TRIATS','TRITSA','TRISAT','SRIATS','SRITSA','SRISAT','HRIATS','HRITSA','HRISAT':
       begin
-      for k:=0 to authsize-1 do sbuf1[k]:=auth[k];
+      for k:=0 to 15 do sbuf1[k]:=auth[k];
       for k:=16 to 31 do sbuf1[k]:=auth2[k-16];
       for k:=32 to 47 do sbuf1[k]:=auth3[k-32];
       SHA3_384Init(ct384);
@@ -6583,8 +6585,8 @@ if Adler32_on then
          sdig:=FormReport.StringGridInput.Cells[8,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            Adler32Update(Adler,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            Adler32Update(Adler,@sbuf,length(sdig));
             end;
          end;
       Adler32Final(Adler);
@@ -6610,8 +6612,8 @@ if CRC16_on then
          sdig:=FormReport.StringGridInput.Cells[9,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            CRC16Update(CRC16,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            CRC16Update(CRC16,@sbuf,length(sdig));
             end;
          end;
       CRC16Final(CRC16);
@@ -6637,8 +6639,8 @@ if CRC24_on then
          sdig:=FormReport.StringGridInput.Cells[10,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            CRC24Update(CRC24,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            CRC24Update(CRC24,@sbuf,length(sdig));
             end;
          end;
       CRC24Final(CRC24);
@@ -6647,7 +6649,6 @@ if CRC24_on then
          'HEX':
          begin
          FormReport.StringGridInput.Cells[10,t+1]:=hexstr(@pgpsig,sizeof(pgpsig));
-         FormReport.StringGridInput.Cells[10,t+1]:=lowercase(hexstr(@CRC24,sizeof(CRC24)));
          end;
          'LSBHEX': FormReport.StringGridInput.Cells[10,t+1]:=hexstr(@CRC24,sizeof(CRC24));
          'BASE64': FormReport.StringGridInput.Cells[10,t+1]:=base64str(@pgpsig,sizeof(CRC24))
@@ -6665,8 +6666,8 @@ if CRC32_on then
          sdig:=FormReport.StringGridInput.Cells[11,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            CRC32Update(CRC32,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            CRC32Update(CRC32,@sbuf,length(sdig));
             end;
          end;
       CRC32Final(CRC32);
@@ -6692,8 +6693,8 @@ if CRC64_on then
          sdig:=FormReport.StringGridInput.Cells[12,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            CRC64Update(CRC64,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            CRC64Update(CRC64,@sbuf,length(sdig));
             end;
          end;
       CRC64Final(CRC64);
@@ -6714,8 +6715,8 @@ if ED2K_on then
          sdig:=FormReport.StringGridInput.Cells[13,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            ED2K_Update(ED2KContext,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            ED2K_Update(ED2KContext,@sbuf,length(sdig));
             end;
          end;
       ED2K_Final(ED2KContext,ED2KRes);
@@ -6744,8 +6745,8 @@ if MD4_on then
          sdig:=FormReport.StringGridInput.Cells[14,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            MD4Update(MD4Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            MD4Update(MD4Context,@sbuf,length(sdig));
             end;
          end;
       MD4Final(MD4Context,MD4Digest);
@@ -6766,8 +6767,8 @@ if MD5_on then
          sdig:=FormReport.StringGridInput.Cells[15,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            MD5Update(MD5Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            MD5Update(MD5Context,@sbuf,length(sdig));
             end;
          end;
       MD5Final(MD5Context,MD5Digest);
@@ -6788,8 +6789,8 @@ if RIPEMD160_on then
          sdig:=FormReport.StringGridInput.Cells[16,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            RMD160Update(RMD160Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            RMD160Update(RMD160Context,@sbuf,length(sdig));
             end;
          end;
       RMD160Final(RMD160Context,RMD160Digest);
@@ -6810,8 +6811,8 @@ if SHA1_on then
          sdig:=FormReport.StringGridInput.Cells[17,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            SHA1Update(SHA1Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            SHA1Update(SHA1Context,@sbuf,length(sdig));
             end;
          end;
       SHA1Final(SHA1Context,SHA1Digest);
@@ -6832,8 +6833,8 @@ if Blake2s_on then
          sdig:=FormReport.StringGridInput.Cells[18,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            blake2s_update(Blake2sContext,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            blake2s_update(Blake2sContext,@sbuf,length(sdig));
             end;
          end;
       blake2s_Final(Blake2sContext,Blake2sDigest);
@@ -6854,8 +6855,8 @@ else FormReport.StringGridInput.ColWidths[18]:=0;
          sdig:=FormReport.StringGridInput.Cells[18,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            SHA224Update(SHA224Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            SHA224Update(SHA224Context,@sbuf,length(sdig));
             end;
          end;
       SHA224Final(SHA224Context,SHA224Digest);
@@ -6876,8 +6877,8 @@ if SHA256_on then
          sdig:=FormReport.StringGridInput.Cells[19,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            SHA256Update(SHA256Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            SHA256Update(SHA256Context,@sbuf,length(sdig));
             end;
          end;
       SHA256Final(SHA256Context,SHA256Digest);
@@ -6898,8 +6899,8 @@ if SHA3_256_on then
          sdig:=FormReport.StringGridInput.Cells[20,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            SHA3_256Update(SHA3_256Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            SHA3_256Update(SHA3_256Context,@sbuf,length(sdig));
             end;
          end;
       SHA3_256Final(SHA3_256Context,SHA3_256Digest);
@@ -6920,8 +6921,8 @@ if Blake2b_on then
          sdig:=FormReport.StringGridInput.Cells[21,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            blake2b_update(Blake2bContext,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            blake2b_update(Blake2bContext,@sbuf,length(sdig));
             end;
          end;
       blake2b_Final(Blake2bContext,Blake2bDigest);
@@ -6942,8 +6943,8 @@ else FormReport.StringGridInput.ColWidths[21]:=0;
          sdig:=FormReport.StringGridInput.Cells[21,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            SHA384Update(SHA384Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            SHA384Update(SHA384Context,@sbuf,length(sdig));
             end;
          end;
       SHA384Final(SHA384Context,SHA384Digest);
@@ -6964,8 +6965,8 @@ if SHA512_on then
          sdig:=FormReport.StringGridInput.Cells[22,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            SHA512Update(SHA512Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            SHA512Update(SHA512Context,@sbuf,length(sdig));
             end;
          end;
       SHA512Final(SHA512Context,SHA512Digest);
@@ -6986,8 +6987,8 @@ if SHA3_512_on then
          sdig:=FormReport.StringGridInput.Cells[23,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            SHA3_512Update(SHA3_512Context,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            SHA3_512Update(SHA3_512Context,@sbuf,length(sdig));
             end;
          end;
       SHA3_512Final(SHA3_512Context,SHA3_512Digest);
@@ -7008,8 +7009,8 @@ if Whirlpool_on then
          sdig:=FormReport.StringGridInput.Cells[24,i];
          if sdig<>'' then
             begin
-            for j:=1 to sizeof(sdig) do sbuf[j]:=byte(sdig[j]);
-            Whirl_Update(WhirlContext,@sbuf,sizeof(sdig));
+            for j:=1 to length(sdig) do sbuf[j]:=byte(sdig[j]);
+            Whirl_Update(WhirlContext,@sbuf,length(sdig));
             end;
          end;
       Whirl_Final(WhirlContext,WhirlDigest);
@@ -7641,7 +7642,7 @@ var
    fa:file of byte;
    sizea,total:qword;
    i,x,y,numreada,nrows,prows,noffs,wrbytes:integer;
-   bufa:array[0..65534]of byte;
+   bufa:array[0..65535]of byte;
    bufhex:array[0..15,0..4095]of byte;
 begin
 exitcode:=-1;
@@ -7712,9 +7713,9 @@ repeat
    repeat
       for x:=0 to 15 do
          begin
-         bufhex[x,y]:=bufa[i];
+         if i<numreada then bufhex[x,y]:=bufa[i];
          i:=i+1;
-         if i=numreada then break;
+         if i>=numreada then break;
          end;
       y:=y+1;
    until i>=numreada;
@@ -7738,6 +7739,7 @@ repeat
       hexs1:='';
       SetLength(hexs, Length(astr)*2);
       BinToHex(@astr[1], @hexs[1], Length(astr));
+      SetLength(hexs,32);
       hexs1:=hexs[1]+hexs[2]+' '+hexs[3]+hexs[4]+' '+hexs[5]+hexs[6]+' '+hexs[7]+hexs[8]+' '+
              hexs[9]+hexs[10]+' '+hexs[11]+hexs[12]+' '+hexs[13]+hexs[14]+' '+hexs[15]+hexs[16]+' '+
              hexs[17]+hexs[18]+' '+hexs[19]+hexs[20]+' '+hexs[21]+hexs[22]+' '+hexs[23]+hexs[24]+' '+
@@ -8153,9 +8155,9 @@ for i:=0 to ListMemoUtilsInput.Lines.Count do
    if length(ListMemoUtilsInput.Lines[i])>1 then
       in_param:=in_param+stringdelim(escapefilename(ListMemoUtilsInput.Lines[i],desk_env))+' ';
 case ComboBoxUtils.ItemIndex of
-   21: begin end;
-   22: begin end;
-   23: begin end;
+   31: begin end;
+   32: begin end;
+   33: begin end;
    else if in_param='' then exit;
    end;
 case ComboBoxUtils.ItemIndex of
@@ -8174,12 +8176,22 @@ case ComboBoxUtils.ItemIndex of
    12: cl:=bin_name+' CHECK HEX CRC32 CRC64 MD5 RIPEMD160 SHA1 BLAKE2S SHA256 SHA3_256 ON '+in_param;
    13: cl:=bin_name+' CHECK HEX ALL ON '+in_param;
    14: cl:=bin_name+' CHECK HEX LIST ON '+in_param;
-   15: cl:=bin_name+' RFS AUTONAME ASK NONE BATCH '+stringdelim(ListMemoUtilsInput.Lines[0]); //one file
-   16: cl:=bin_name+' RFJ '+stringdelim(ListMemoUtilsInput.Lines[0])+' BATCH AUTONAME'; //one file (strictly)
-   17: cl:=bin_name+' COMPARE '+in_param; //two files or one file (ask for second file, ignores more files)
-   18: cl:=bin_name+' HEXPREVIEW '+stringdelim(ListMemoUtilsInput.Lines[0]);  //one file
-   19: cl:=bin_name+' TEXTPREVIEW '+stringdelim(ListMemoUtilsInput.Lines[0]);  //one file
-   20: begin
+   15: cl:=bin_name+' MOTW '+in_param;
+   16: cl:=bin_name+' MOTWFULL '+in_param;
+   17: cl:=bin_name+' CHECK HEX CRC32SAVE ON '+in_param;
+   18: cl:=bin_name+' CHECK HEX MD5SAVE ON '+in_param;
+   19: cl:=bin_name+' CHECK HEX SHA1SAVE ON '+in_param;
+   20: cl:=bin_name+' CHECK HEX SHA256SAVE ON '+in_param;
+   21: cl:=bin_name+' CHECK HEX BLAKE2BSAVE ON '+in_param;
+   22: cl:=bin_name+' CHECK HEX SHA256G ON '+in_param;
+   23: cl:=bin_name+' CHECK HEX SHA256J ON '+in_param;
+   24: cl:=bin_name+' CHECK HEX SHA256V ON '+in_param;
+   25: cl:=bin_name+' RFS AUTONAME ASK NONE BATCH '+stringdelim(ListMemoUtilsInput.Lines[0]); //one file
+   26: cl:=bin_name+' RFJ '+stringdelim(ListMemoUtilsInput.Lines[0])+' BATCH AUTONAME'; //one file (strictly)
+   27: cl:=bin_name+' COMPARE '+in_param; //two files or one file (ask for second file, ignores more files)
+   28: cl:=bin_name+' HEXPREVIEW '+stringdelim(ListMemoUtilsInput.Lines[0]);  //one file
+   29: cl:=bin_name+' TEXTPREVIEW '+stringdelim(ListMemoUtilsInput.Lines[0]);  //one file
+   30: begin
       if MessageDlg('Do you want to securely delete selected file(s)? The operation can''t be undone and files will be not recoverable', mtWarning, [mbYes,mbNo], 0)=6 then
          begin
          cl:=bin_name+' WIPE MEDIUM '+in_param;
@@ -8206,7 +8218,7 @@ case ComboBoxUtils.ItemIndex of
          end
       else exit;
       end;
-   21: begin
+   31: begin
       {$IFDEF MSWINDOWS}
       in_param:=ComboBoxUnits.Caption;
       if MessageDlg('The operation can take some time, depending on the size of the disk, continue?', mtInformation, [mbYes,mbNo], 0)=6 then
@@ -8217,7 +8229,7 @@ case ComboBoxUtils.ItemIndex of
       exit;
       {$ENDIF}
       end;
-   22: begin
+   32: begin
       {$IFDEF MSWINDOWS}
       in_param:=ComboBoxUnits.Caption;
       if MessageDlg('The operation can take some time, depending on the size of the disk, continue?', mtInformation, [mbYes,mbNo], 0)=6 then
@@ -8228,7 +8240,7 @@ case ComboBoxUtils.ItemIndex of
       exit;
       {$ENDIF}
       end;
-   23: cl:=bin_name+' ENVSTR';
+   33: cl:=bin_name+' ENVSTR';
 end;
 if validatecl(cl)<>0 then
    begin
@@ -8315,7 +8327,7 @@ LabelOpenfileSearch.Visible:=False;
 LabelOpenfileSelect.Visible:=False;
 LabelOpenfileSep.Visible:=False;
 ButtonUtilsReset.Enabled:=False;
-if ComboBoxUtils.ItemIndex<>23 then
+if ComboBoxUtils.ItemIndex<>33 then
    begin
    ComboBoxUnits.Visible:=true;
    getunits;
@@ -8343,15 +8355,25 @@ case ComboBoxUtils.ItemIndex of
    12: enabledropmenu;
    13: enabledropmenu;
    14: enabledropmenu;
-   15: enabledropmenu;
+   15: enabledropmenu;//MoTW
    16: enabledropmenu;
-   17: enabledropmenu;
+   17: enabledropmenu;//Save checksum
    18: enabledropmenu;
    19: enabledropmenu;
    20: enabledropmenu;
-   21: disabledropmenu;
-   22: disabledropmenu;
-   23: disabledropmenu;
+   21: enabledropmenu;
+   22: enabledropmenu;//search sha256
+   23: enabledropmenu;
+   24: enabledropmenu;
+   25: enabledropmenu;
+   26: enabledropmenu;
+   27: enabledropmenu;
+   28: enabledropmenu;
+   29: enabledropmenu;
+   30: enabledropmenu;
+   31: disabledropmenu;
+   32: disabledropmenu;
+   33: disabledropmenu;
 end;
 end;
 
@@ -8892,6 +8914,7 @@ if paramcount>0 then
       begin
       try
       kfun:=strtoint(paramstr(2));
+      if (kfun>34) or (kfun<0) then kfun:=12;//if error or over max supported function index, fall back to default action
       FormPea.Visible:=True;
       FormPea.ComboBoxUtils.ItemIndex:=kfun;
       FormPea.ComboBoxUtilsChange(nil);

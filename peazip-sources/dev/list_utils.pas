@@ -135,6 +135,7 @@ unit list_utils;
                                 Improved sanitization of input string in stringdelim: the string is discarded if already containing the quotation character, to avoid propagating strings which can be not correctly handled in scripts
                                 Improved sanitization of input file names, checking and rejecting non valid file names and sanitizing relative file names
  0.71     20261006  G.Tani      New cross-platform pure Pascal recoursive non-empty directory delete routine replaces use of system commands
+ 0.72     20261126  G.Tani      New safeguard function to detect junctions (Windows) and prevent possible path taversal evasion
 
 (C) Copyright 2006 Giorgio Tani giorgio.tani.software@gmail.com
 The program is released under GNU LGPL http://www.gnu.org/licenses/lgpl.txt
@@ -203,6 +204,7 @@ var
   cllog:TStringList;
   pmode:integer = 0;//set, and changed, in main unit
   logcommands:integer = 0;//set, and changed, in main unit
+  metacharsmode:integer = 0;//set, and changed, in main unit
 
 //represent a time string with suffixes
 function nicetime(s: ansistring): ansistring;
@@ -462,13 +464,12 @@ function validatecl(var s: ansistring): integer;
 //command string sanitization for real console instance, meant as additional control to validatecl
 function validatecl_console(var s: ansistring): integer;
 
+{$IFDEF MSWINDOWS}
+//(Windows) test traversal evasion on extract then move to destination, against existing directory junctions in output path
+function rTestTraversal(dir,rdir,reldir,fout: ansistring; var traversal:boolean): integer;
 //get comspec and Windows version
-{$IFDEF MSWINDOWS}
 procedure getwinenv(var wincomspec, winver: ansistring);
-{$ENDIF}
-
 //get comspec and Windows version (advanced)
-{$IFDEF MSWINDOWS}
 procedure getwinenvadv(var wincomspec, winver, majmin: ansistring);
 {$ENDIF}
 
@@ -742,6 +743,72 @@ begin
   if rList = INCOMPLETE_FUNCTION then
     rList := SUCCESS;
 end;
+
+{$IFDEF MSWINDOWS}
+//(Windows) test traversal evasion on extract then move to destination, against existing directory junctions in output path
+function rTestTraversal(dir,rdir,reldir,fout: ansistring; var traversal:boolean): integer;
+var
+  r: TSearchRec;
+  fattrib: qword;
+  finddata: TWin32FindData;
+  hFind: THandle;
+begin
+  result := INCOMPLETE_FUNCTION;
+  if traversal=true then exit;
+  traversal:=false;
+  if FindFirst(dir + '*', faAnyFile, r) = 0 then
+  begin
+    try
+       repeat
+        if ((r.Name <> '.') and (r.Name <> '..')) then
+          begin
+            if (r.Attr and faDirectory) <> 0 then
+               if DirectoryExists(fout+reldir+r.Name) then
+                  begin
+                  hFind:=FindFirstFile(pchar(fout+reldir+r.Name),finddata);
+                  if hFind <> INVALID_HANDLE_VALUE then
+                     if ((finddata.dwFileAttributes and FILE_ATTRIBUTE_REPARSE_POINT) <>0) and (finddata.dwReserved0=IO_REPARSE_TAG_MOUNT_POINT) then
+                        begin
+                        traversal:=true;
+                        FindClose(r);
+                        Windows.FindClose(hFind);
+                        exit;
+                        end;
+                  end;
+          end;
+        until findnext(r) <> 0;
+    except
+      FindClose(r);
+      result := LIST_ERROR;
+      exit;
+    end;
+    FindClose(r);
+  end;
+  if traversal=true then exit;
+  if FindFirst(dir + '*', fattrib or faDirectory, r) = 0 then
+     begin
+     try
+        repeat
+          if ((r.Attr and faDirectory) <> 0) and (r.Name <> '.') and (r.Name <> '..') then
+          begin
+            if dir+(r.Name)+DirectorySeparator<>rdir then
+               reldir:=copy(dir+(r.Name)+DirectorySeparator,length(rdir)+1,length(dir+(r.Name)+DirectorySeparator)-length(rdir)-1)+directoryseparator
+            else
+               reldir:='';
+            rTestTraversal(dir + (r.Name) + DirectorySeparator,rdir,reldir,fout,traversal);
+          end;
+        until findnext(r) <> 0;
+      except
+        FindClose(r);
+        result := LIST_RECURSION_ERROR;
+        exit;
+      end;
+      FindClose(r);
+    end;
+  if result = INCOMPLETE_FUNCTION then
+    result := SUCCESS;
+end;
+{$ENDIF}
 
 //return the name of first object found in directory, check if dir contains 1 object or more (break if contains more than 1 file, nfiles=2)
 function checksingle(dir, mask: ansistring;
@@ -1753,12 +1820,14 @@ end;
 {$ENDIF}
 
 {$IFDEF MSWINDOWS}
-function winreserved(var s:ansistring): boolean;
+function winreserved(s:ansistring): boolean;
+var
+  sr:ansistring;
 begin
 result:=false;
-cutextension(s);
-s:=upcase(s);
-case s of
+sr:=upcase(s); //for extra safety the name is tested as upcase, in case it gets transformed later
+cutextension(sr); //for extra safety test the name only ignoring extension, in case extension gets removed later
+case sr of
 'CON','PRN','AUX','NUL',
 'COM1','COM2','COM3','COM4','COM5','COM6','COM7','COM8','COM9',
 'LPT1','LPT2','LPT3','LPT4','LPT5','LPT6','LPT7','LPT8','LPT9': result:=true;
@@ -1786,16 +1855,15 @@ var
 begin
 result:=-1;
 if s='' then begin result:=0; exit; end;
-//a single StringReplace pass can be bypassed by nested patterns (e.g. '......///' collapses to '../'), repeat until the string is stable
-repeat
-   prev:=s;
-   s:=StringReplace(s,'../','', [rfReplaceAll]);
-   s:=StringReplace(s,'..\','', [rfReplaceAll]);
-   s:=StringReplace(s,'..'+DirectorySeparator,'', [rfReplaceAll]);
-until s=prev;
+repeat//rfreplaceall flag replaces all instances in the original string only, recursion is needed to assure a sequence is removed from the destination string
+prev:=s;
+s:=StringReplace(s,'../','', [rfReplaceAll]);
+s:=StringReplace(s,'..\','', [rfReplaceAll]);
+s:=StringReplace(s,'..'+DirectorySeparator,'', [rfReplaceAll]);
 {s:=StringReplace(s,'./','', [rfReplaceAll]);
 s:=StringReplace(s,'.\','', [rfReplaceAll]);
 s:=StringReplace(s,'.'+DirectorySeparator,'', [rfReplaceAll]);}
+until s=prev;
 result:=0;
 end;
 
@@ -1841,7 +1909,10 @@ sf := extractfilename(s);
 //reserved characters, filename only (others are checked for the full name)
 if pos('\', sf) <> 0 then exit;
 if pos('/', sf) <> 0 then exit;
+{$IFNDEF LINUX}
+//allowed only in Linux for Samba shares syntax
 if pos(':', sf) <> 0 then exit;
+{$ENDIF}
 {$IFDEF MSWINDOWS}
 //reserved filenames (Windows)
 if winreserved(sf)=true then exit;
@@ -1877,7 +1948,10 @@ for i := 0 to 31 do
 //reserved characters
 if pos('\', s) <> 0 then exit;
 if pos('/', s) <> 0 then exit;
+{$IFNDEF LINUX}
+//allowed only in Linux for Samba shares syntax
 if pos(':', s) <> 0 then exit;
+{$ENDIF}
 if pos('*', s) <> 0 then exit;
 if pos('?', s) <> 0 then exit;
 if pos('<', s) <> 0 then exit;
@@ -1887,8 +1961,7 @@ if pos('       ', s) <> 0 then exit;
 {$IFDEF MSWINDOWS}
 if pos('"', s) <> 0 then exit;
 if wintrailing(s)=true then exit;
-//reserved filenames (Windows)
-s1 := extractfilename(s);
+s1 := extractfilename(s);//test reserved names, extract file name for extra safety as it should be already so
 if winreserved(s1) then exit;
 {$ELSE}
 if pos(correctdelimiter(s), s) <> 0 then exit;
@@ -2435,6 +2508,9 @@ var
 begin
 result := -1;
 if s = '' then exit;
+
+if metacharsmode=1 then if testmetachars(s)<>0 then exit;
+
 if pos(REJECTED_STRING,s)<>0 then exit;//rejection string, in depth safeguard to discard the containing cl if an appropriate check did not happened earlier: if a string sanitization routine has failed to produce a valid output it replaces the offending input with the rejection string
 for i := 0 to 31 do if pos(char(i), s) <> 0 then exit; //illegal characters, including $0a and $0d separators
 if pos('       ',s)<>0 then exit; //more than 6 consecutive spaces may be intentional attempt to hamper readability (as in 7-Zip)

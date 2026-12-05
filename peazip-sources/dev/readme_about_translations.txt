@@ -1,6 +1,7 @@
-Notes to 11.4 release
+Notes to 11.5 release
 
-No existing string modified.
+Existing strings modified:
+txt_5_3_profilepassword: Protect with password,
 
 = GENERAL NOTES =
 

@@ -88,7 +88,7 @@ The program is released under GNU LGPL http://www.gnu.org/licenses/lgpl.txt
     Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 }
 
-{$mode objfpc}{$H+}
+{$mode objfpc}{$H+}{$R+}
 {$INLINE ON}
 
 interface
@@ -700,9 +700,9 @@ FCA_EAX_init(cxe, @pw_array, pw_len, hdr);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_size:=sizeof(hdr);
 for k:=0 to pw_len-1 do pw_array[k]:=0;
@@ -739,9 +739,9 @@ FCf_EAX_init(cxf, @pw_array, pw_len, hdr);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_size:=sizeof(hdr);
 for k:=0 to pw_len-1 do pw_array[k]:=0;
@@ -778,9 +778,9 @@ FCs_EAX_init(cxs, @pw_array, pw_len, hdr);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_size:=sizeof(hdr);
 for k:=0 to pw_len-1 do pw_array[k]:=0;
@@ -816,9 +816,9 @@ FCA_EAX256_init(cxe, @pw_array, pw_len, hdr);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_size:=sizeof(hdr);
 for k:=0 to pw_len-1 do pw_array[k]:=0;
@@ -854,9 +854,9 @@ FCf_EAX256_init(cxf, @pw_array, pw_len, hdr);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_size:=sizeof(hdr);
 for k:=0 to pw_len-1 do pw_array[k]:=0;
@@ -892,9 +892,9 @@ FCS_EAX256_init(cxs, @pw_array, pw_len, hdr);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_size:=sizeof(hdr);
 for k:=0 to pw_len-1 do pw_array[k]:=0;
@@ -932,9 +932,9 @@ FCA_EAX256_initP(cxe, @pw_array, pw_len, hdr, niter, tkdf);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 //word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_data[14]:=$00; //verification at the end
 hdr_data[15]:=$00;
@@ -974,9 +974,9 @@ FCf_EAX256_initP(cxf, @pw_array, pw_len, hdr, niter, tkdf);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 //word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_data[14]:=$00; //verification at the end
 hdr_data[15]:=$00;
@@ -1016,9 +1016,9 @@ FCS_EAX256_initP(cxs, @pw_array, pw_len, hdr, niter, tkdf);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 //word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_data[14]:=$00; //verification at the end
 hdr_data[15]:=$00;
@@ -1056,9 +1056,9 @@ FCA_HMAC_init(cxh, @pw_array, pw_len, hdr);
 // generate the encryption header
 hdr_data[0]:=$00; //hdr.FCAsig;
 hdr_data[1]:=$00; //hdr.Flags;
-dword2bytebuf(hdr.Salt[0],hdr_data,2);
-dword2bytebuf(hdr.Salt[1],hdr_data,6);
-dword2bytebuf(hdr.Salt[2],hdr_data,10);
+longint2bytebuf(hdr.Salt[0],hdr_data,2);
+longint2bytebuf(hdr.Salt[1],hdr_data,6);
+longint2bytebuf(hdr.Salt[2],hdr_data,10);
 word2bytebuf(hdr.PW_Ver,hdr_data,14);
 hdr_size:=sizeof(hdr);
 for k:=0 to pw_len-1 do pw_array[k]:=0;
@@ -1245,23 +1245,10 @@ function pea_parse_crypto_subheader ( read_data:array of byte;                  
                                       ):integer;                                //note that the function will exit at all error condition (excluded INCOMPLETE_FUNCTION); in this way it will always be returned the code of the first error encountered
 begin
 pea_parse_crypto_subheader:=INCOMPLETE_FUNCTION;
-hdr.Salt[0]:=read_data[2] + (read_data[3] shl 8) + (read_data[4] shl 16) + (read_data[5] shl 24);
-hdr.Salt[1]:=read_data[6] + (read_data[7] shl 8) + (read_data[8] shl 16) + (read_data[9] shl 24);
-hdr.Salt[2]:=read_data[10] + (read_data[11] shl 8) + (read_data[12] shl 16) + (read_data[13] shl 24);
-hdr.PW_Ver:=read_data[14] + (read_data[15] shl 8);
-{//unneeded since FCAsig and Flags information is declared in stream header; bytes are zeroed
-hdr.FCAsig:=read_data[0];
-hdr.Flags:=read_data[1];
-if ((hdr.FCASig<>C_FCA_Sig) or (hdr.Flags and $F0 <> $A0)) then
-   begin
-   pea_parse_crypto_subheader:=INVALID_ENCRYPTION_HEADER;
-   exit;
-   end;
-if hdr.Flags and $02 <> 0 then
-   begin
-   pea_parse_crypto_subheader:=NOT_SUPPORTED_COMPRESSION_MODE;
-   exit;
-   end;}
+move(read_data[2],hdr.Salt[0],sizeof(hdr.Salt[0]));
+move(read_data[6],hdr.Salt[1],sizeof(hdr.Salt[1]));
+move(read_data[10],hdr.Salt[2],sizeof(hdr.Salt[2]));
+move(read_data[14],hdr.PW_Ver,sizeof(hdr.PW_Ver));
 pea_parse_crypto_subheader:=SUCCESS;
 end;
 
@@ -1270,10 +1257,10 @@ function pea_parse_crypto_subheaderf ( read_data:array of byte;                 
                                       ):integer;                                //note that the function will exit at all error condition (excluded INCOMPLETE_FUNCTION); in this way it will always be returned the code of the first error encountered
 begin
 pea_parse_crypto_subheaderf:=INCOMPLETE_FUNCTION;
-fhdr.Salt[0]:=read_data[2] + (read_data[3] shl 8) + (read_data[4] shl 16) + (read_data[5] shl 24);
-fhdr.Salt[1]:=read_data[6] + (read_data[7] shl 8) + (read_data[8] shl 16) + (read_data[9] shl 24);
-fhdr.Salt[2]:=read_data[10] + (read_data[11] shl 8) + (read_data[12] shl 16) + (read_data[13] shl 24);
-fhdr.PW_Ver:=read_data[14] + (read_data[15] shl 8);
+move(read_data[2],fhdr.Salt[0],sizeof(fhdr.Salt[0]));
+move(read_data[6],fhdr.Salt[1],sizeof(fhdr.Salt[1]));
+move(read_data[10],fhdr.Salt[2],sizeof(fhdr.Salt[2]));
+move(read_data[14],fhdr.PW_Ver,sizeof(fhdr.PW_Ver));
 pea_parse_crypto_subheaderf:=SUCCESS;
 end;
 
@@ -1282,10 +1269,10 @@ function pea_parse_crypto_subheaders ( read_data:array of byte;                 
                                       ):integer;                                //note that the function will exit at all error condition (excluded INCOMPLETE_FUNCTION); in this way it will always be returned the code of the first error encountered
 begin
 pea_parse_crypto_subheaders:=INCOMPLETE_FUNCTION;
-shdr.Salt[0]:=read_data[2] + (read_data[3] shl 8) + (read_data[4] shl 16) + (read_data[5] shl 24);
-shdr.Salt[1]:=read_data[6] + (read_data[7] shl 8) + (read_data[8] shl 16) + (read_data[9] shl 24);
-shdr.Salt[2]:=read_data[10] + (read_data[11] shl 8) + (read_data[12] shl 16) + (read_data[13] shl 24);
-shdr.PW_Ver:=read_data[14] + (read_data[15] shl 8);
+move(read_data[2],shdr.Salt[0],sizeof(shdr.Salt[0]));
+move(read_data[6],shdr.Salt[1],sizeof(shdr.Salt[1]));
+move(read_data[10],shdr.Salt[2],sizeof(shdr.Salt[2]));
+move(read_data[14],shdr.PW_Ver,sizeof(shdr.PW_Ver));
 pea_parse_crypto_subheaders:=SUCCESS;
 end;
 

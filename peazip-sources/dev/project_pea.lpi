@@ -36,7 +36,7 @@
         <PackageName Value="LCL"/>
       </Item2>
     </RequiredPackages>
-    <Units Count="73">
+    <Units Count="74">
       <Unit0>
         <Filename Value="project_pea.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -65,8 +65,8 @@
         <Filename Value="pea_utils.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="4"/>
-        <TopLine Value="432"/>
-        <CursorPos X="25" Y="451"/>
+        <TopLine Value="1049"/>
+        <CursorPos Y="1061"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
       </Unit3>
@@ -74,7 +74,8 @@
         <Filename Value="list_utils.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="3"/>
-        <CursorPos X="113" Y="3432"/>
+        <TopLine Value="2427"/>
+        <CursorPos X="46" Y="2434"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
       </Unit4>
@@ -87,7 +88,7 @@
         <UnitName Value="UnitReport"/>
         <EditorIndex Value="1"/>
         <TopLine Value="61"/>
-        <CursorPos X="25" Y="68"/>
+        <CursorPos X="20" Y="68"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -99,8 +100,8 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <IsVisibleTab Value="True"/>
-        <TopLine Value="241"/>
-        <CursorPos X="127" Y="264"/>
+        <TopLine Value="256"/>
+        <CursorPos X="19" Y="265"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -264,8 +265,8 @@
       <Unit32>
         <Filename Value="fcrypta.pas"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="52"/>
-        <CursorPos X="24" Y="256"/>
+        <TopLine Value="77"/>
+        <CursorPos X="37" Y="86"/>
         <UsageCount Value="10"/>
       </Unit32>
       <Unit33>
@@ -342,7 +343,7 @@
         <EditorIndex Value="2"/>
         <TopLine Value="40"/>
         <CursorPos X="25" Y="53"/>
-        <UsageCount Value="34"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit43>
       <Unit44>
@@ -554,124 +555,136 @@
         <CursorPos X="3" Y="113"/>
         <UsageCount Value="10"/>
       </Unit72>
+      <Unit73>
+        <Filename Value="crc24.pas"/>
+        <UnitName Value="CRC24"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="85"/>
+        <CursorPos X="3" Y="80"/>
+        <UsageCount Value="10"/>
+      </Unit73>
     </Units>
-    <JumpHistory Count="29" HistoryIndex="28">
+    <JumpHistory Count="30" HistoryIndex="29">
       <Position1>
         <Filename Value="pea.pas"/>
-        <Caret Line="7902" Column="20" TopLine="7887"/>
+        <Caret Line="3625" Column="19" TopLine="3592"/>
       </Position1>
       <Position2>
         <Filename Value="pea.pas"/>
-        <Caret Line="8166" Column="29" TopLine="8155"/>
+        <Caret Line="3661" Column="19" TopLine="3628"/>
       </Position2>
       <Position3>
         <Filename Value="pea.pas"/>
-        <Caret Line="8895" Column="28" TopLine="8872"/>
+        <Caret Line="3687" Column="19" TopLine="3654"/>
       </Position3>
       <Position4>
         <Filename Value="pea.pas"/>
-        <Caret Line="140" Column="37" TopLine="126"/>
+        <Caret Line="3720" Column="19" TopLine="3687"/>
       </Position4>
       <Position5>
         <Filename Value="pea.pas"/>
-        <Caret Line="176" Column="39" TopLine="152"/>
+        <Caret Line="3744" Column="19" TopLine="3711"/>
       </Position5>
       <Position6>
         <Filename Value="pea.pas"/>
-        <Caret Line="190" Column="55" TopLine="166"/>
+        <Caret Line="3800" Column="19" TopLine="3767"/>
       </Position6>
       <Position7>
         <Filename Value="pea.pas"/>
-        <Caret Line="5192" Column="22" TopLine="5181"/>
+        <Caret Line="3852" Column="22" TopLine="3819"/>
       </Position7>
       <Position8>
         <Filename Value="pea.pas"/>
-        <Caret Line="5193" Column="50" TopLine="5182"/>
+        <Caret Line="3879" Column="25" TopLine="3846"/>
       </Position8>
       <Position9>
         <Filename Value="pea.pas"/>
-        <Caret Line="5205" Column="49" TopLine="5182"/>
+        <Caret Line="3942" Column="39" TopLine="3918"/>
       </Position9>
       <Position10>
         <Filename Value="pea.pas"/>
-        <Caret Line="5214" Column="52" TopLine="5191"/>
+        <Caret Line="7710" Column="71" TopLine="7697"/>
       </Position10>
       <Position11>
         <Filename Value="pea.pas"/>
-        <Caret Line="5250" Column="56" TopLine="5227"/>
+        <Caret Line="7645" Column="18" TopLine="7629"/>
       </Position11>
       <Position12>
         <Filename Value="pea.pas"/>
-        <Caret Line="5251" Column="61" TopLine="5228"/>
+        <Caret Line="7641" Column="72" TopLine="7629"/>
       </Position12>
       <Position13>
         <Filename Value="pea.pas"/>
-        <Caret Line="5311" Column="70" TopLine="5288"/>
+        <Caret Line="7645" Column="24" TopLine="7629"/>
       </Position13>
       <Position14>
         <Filename Value="pea.pas"/>
-        <Caret Line="5379" Column="56" TopLine="5356"/>
+        <Caret Line="6117" Column="25" TopLine="6096"/>
       </Position14>
       <Position15>
         <Filename Value="pea.pas"/>
-        <Caret Line="5380" Column="61" TopLine="5357"/>
+        <Caret Line="7640" Column="69" TopLine="7623"/>
       </Position15>
       <Position16>
         <Filename Value="pea.pas"/>
-        <Caret Line="5254" Column="37" TopLine="5246"/>
+        <Caret Line="1010" Column="31" TopLine="990"/>
       </Position16>
       <Position17>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="3434" Column="20" TopLine="3416"/>
+        <Filename Value="pea.pas"/>
+        <Caret Line="1446" Column="31" TopLine="1413"/>
       </Position17>
       <Position18>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="3438" Column="18" TopLine="3428"/>
+        <Filename Value="pea.pas"/>
+        <Caret Line="2318" Column="31" TopLine="2285"/>
       </Position18>
       <Position19>
         <Filename Value="pea.pas"/>
-        <Caret Line="5322" Column="62" TopLine="5321"/>
+        <Caret Line="2485" Column="26" TopLine="2452"/>
       </Position19>
       <Position20>
         <Filename Value="pea.pas"/>
-        <Caret Line="5571" Column="60" TopLine="5563"/>
+        <Caret Line="4240" Column="25" TopLine="4206"/>
       </Position20>
       <Position21>
         <Filename Value="pea.pas"/>
-        <Caret Line="7774" Column="6" TopLine="7750"/>
+        <Caret Line="4690" Column="25" TopLine="4656"/>
       </Position21>
       <Position22>
         <Filename Value="pea.pas"/>
-        <Caret Line="5463" Column="16" TopLine="5458"/>
+        <Caret Line="5080" Column="22" TopLine="5046"/>
       </Position22>
       <Position23>
         <Filename Value="pea.pas"/>
-        <Caret Line="5294" Column="19" TopLine="5280"/>
+        <Caret Line="5490" Column="22" TopLine="5456"/>
       </Position23>
       <Position24>
         <Filename Value="pea.pas"/>
-        <Caret Line="5292" Column="19" TopLine="5280"/>
+        <Caret Line="5731" Column="28" TopLine="5697"/>
       </Position24>
       <Position25>
         <Filename Value="pea.pas"/>
-        <Caret Line="5279" Column="19" TopLine="5265"/>
+        <Caret Line="6017" Column="26" TopLine="5983"/>
       </Position25>
       <Position26>
         <Filename Value="pea.pas"/>
-        <Caret Line="5274" Column="19" TopLine="5265"/>
+        <Caret Line="6018" Column="30" TopLine="5984"/>
       </Position26>
       <Position27>
         <Filename Value="pea.pas"/>
-        <Caret Line="5096" Column="11" TopLine="5082"/>
+        <Caret Line="6052" Column="74" TopLine="6046"/>
       </Position27>
       <Position28>
         <Filename Value="pea.pas"/>
-        <Caret Line="5054" Column="29" TopLine="5044"/>
+        <Caret Line="6053" Column="21" TopLine="6045"/>
       </Position28>
       <Position29>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="3437" Column="13" TopLine="3428"/>
+        <Filename Value="pea.pas"/>
+        <Caret Line="6110" Column="61" TopLine="6086"/>
       </Position29>
+      <Position30>
+        <Filename Value="pea.pas"/>
+        <Caret Line="6117" Column="25" TopLine="6086"/>
+      </Position30>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>

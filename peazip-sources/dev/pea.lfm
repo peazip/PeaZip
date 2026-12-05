@@ -868,7 +868,7 @@ object FormPea: TFormPea
         Width = 400
         BorderSpacing.Left = 12
         BorderSpacing.Right = 6
-        DropDownCount = 23
+        DropDownCount = 24
         ItemHeight = 15
         ItemIndex = 12
         Items.Strings = (
@@ -887,6 +887,16 @@ object FormPea: TFormPea
           'Checksum/Hash (common algorithms)'
           'Checksum/Hash (all supported algorithms)'
           'Analyze files and folders'
+          'Check Zone.Identifier (MoTW)'
+          'Check Zone.Identifier (MoTW) (full report)'
+          'Save CKSUM'
+          'Save MD5SUM'
+          'Save SHA1SUM'
+          'Save SHA256SUM'
+          'Save B2SUM'
+          'Search SHA256 / Google'
+          'Search SHA256 / Jotti VirusScan'
+          'Search SAH256 / VirusTotal'
           'Split file // select a single file'
           'Join spanned file // select a single .001 file'
           'Compare byte to byte // select one or two files'
