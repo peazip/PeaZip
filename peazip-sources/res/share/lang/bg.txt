@@ -3,16 +3,16 @@
 11.5
 Превод: Любомир Симеонов
 Корекция: Живко Жеков
-Последна корекция: 20261003
+Последна корекция: 20261206
 
 === PeaZip text group ===
 
-txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
-txt_11_5_mc: Force checking metacharacters in commands
-txt_11_5_sh: Side bar groups
-txt_11_5_st: Standard options
-txt_11_4_maxsize: Input size exceeds maximum supported size
-txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
+txt_11_5_dest: Пътят на местоназначение изглежда съдържа пренасочване(я) извън предвидените директории, да продължи ли въпреки това? "Не" ще извлече данните в нова нова папка.
+txt_11_5_mc: Принудителна проверка на метасимволите в командите
+txt_11_5_sh: Групи странични ленти
+txt_11_5_st: Стандартни опции
+txt_11_4_maxsize: Входящият размер надвишава максимално поддържания размер
+txt_11_4_mc: Скриптът ще съдържа потенциално опасни метасимволи (т.е. конкатенация на команди, разширение на променливи), да продължи ли въпреки това?
 txt_11_3_cr: Ниво на компресия
 txt_11_3_showcr: Показвай ниво на компресия
 txt_11_2_comp: Оригиналното име и разширение на файла винаги се запазват, когато се използват формат с чиста компресия (Brotli, BZip2, GZip, XZ, Zstd...), освен ако не се използва опцията TAR преди, заменяща името на изходния файл.
