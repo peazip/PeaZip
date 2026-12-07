@@ -3,14 +3,14 @@ German - Deutsch
 11.5
 Translated by: Vacon
 Last rev. by: Andrain
-Last rev.: 20261021
+Last rev.: 20261207
 
 === PeaZip text group ===
 
-txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
-txt_11_5_mc: Force checking metacharacters in commands
-txt_11_5_sh: Side bar groups
-txt_11_5_st: Standard options
+txt_11_5_dest: Der Zielpfad scheint Umleitungen zu enthalten, die aus den vorgesehenen Verzeichnissen herausführen – trotzdem fortfahren? „Nein“ entpackt die Daten in einem neuen Ordner.
+txt_11_5_mc: Überprüfung der Metazeichen in Befehlen erzwingen
+txt_11_5_sh: Seitenleisten-Gruppen
+txt_11_5_st: Standardoptionen
 txt_11_4_maxsize: Die Eingabe ist größer als die maximal unterstützte Länge.
 txt_11_4_mc: Das Skript enthält potenziell gefährliche Metazeichen (z. B. Befehlsketten, Variablenexpansion). Möchten Sie dennoch fortfahren?
 txt_11_3_cr: Komprimierungsverhältnis
