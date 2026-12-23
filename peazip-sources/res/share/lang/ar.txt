@@ -2,43 +2,43 @@
 Arabic - عربي
 11.5
 Translated by: MFM Dawdeh
-Last rev. by:فتحي الداودية
-Last rev.: 20251030
+Last rev. by: Jalal Al Rashdi - jssrom
+Last rev.: 20261223
 
 === PeaZip text group ===
 
-txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
-txt_11_5_mc: Force checking metacharacters in commands
-txt_11_5_sh: Side bar groups
-txt_11_5_st: Standard options
-txt_11_4_maxsize: Input size exceeds maximum supported size
-txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
-txt_11_3_cr: Compression Ratio
-txt_11_3_showcr: Show compression as Compression Ratio
-txt_11_2_comp: Original file name and extension are always preserved when using pure compression formats (Brotli, BZip2, GZip, XZ, Zstd...), unless TAR before option is used, overriding Output file name.
-txt_11_2_funexp: Type or select any of supported app's function (run on selected files, if applicable)
-txt_11_1_pp: Skipping pre-parse step the app may not detect possible archive issues in advance, and may not display correctly some archives. Anyway, extraction is unaffected by this setting.
-txt_11_0_adv: Advanced and format-specific options
-txt_11_0_bt: Batch test archives
-txt_11_0_good: Good
-txt_11_0_items: items
-txt_11_0_native: Native
-txt_11_0_pr: Rate password entropy
-txt_11_0_rendering: Rendering
-txt_11_0_sch: Schedule execution of the task defined in the GUI as CLI script
-txt_11_0_sharp: Sharp
-txt_11_0_soft: Soft
-txt_11_0_strong: Strong
-txt_11_0_vw: Very weak
-txt_11_0_w: Weak
-txt_10_9_deletearchive: Delete archive
-txt_10_9_kfl: Keyfile size limited to first 100MB
-txt_10_9_mb: Middle mouse button click
-txt_10_8_log: Commands log
-txt_10_8_rv: Create recovery volumes
-txt_10_8_bk: Execute small workloads in background
-txt_10_8_params: Pass command line as separate parameters
-txt_10_8_untarerr: TAR name does not match archive name. It is possible to try to open the archive to manually extract the TAR content.
+txt_11_5_dest: يبدو أن مسار الوجهة يحتوي على إعادة توجيه خارج المجلدات المقصودة، هل تريد المتابعة على أي حال؟ عند اختيار "لا" ستُحفظ البيانات المستخرجة في مجلد جديد.
+txt_11_5_mc: فرض التحقق من الرموز الخاصة في الأوامر
+txt_11_5_sh: مجموعات الشريط الجانبي
+txt_11_5_st: الخيارات القياسية
+txt_11_4_maxsize: حجم الإدخال يتجاوز الحد الأقصى المدعوم
+txt_11_4_mc: سيحتوي السكربت على رموز خاصة قد تكون خطرة (مثل دمج الأوامر أو توسيع المتغيرات)، هل تريد المتابعة على أي حال؟
+txt_11_3_cr: نسبة الضغط
+txt_11_3_showcr: عرض الضغط كنسبة ضغط
+txt_11_2_comp: يُحتفظ دائمًا باسم الملف الأصلي وامتداده عند استخدام صيغ الضغط الخالصة (Brotli وBZip2 وGZip وXZ وZstd...)، ما لم يُستخدم خيار "TAR قبل"، ويكون ذلك بدلًا من اسم ملف الإخراج.
+txt_11_2_funexp: اكتب أو اختر أيًا من وظائف التطبيق المدعومة (تُنفَّذ على الملفات المحددة، إن أمكن)
+txt_11_1_pp: عند تخطي التحليل المسبق قد لا يكتشف التطبيق مشكلات الأرشيف المحتملة مسبقًا، وقد لا يعرض بعض الأرشيفات بشكل صحيح. على أي حال، لا يؤثر هذا الإعداد في الاستخراج.
+txt_11_0_adv: خيارات متقدمة وخاصة بالصيغة
+txt_11_0_bt: اختبار مجموعة أرشيفات
+txt_11_0_good: جيدة
+txt_11_0_items: عناصر
+txt_11_0_native: أصلي
+txt_11_0_pr: قياس عشوائية كلمة السر
+txt_11_0_rendering: رسم الأيقونات
+txt_11_0_sch: جدولة تنفيذ المهمة المحددة في الواجهة الرسومية كسكربت سطر أوامر
+txt_11_0_sharp: حاد
+txt_11_0_soft: ناعم
+txt_11_0_strong: قوية
+txt_11_0_vw: ضعيفة جدًا
+txt_11_0_w: ضعيفة
+txt_10_9_deletearchive: حذف الأرشيف
+txt_10_9_kfl: حجم ملف المفتاح محدود بأول 100 ميجابايت
+txt_10_9_mb: النقر بزر الماوس الأوسط
+txt_10_8_log: سجل الأوامر
+txt_10_8_rv: إنشاء وحدات تخزين للاسترداد
+txt_10_8_bk: تنفيذ المهام الصغيرة في الخلفية
+txt_10_8_params: تمرير سطر الأوامر كمعاملات منفصلة
+txt_10_8_untarerr: اسم TAR لا يطابق اسم الأرشيف. يمكن محاولة فتح الأرشيف لاستخراج محتوى TAR يدويًا.
 txt_10_7_errload: لا يمكن عرض الصورة
 txt_10_7_errfile: لم يتم العثور على الملف
 txt_10_7_first: الأول
@@ -60,7 +60,7 @@ txt_10_5_pathlock: العناصر في هذا المسار داخل الأرشي
 txt_10_5_type_description_rar: RAR: تنسيق أرشيف ملكي بنسبة ضغط عالية، مدعوم عبر ضاغط خارجي
 txt_10_5_sh: إظهار الملفات والمجلدات المخفية في نظام الملفات
 txt_10_5_ntfsalt: هذا التنسيق قادر على تخزين تدفقات بيانات NTFS البديلة، بما في ذلك علامة الويب
-txt_10_4_moving: (Moving)
+txt_10_4_moving: (يتم النقل)
 txt_10_3_classic: كلاسيكي
 txt_10_3_ascii: يُنصح باستخدام أحرف ASCII فقط في كلمات السر لتنسيق الأرشيف الحالي (حروف بحالتيها وأرقام ورموز خاصة).
 txt_10_3_minimal: أدنى
@@ -353,7 +353,7 @@ txt_6_4_expand: توسيع علامات التبويب
 txt_6_4_full: مسارات كامله
 txt_6_4_new: جديد
 txt_6_4_openintab: فتح في علامة تبويب جديده
-txt_6_4_paths:المسارات
+txt_6_4_paths: المسارات
 txt_6_4_prepdirn: اسم الدليل المسبق
 txt_6_4_relative: المسارات النسبية
 txt_6_4_tabbar: شريط علامة التبويب
@@ -437,15 +437,15 @@ txt_5_3_profilebest:  صيغة مستوى جدا Z7 افضل ضغط،
 txt_5_3_profileadvanced: 7Z ضغط متقدم ، تنسيق 
 txt_5_3_profilenormal: العادي ، متوافق مع معظم النازعين  ZIP ضغط
 txt_5_3_profileveryfast: سريع للغاية ، موصى به لملفات الوسائط المتعددة الكبيرة ZIP ضغط
-txt_5_3_profilepassword: الشكلZ7 ، حماية بكلمة سر
+txt_5_3_profilepassword: حماية بكلمة سر،
 txt_5_3_profile10mb: الحفاظ على الاخراج اقل من 25 م ب، لقيود مرفق البريد
 txt_5_3_profilesfx: الاستخراج التلقائي ، لن يحتاج المستلم الى برنامج استخراج
-txt_5_3_cml:لغة قائمة سياق النظام
+txt_5_3_cml: لغة قائمة سياق النظام
 txt_5_3_cmlmessage: انقر نقرا مزدوجا على لغة قائمة السياق المطلوبة وتاكيد دمج السجل. يجب اعادة تطبيق هذا الاعداد عند تثبيت / تحديث التطبيق او بعد استخدام معالج تكامل النظام.
 txt_5_3_exc: تسود مرشحات الاستبعاد على مرشحات التضمين
-txt_5_3_ia:تشمل ايضا
+txt_5_3_ia: تشمل ايضا
 txt_5_3_io: تضمين فقط
-txt_5_3_rec: Recurse subdirs
+txt_5_3_rec: تطبيق على المجلدات الفرعية
 txt_5_3_resetsi: (اعاده تكوين تكامل النظام (قائمه السياق ، ارسالالى ، اقترانات الملفات؟
 txt_5_2_oadd: ارشفه الى المسار الاصلي
 txt_5_2_zerodelete: هل تريد حذف والكتابة فوق مع كافة الملفات المحددة 0 ؟ لا يمكن التراجع عن العملية ولن يتم استرداد الملفات
@@ -498,7 +498,7 @@ txt_5_0_ps: هنا PowerShell افتح
 txt_5_0_perf: العروض
 txt_5_0_pictures: صور
 txt_5_0_removeall: ازالة الكل
-txt_5_0_resetbookmarks:(اعادة تعيين العناوين الفرعي الى الافتراضي؟ (يمكن بعد ذلك تخصيص العناوين الفرعي باستخدام العناوين الفرعية> تنظيم
+txt_5_0_resetbookmarks: (اعادة تعيين العناوين الفرعي الى الافتراضي؟ (يمكن بعد ذلك تخصيص العناوين الفرعي باستخدام العناوين الفرعية> تنظيم
 txt_5_0_sh: تاريخ الجلسة
 txt_5_0_skip: تخطي تعداد محتوى الدلائل في التخطيط
 txt_5_0_videos: افلام
@@ -567,7 +567,7 @@ txt_4_3_pwmanpwhint: ينصح بوضع كلمة سر يوصي بتعيين كل�
 txt_4_3_pwmanmaster: تعيين/تغيير كلمة السر الرئيسية
 txt_4_3_pwmanlist: قائمة كلمة لسر 
 txt_4_3_pwman: ادارة كلمة لسر 
-txt_4_3_pwmancorr:(اداره كلمه السر يبدو العبث او معطوب. الحفاظ على اداره كلمه السر على اي حال ومحاولة لاسترداد قائمه كلمه السر الحالية ، اذا كنت تثق بها ؟ (لا سيتم اعاده تعيين كلمه السر مدير ، موصي به
+txt_4_3_pwmancorr: (اداره كلمه السر يبدو العبث او معطوب. الحفاظ على اداره كلمه السر على اي حال ومحاولة لاسترداد قائمه كلمه السر الحالية ، اذا كنت تثق بها ؟ (لا سيتم اعاده تعيين كلمه السر مدير ، موصي به
 txt_4_3_expplp: (نص عادي  (جميع الاستعمالات
 txt_4_3_recsrc: البحث العودية بشكل افتراضي
 txt_4_3_resetpm: اعاده تعيين كلمه السر مدير ؟ سيتم حذف كافة كلمات السر المحفوظة
@@ -613,7 +613,7 @@ txt_3_1_downloads: التنزيلات
 txt_3_1_lib: مكتبات
 txt_3_1_more: اكثر
 txt_3_1_openasarchive: مفتوح كارشيف
-txt_3_1_sendto:مجلد القائمة ارسال الى المستخدم
+txt_3_1_sendto: مجلد القائمة ارسال الى المستخدم
 txt_3_1_pathexc: تجاوز الحد الاقصى لحجم المسار المسموح به
 txt_3_1_recent: الاخيرة
 txt_3_1_plsmartmin: تشغيل مصغر، فتح المعرض/الاحتفاظ فقط اذا لزم الامر
@@ -673,7 +673,7 @@ txt_2_8_typeunit: اسم نوع الوحدة المنطقية او الفيزي�
 txt_2_8_usedefaultoutpath: استخدام مسار الاخراج الافتراضي
 txt_2_7_experimental:  (التجريبية، راجع وثائق)
 txt_2_7_optional:  (اختياري)
-txt_2_7_list_tryflatorpw:، الحلول الممكنة: جرب طريقة العرض المسطحة (F6) ، وفر كلمة السر (F9) ، واحصل على نسخة جديدة من الارشيف
+txt_2_7_list_tryflatorpw: ، الحلول الممكنة: جرب طريقة العرض المسطحة (F6) ، وفر كلمة السر (F9) ، واحصل على نسخة جديدة من الارشيف
 txt_2_7_separate: اضافة كل كائن الى ارشيف منفصلة
 txt_2_7_pwsupported: الارشفة مع كلمة لسر 
 txt_2_7_cancel: الغاء الامر
@@ -761,7 +761,7 @@ txt_2_3_home: الصفحة الرئيسية للمستخدم
 txt_2_3_on_pw: في عمليات استخراج/قائمة/اختبار من القوائم للنظام:
 txt_2_3_test_pw100: اختبار التشفير < 100 م ب المحفوظات
 txt_2_3_test_pw: (اختبار للتشفير  (قد تكون بطيئة
-txt_exclude_recourse: "استبعاد" recurse subdirs
+txt_exclude_recourse: تطبيق "الاستبعاد" على المجلدات الفرعية
 txt_action_extopen: "استخراج ومفتوحة مع التطبيق المقترن" العمل
 txt_error_passwordnotmatch: "كلمة لسر" و "تاكيد كلمة لسر" لا يتطابق مع حقول، يرجى تصحيحها
 txt_action_preview: "عمل "معاينة مع التطبيق المقترن
@@ -775,22 +775,22 @@ txt_stream:  (تعيين من قبل "تيار التحكم")
 txt_slowermem:  (ابطا، المزيد من الذاكرة)
 txt_store:  (مخزن، اسرع)
 txt_newfolder:  (في المجلد الجديد)
-txt_7z_exitcodeunknown:: خطا غير معروف في الوظيفة
+txt_7z_exitcodeunknown: : خطا غير معروف في الوظيفة
 txt_list_isfolder:  [مجلد]
-txt_none: <none>
+txt_none: <لا شيء>
 txt_fd: 1.44 م ب القرص المرن
 txt_7z_exitcode1: 1: تحذير: خطا غير فادح؛ اي بعض الملفات مفقودة او مؤمن
 txt_attach10: 10 (م ب (مرفق بحد اقصى
 txt_7z_exitcode2: 2: حدث خطا فادح
 txt_7z_exitcode255: 255: توقف الوظيفة حسب المستخدم
-txt_fat32: 4 GB FAT32 file
-txt_dvd: 4.7 GB DVD
-txt_attach5: 5 MB attachment
-txt_cd650:650 MB CD
+txt_fat32: ملف FAT32 بحجم 4 جيجابايت
+txt_dvd: قرص DVD بسعة 4.7 جيجابايت
+txt_attach5: مرفق بحجم 5 ميجابايت
+txt_cd650: قرص CD بسعة 650 ميجابايت
 txt_7z_exitcode7: 7: خطا: حصلت على سطر الاوامر غير صحيحة
-txt_cd700: 700 MB CD
+txt_cd700: قرص CD بسعة 700 ميجابايت
 txt_type_description_7z: 7Z: الغنية ميزة ارشفة تنسيق مع نسبة انضغاط عالية
-txt_dvddl: 8.5 GB DVD DL
+txt_dvddl: قرص DVD DL بسعة 8.5 جيجابايت
 txt_7z_exitcode8: 8: خطا: لا توجد ذاكرة كافية للعملية المطلوبة
 txt_abort: من المقرر احباط عمليات نسخ/نقل الملفات؟
 txt_about: حول
@@ -823,7 +823,7 @@ txt_ignore_sel: "تجاهل مسارات دائما لاستخراج "المحد
 txt_key_hint: الحاق التجزئة ل ملف مفتاح كلمة سر؛ يمكن فك تشفيرها الارشيف PeaZip والتطبيقات الاخرى بعد نفس المعيار، او دخول التجزئة كجزء من كلمة لسر 
 txt_timestamp: الطابع الزمني بالحاق اسم الارشيف
 txt_appoptions: خيارات التطبيق
-txt_type_description_arc:عودة الصوت القناة: ارشيفي تجريبي ، قوي وفعال وغني بالمميزات
+txt_type_description_arc: عودة الصوت القناة: ارشيفي تجريبي ، قوي وفعال وغني بالمميزات
 txt_archive: ارشيف
 txt_un7z_browse_ok: ارشيف تصفحها بنجاح
 txt_interface: واجهة المستعرض الارشيف
@@ -883,7 +883,7 @@ txt_copyto: نسخ الى...
 txt_create: انشاء
 txt_create_archive: انشاء ارشيف
 txt_title_create: انشاء ارشيف، ضغط، تشفير، وتقسيم...
-txt_create_keyfile:انشاء ملف مفتاح
+txt_create_keyfile: انشاء ملف مفتاح
 txt_create_folder: انشاء مجلد جديد
 txt_create_theme: انشاء موضوع من الاعدادات الحالية
 txt_rr: انشاء سجلات الانتعاش
@@ -903,7 +903,7 @@ txt_theme_default: السمة الافتراضية
 txt_hard_reset_hint: حذف العناوين الفرعية الملف
 txt_desktop: سطح المكتب
 txt_dictionary: قاموس
-txt_dirs: dir(s),
+txt_dirs: مجلد (مجلدات)،
 txt_dis: توضيح:
 txt_disk_cleanup: تنظيف القرص
 txt_disk_defrag: الغاء تجزئة القرص
@@ -970,14 +970,14 @@ txt_filetools: ملف الادوات
 txt_files: ملفات،
 txt_nfiles: ملفات
 txt_fs: نظام الملفات
-txt_filters_recourse: filters recurse subdirs 
+txt_filters_recourse: تطبيق المرشحات على المجلدات الفرعية
 txt_filters: مرشحات
 txt_flat: (مسطحة  (اظهار الكل
 txt_list_flat: طريقة عرض مسطحة:
 txt_unit_floppy: قرص مرن
 txt_foldername: اسم المجلد
 txt_nfolders: مجلدات
-txt_error_input_multi:تلقائيا "TAR before" والا يمكنك اختيار تنسيق آخر. تلميح: اختار تنسيق الارشيف بعد اختيار بيانات الادخال: سيتم تعيين مفتاح  .TAR archive before,لحفظ المدخلات في "TAR before" شكل يسمح ملف واحد كمدخلات. يمكنك استخدام مفتاح
+txt_error_input_multi: تلقائيا "TAR before" والا يمكنك اختيار تنسيق آخر. تلميح: اختار تنسيق الارشيف بعد اختيار بيانات الادخال: سيتم تعيين مفتاح  .TAR archive before,لحفظ المدخلات في "TAR before" شكل يسمح ملف واحد كمدخلات. يمكنك استخدام مفتاح
 txt_fwd: للامام
 txt_list_found: وجدت
 txt_free: مجانا
@@ -1020,7 +1020,7 @@ txt_integrity: التحقق من سلامة
 txt_chunk_size: مخصص غير صحيح الحجم، يرجى تصحيح ذلك في قيمة رقمية
 txt_invertsel: عكس التحديد
 txt_type_exe: هو وندوز القابل للتنفيذ ، هل تريد تشغيله؟ ("لا" لمحاولة فتحه كارشيف) تلميح: قد لا تعمل بعض الملفات التنفيذية بشكل صحيح ما لم يتم استخراج الارشيف بالكامل من قبل
-txt_return_to_archive:مفتوح حاليا ؛ هل تريد تصفحه؟
+txt_return_to_archive: مفتوح حاليا ؛ هل تريد تصفحه؟
 txt_not_accessible: لم يعد موجودا
 txt_type_unsupported: ليس من نوع ارشيف مدعومة
 txt_checkname_failed: ليس اسما صالحا.
@@ -1047,7 +1047,7 @@ txt_list_details: (قائمة  (مع التفاصيل
 txt_list_all: قائمة الكل
 txt_list_disp: (عرض قائمة كائن (كائنات
 txt_list_sel: (تحديد قائمة كائن (كائنات
-txt_toggle_warning:قائمة عرض مسطح لمحتوى المسار قد يستغرق وقتاً طويلاً ، تابع على اي حال؟
+txt_toggle_warning: قائمة عرض مسطح لمحتوى المسار قد يستغرق وقتاً طويلاً ، تابع على اي حال؟
 txt_loadfile: تحميل ملف
 txt_loadlayout: تحميل تخطيط
 txt_unit_hd: القرص المحلي
@@ -1084,7 +1084,7 @@ txt_singlethread: ليست خاصية تعدد
 txt_none2: لا شيء
 txt_nonsolid: غير- صلبة
 txt_level_normal: عادي
-txt_copy_error:لم يتم نسخها او نقلها بنجاح ، رمز الخطا:
+txt_copy_error: لم يتم نسخها او نقلها بنجاح ، رمز الخطا:
 txt_description: ملاحظات
 txt_compare_second: حدد ملف المقارنة  الان مع
 txt_peaobj: كائن عنصر التحكم
@@ -1121,17 +1121,17 @@ txt_parameters: المعلمات:
 txt_error_partial: استخراج جزئية لم تنفذ لنوع الارشيف الحالي
 txt_passes: الترخيصات
 txt_pw: كلمة لسر 
-txt_pwlength:طول كلمة لسر  بالحروف  (4..64) 
+txt_pwlength: طول كلمة لسر  بالحروف  (4..64) 
 txt_un7z_browse_pw: قد تكون كلمة لسر مطلوبة
 txt_un7z_browse_pw_other: قد تكون كلمة سر خاطئة
 txt_paste: لصق
 txt_path: المسار:
-txt_pea_appcolor:لون تطبيق  
+txt_pea_appcolor: لون تطبيق  
 txt_pea_textcolor: لون نص البازلاء
 txt_type_description_pea: البازلاء: تنسيق ارشيف توجه الامن مع الضغط السريع
 txt_peazip_new: PeaZip  (مثيل جديد)
-txt_peazip_help:PeaZip صفحات الدعم 
-txt_peazip_web:PeaZip موقع المشروع 
+txt_peazip_help: PeaZip صفحات الدعم 
+txt_peazip_web: PeaZip موقع المشروع 
 txt_performall: اداء كافة الخوارزميات معتمدة
 txt_name_provide: اسم جديد  (يرجى تجنب \/: *؟ ' " < >  | الاحرف)
 txt_upxorstrip: الرجاء اختيار قطاع و/او UPX في الثنائي
@@ -1242,13 +1242,13 @@ txt_theme: الموضوع
 txt_icons_found: تحميل السمة بنجاح.
 txt_themename: اسم الموضوع
 txt_icons_not_found: الموضوع لم يتم تحميلها بشكل صحيح. حاول التبديل الى السمة الافتراضية، او الى معروف العامل واحد.
-txt_theme_create_success:موضوع تم انشاؤه بنجاح في
+txt_theme_create_success: موضوع تم انشاؤه بنجاح في
 txt_theming: تطبيق السمات
 txt_extand_error: يمكن انجاز هذه الوظيفة على كائن مفرد في الوقت
 txt_threads: المواضيع
 txt_titlescolor: لون العناوين
 txt_to: الى
-txt_toggle_browseflat:تبديل الاستعراض/العرض المسطح (اظهار الكل)
+txt_toggle_browseflat: تبديل الاستعراض/العرض المسطح (اظهار الكل)
 txt_toggle_historybookmarks: تبديل التاريخ/العناوين الفرعية
 txt_toolbarscolor: لون القضبان
 txt_tools: ادوات
@@ -1341,7 +1341,7 @@ txt_2_3_options: الخيارات
 txt_2_3_overexisting: الكتابة فوق الملفات الموجودة
 txt_2_3_pw: كلمة السر
 txt_2_3_skipexisting: تخطي الملفات الموجودة
-txt_job_unknown:: تمت مصادفة خطا غير معروف
+txt_job_unknown: : تمت مصادفة خطا غير معروف
 txt_stdjob:  [الرسوم المتحركة سوف تتوقف عند الانتهاء لمهمة]
 txt_benchmarkjob:  [نظام سوف يستجيب ببطء اثناء تشغيل المؤشر المرجعي  (حوالي دقيقة)]
 txt_defragjob:  [لن تستجيب اثناء الغاء الامر تجزئة، يمكنك ان تدع تشغيله في الخلفية]
