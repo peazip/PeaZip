@@ -449,7 +449,7 @@ txt_5_3_rec: Rekurzivno podmape
 txt_5_3_resetsi: Želite znova nastaviti sistemsko integracijo (priročni meni, PošljiV, povezovanje datotek)?
 txt_5_2_oadd: Arhiv v izvirno pot
 txt_5_2_zerodelete: Ali želite izbrisati in prepisati z vseh 0 izbranih datototek? Operacije ni mogoče razveljaviti in datoteke ne bodo obnovljive
-txt_5_2_zfree:Ali želite prepisati z vsem 0 prostim prostorom na tem pogonu?
+txt_5_2_zfree: Ali želite prepisati z vsem 0 prostim prostorom na tem pogonu?
 txt_5_2_sdfree: Ali želite varno izbrisati prostor na tem pogonu?
 txt_5_2_oext: Razširi v izvirno pot
 txt_5_2_securedeletefree: Varno izbriši prost prostor
@@ -488,7 +488,7 @@ txt_5_1_ts: Rokovnik opravil
 txt_5_1_w5: Četrtek
 txt_5_1_w3: Torek
 txt_5_1_w4: Sreda
-txt_5_1_weekly:Tedensko
+txt_5_1_weekly: Tedensko
 txt_5_1_weeks: Tednov
 txt_5_0_bc: Drobna vrstica podatkov
 txt_5_0_resetpm: Ali potrjujete ponastavitev Upravitelja gesel? Če bo potrejeno, bodo izgubljena vsa shranjena gesla v PeaZipovem Upravitelju gesel.

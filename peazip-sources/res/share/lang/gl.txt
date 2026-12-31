@@ -535,7 +535,7 @@ txt_4_8_t: Transform
 txt_4_8_w: Width
 txt_4_7_pk: Crear constrasinal aletoria/arquivo de chave
 txt_4_7_spchar: Limitar os caracteres de letras e números
-txt_4_7_recycleask:Mover arquivo(s) selecionado(s) a a Papeleira de Reciclaxe?
+txt_4_7_recycleask: Mover arquivo(s) selecionado(s) a a Papeleira de Reciclaxe?
 txt_4_7_recycle: Mover a papeleira de Reciclaxe
 txt_4_7_pcomp: Potencial de compresión
 txt_4_6_am: Xestión de arquivos
