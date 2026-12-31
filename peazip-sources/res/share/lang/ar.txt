@@ -768,13 +768,13 @@ txt_action_preview: "عمل "معاينة مع التطبيق المقترن
 txt_preview_hint: عمل "معاينة" اداء نفس المهمة ك "استخراج ومفتوحة" ولكن على مسار مؤقت في دليل الاخراج، اوتوماثيكالي ازالة عندما يتم اغلاق الارشيف.
 txt_better:  (افضل)
 txt_default2:  (افتراضي)
-txt_faster:  (اسرع)
+txt_faster: (اسرع)
 txt_fastermem:  (اسرع واقل ذاكرة)
 txt_tempdir:  (مجلد العمل المؤقت PeaZip's)
 txt_stream:  (تعيين من قبل "تيار التحكم")
 txt_slowermem:  (ابطا، المزيد من الذاكرة)
 txt_store:  (مخزن، اسرع)
-txt_newfolder:  (في المجلد الجديد)
+txt_newfolder: (في المجلد الجديد)
 txt_7z_exitcodeunknown: : خطا غير معروف في الوظيفة
 txt_list_isfolder:  [مجلد]
 txt_none: <لا شيء>

@@ -75,7 +75,7 @@ txt_10_0_exptrash: Explorar Lixo
 txt_10_0_ptarzst: Compressão rápida, TAR.ZST
 txt_10_0_ptarxz: Compressão alta, TAR.XZ
 txt_10_0_ptargz: Compressão média, TAR.GZ
-txt_10_0_comp: Os formatos de compressão pura apenas aceitam um ficheiro como entrada. A conversão de ficheiros para estes formatos falhará se a entrada consistir em vários ficheiros ou pastas (não determináveis ​​antecipadamente).
+txt_10_0_comp: Os formatos de compressão pura apenas aceitam um ficheiro como entrada. A conversão de ficheiros para estes formatos falhará se a entrada consistir em vários ficheiros ou pastas (não determináveis antecipadamente).
 txt_10_0_save: Guardar
 txt_10_0_tp: Pré-visualização de texto
 txt_9_9_uac: O utilizador atual não possui direitos de escrita no destino. Deseja executar o PeaZip como administrador?

@@ -480,8 +480,8 @@ txt_5_1_schedule: Zamanlama
 txt_5_1_schedexplain: GUI görev tanımından düz bir metin komut dosyası oluşturun ve zamanlayın. Zamanlanmış görevlerin komut dosyaları "Zamanlanmış komut dosyaları" klasörüne kaydedilir. Zamanlanmış görevleri düzenlemek veya silmek için sistemin Görev Zamanlayıcı'sını kullanabilirsiniz, PeaZip tarafından oluşturulan tüm zamanlanmış görevler, görev kitaplığının "PeaZip" şubesinde toplanır.
 txt_5_1_schedok: Zamanlama başarıyla oluşturuldu
 txt_5_1_schedscripts: Kayıtlı zamanlanmış komut dosyaları
-txt_5_1_startdate: Başlangıç ​​tarihi
-txt_5_1_starttime: Başlangıç ​​saati
+txt_5_1_startdate: Başlangıç tarihi
+txt_5_1_starttime: Başlangıç saati
 txt_5_1_w1: Pazar
 txt_5_1_schedname: Görev adı, hem kaydedilmiş zamanlanmış komut dosyasını hem de sistemin zamanlanmış görevini tanımlayın
 txt_5_1_ts: Görev Zamanlayıcı
