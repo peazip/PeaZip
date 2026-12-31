@@ -1249,7 +1249,7 @@ txt_threads: Tråder
 txt_titlescolor: Tittelfarge
 txt_to: til
 txt_toggle_browseflat: Veksle mellom utforsker og flat visning
-txt_toggle_historybookmarks:Veksle historikk/bokmerker
+txt_toggle_historybookmarks: Veksle historikk/bokmerker
 txt_toolbarscolor: Verktøylinjefarge
 txt_tools: Verktøy
 txt_best: prøv de beste innstillingene (treg)

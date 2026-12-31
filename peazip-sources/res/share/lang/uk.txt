@@ -1016,7 +1016,7 @@ txt_input_list: Вхідний перелік:
 txt_iop: вхід, вихід, параметри
 txt_ipo: вхід, параметри, вихід
 txt_input: вхід:
-txt_integrity:Перевірка цілісності
+txt_integrity: Перевірка цілісності
 txt_chunk_size: Задано неправильний розмір; перевірте, що це за число
 txt_invertsel: Інвертувати вибір
 txt_type_exe: є Windows-програмою, ви хочете виконати його? ("Ні" - переглянути за допомогою PeaZip)
@@ -1025,7 +1025,7 @@ txt_not_accessible: більше не доступний
 txt_type_unsupported: не підтримується формат архіву
 txt_checkname_failed: невірне ім'я.
 txt_not_accessible_list: не доступний
-txt_theme_create_error:Неможливо створити тему, використовуйте наявні шлях та ім'я архіву
+txt_theme_create_error: Неможливо створити тему, використовуйте наявні шлях та ім'я архіву
 txt_theme_exists: вже існує, виберіть інший шлях
 txt_job_code: код завдання:
 txt_job_definition_saved: параметри завдання збережено в

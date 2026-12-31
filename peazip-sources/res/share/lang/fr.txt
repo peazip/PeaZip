@@ -323,7 +323,7 @@ txt_6_9_overarch: Remplacer le(s) fichier(s) avec le même nom déjà existant �
 txt_6_9_uconf: Le fichier prévisualisé a été modifié. Mise à jour des archives actuelles ?
 txt_6_8_ndrop: Utiliser le glisser-déposer natif sur Windows
 txt_6_7_nop: (pas de prévisualisation)
-txt_6_6_pdupfound doublons possibles trouvés (test approximatif rapide)
+txt_6_6_pdupfound: doublons possibles trouvés (test approximatif rapide)
 txt_6_6_rsh: Réinitialiser l'historique des recherches
 txt_6_6_pdupfind: Suggérer des doublons possibles
 txt_6_6_forcemodify: Essayez de modifier des types de fichiers non pris en charge explicitement
@@ -646,7 +646,7 @@ txt_2_9_selected: Sélectionné
 txt_2_9_setapps: Définies des applications privilégiées
 txt_2_9_showmenu: Afficher la barre de menu
 txt_2_9_st: Petit
-txt_2_9_test_pw2G:Test pour le chiffrement <des qu'archives de 2 Go
+txt_2_9_test_pw2G: Test pour le chiffrement <des qu'archives de 2 Go
 txt_2_9_vst: Texte uniquement
 txt_2_9_toolbar: Barre d'outils
 txt_2_9_tree: Arborescence

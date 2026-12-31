@@ -346,7 +346,7 @@ txt_6_5_yesall: 모두 예
 txt_6_5_np: 이제 변환된 아카이브의 비밀번호를 새 비밀번호로 변경하거나 비밀번호를 비워 암호화를 건너뛸 수 있습니다.
 txt_6_4_absolute: 절대 경로
 txt_6_4_appdirn: 디렉토리 이름 추가
-txt_6_4_closeallother:다른 모든 탭 닫기
+txt_6_4_closeallother: 다른 모든 탭 닫기
 txt_6_4_closeright: 오른쪽 탭 닫기
 txt_6_4_collapse: 탭 접기
 txt_6_4_expand: 탭 펼치기
@@ -388,7 +388,7 @@ txt_5_6_layouts: 저장된 레이아웃
 txt_5_6_upexisting: 기존 아카이브 업데이트
 txt_5_6_verbose: 자세히
 txt_5_5_case: (대/소문자 구분)
-txt_5_5_add:지정된 위치에 문자열 추가
+txt_5_5_add: 지정된 위치에 문자열 추가
 txt_5_5_addsel: 현재 선택 항목에 추가
 txt_5_5_ext: 파일 확장자 변경
 txt_5_5_plugin: 플러그인 및 애드온 확인
