@@ -2,8 +2,8 @@
 Chinese (Simplified)
 11.5
 Translated by: Aerowolf, Junde Yhi, Dingzhong Chen, yangyangdaji, ddzzkunye, 無情天, 风之暇想, Booskz, gksj
-Last rev. by: gksj
-Last rev.: 20261220
+Last rev. by: heylumen
+Last rev.: 20261231
 
 === PeaZip text group ===
 
@@ -203,7 +203,7 @@ txt_8_2_keep: 保留文件
 txt_8_2_tm: 修改时间
 txt_8_2_skipet: 跳过加密测试
 txt_8_2_alltimes: 存储所有时间戳
-txt_8_2_supportedby: 支持者：
+txt_8_2_supportedby: 支持此字段的格式：
 txt_8_1_preparse: 始终预解析压缩包
 txt_8_1_bo: 浏览器优化
 txt_8_1_bop: 浏览器优化选项可以在 选项 > 设置 > 常规 标签页中设置，以便允许浏览器显示包含极多项目的压缩包。
@@ -563,7 +563,7 @@ txt_4_3_pwmanhint: 双击编辑密码列表项，右键查看选项，Ctrl+C 复
 txt_4_3_exppl: 导出密码列表
 txt_4_3_expple: 已加密 (备份密码管理器)
 txt_4_3_keeppw: 在当前会话中保留密码/密钥文件
-txt_4_3_pwmanpwhint: 建议设置密码/密钥文件 (可选) 来加密密码列表，这样访问密码管理器时将需要身份验证。密码/密钥文件可随时在此窗口更改。
+txt_4_3_pwmanpwhint: 必须设置密码/密钥文件以加密密码列表，访问密码管理器时需要身份验证。密码/密钥文件可随时在此窗口中更改。
 txt_4_3_pwmanmaster: 设置/更改密码管理器主密码
 txt_4_3_pwmanlist: 密码列表
 txt_4_3_pwman: 密码管理器
