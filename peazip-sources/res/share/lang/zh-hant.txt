@@ -1,44 +1,44 @@
 ﻿=== PeaZip language file ===
 Chinese Traditional - 繁體中文
 11.5
-譯者: Sophina Liu, Hsiu-Ming Chang, @ifloppy
-Last rev. by: @ifloppy
-Last rev.: 20240126
+譯者: Sophina Liu, Hsiu-Ming Chang, @ifloppy, heylumen
+Last rev. by: heylumen
+Last rev.: 20261231
 
 === PeaZip text group ===
 
-txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
-txt_11_5_mc: Force checking metacharacters in commands
-txt_11_5_sh: Side bar groups
-txt_11_5_st: Standard options
-txt_11_4_maxsize: Input size exceeds maximum supported size
-txt_11_4_mc: The script will contain potentially dangerous metacharacters (i.e. command concatenation, variable expansion), proceed anyway?
-txt_11_3_cr: Compression Ratio
-txt_11_3_showcr: Show compression as Compression Ratio
-txt_11_2_comp: Original file name and extension are always preserved when using pure compression formats (Brotli, BZip2, GZip, XZ, Zstd...), unless TAR before option is used, overriding Output file name.
-txt_11_2_funexp: Type or select any of supported app's function (run on selected files, if applicable)
-txt_11_1_pp: Skipping pre-parse step the app may not detect possible archive issues in advance, and may not display correctly some archives. Anyway, extraction is unaffected by this setting.
-txt_11_0_adv: Advanced and format-specific options
-txt_11_0_bt: Batch test archives
-txt_11_0_good: Good
-txt_11_0_items: items
-txt_11_0_native: Native
-txt_11_0_pr: Rate password entropy
-txt_11_0_rendering: Rendering
-txt_11_0_sch: Schedule execution of the task defined in the GUI as CLI script
-txt_11_0_sharp: Sharp
-txt_11_0_soft: Soft
-txt_11_0_strong: Strong
-txt_11_0_vw: Very weak
-txt_11_0_w: Weak
-txt_10_9_deletearchive: Delete archive
-txt_10_9_kfl: Keyfile size limited to first 100MB
-txt_10_9_mb: Middle mouse button click
-txt_10_8_log: Commands log
-txt_10_8_rv: Create recovery volumes
-txt_10_8_bk: Execute small workloads in background
-txt_10_8_params: Pass command line as separate parameters
-txt_10_8_untarerr: TAR name does not match archive name. It is possible to try to open the archive to manually extract the TAR content.
+txt_11_5_dest: 目標路徑似乎包含指向預定目錄之外的重新導向，是否仍要繼續？選擇「否」將把解壓縮的資料儲存到新建立的資料夾中。
+txt_11_5_mc: 強制檢查命令中的元字元
+txt_11_5_sh: 側邊欄分組
+txt_11_5_st: 標準選項
+txt_11_4_maxsize: 輸入大小超過支援的最大值
+txt_11_4_mc: 腳本將包含可能具有危險性的元字元（例如命令串接、變數展開），是否仍要繼續？
+txt_11_3_cr: 壓縮比
+txt_11_3_showcr: 將壓縮大小顯示為壓縮比
+txt_11_2_comp: 使用純壓縮格式（Brotli、BZip2、GZip、XZ、Zstd 等）時，一律保留原始檔名與副檔名，除非使用「先 TAR（TAR before）」選項，該選項會覆寫「輸出檔名」。
+txt_11_2_funexp: 輸入或選擇任一受支援應用程式的功能（若適用，則對選取的檔案執行）
+txt_11_1_pp: 跳過預解析步驟後，應用程式可能無法提前偵測到潛在的壓縮檔問題，也可能無法正確顯示部分壓縮檔。不過，此設定不會影響解壓縮。
+txt_11_0_adv: 進階與格式專屬選項
+txt_11_0_bt: 批次測試壓縮檔
+txt_11_0_good: 良好
+txt_11_0_items: 項
+txt_11_0_native: 原生
+txt_11_0_pr: 密碼熵評級
+txt_11_0_rendering: 渲染
+txt_11_0_sch: 將 GUI 中定義的作業排程為 CLI 腳本執行
+txt_11_0_sharp: 銳利
+txt_11_0_soft: 柔和
+txt_11_0_strong: 強
+txt_11_0_vw: 極弱
+txt_11_0_w: 弱
+txt_10_9_deletearchive: 刪除壓縮檔
+txt_10_9_kfl: 金鑰檔大小限制為前 100 MB
+txt_10_9_mb: 單擊滑鼠中鍵
+txt_10_8_log: 命令記錄
+txt_10_8_rv: 建立恢復分卷
+txt_10_8_bk: 在背景執行輕量作業
+txt_10_8_params: 將命令列作為獨立參數傳遞
+txt_10_8_untarerr: TAR 名稱與壓縮檔名稱不符。可以嘗試開啟壓縮檔以手動解壓縮其中的 TAR 內容。
 txt_10_7_errload: 無法顯示圖像
 txt_10_7_errfile: 找不到檔案
 txt_10_7_first: 第一個
@@ -79,7 +79,7 @@ txt_10_0_comp: 純壓縮格式僅接受單一檔案作為輸入。若來源包�
 txt_10_0_save: 儲存
 txt_10_0_tp: 文字預覽
 txt_9_9_uac: 目前使用者無法寫入此輸出路徑。是否要以提升權限（UAC）執行 PeaZip？
-TXT_9_9_kdf: KDF 回合數
+txt_9_9_kdf: KDF 回合數
 txt_9_9_utc: 以 UTC 顯示時間戳記
 txt_9_8_alwaysflat: 總是以平面檢視開啟壓縮檔
 txt_9_8_fnew: 解壓至此（新資料夾）
@@ -112,18 +112,18 @@ txt_9_3_fsd: 目標路徑的剩餘空間可能不夠
 txt_9_3_fsw: 暫存資料夾上的可用空間可能不夠
 txt_9_3_mrar: 手動設定 RAR 執行檔
 txt_9_3_canedit: 此壓縮檔類型可以編輯
-txt_9_3_canforce: 此壓縮檔類型可以編輯（强制）
+txt_9_3_canforce: 此壓縮檔類型可以編輯（強制）
 txt_9_3_cannotedit: 此存檔類型無法編輯
 txt_9_2_7za: 7z / p7zip 別名
 txt_9_2_changelog: 變更日誌
 txt_9_2_tfaq: 檢查翻譯
 txt_9_2_compact: 緊凑
-txt_9_2_swt: 交換工具/網址列
+txt_9_2_swt: 交換分頁列 / 位址列
 txt_9_2_tos: 服務條款、隱私聲明
 txt_9_2_doc: 驗證文檔、問題追蹤器...
 txt_9_2_updates: 驗證更新、執行檔、外掛程式...
 txt_9_1_7zs: 7z / p7zip 文法級別
-txt_9_1_ac: 允許存檔轉換腳本與用戶交互	
+txt_9_1_ac: 允許存檔轉換腳本與用戶交互
 txt_9_1_closeall: 關閉所有
 txt_9_1_enlargeicons: 放大文件瀏覽器圖標
 txt_9_1_ef: 從壓縮和解壓縮操作中排除空資料夾 (7z / p7zip)
@@ -160,7 +160,7 @@ txt_8_8_tab: 標籤
 txt_8_8_altt: 標簽樣式
 txt_8_8_autotest: 建立後測試壓縮檔（如果格式支援）
 txt_8_8_cw: 視窗顏色
-txt_8_7_csvhelp: “,” 是國際標準， ”;” 常見於拉丁字母環境
+txt_8_7_csvhelp: “,” 是國際標準， “;” 常見於拉丁字母環境
 txt_8_7_after: 壓縮/解壓縮後
 txt_8_7_bintest: 個執行檔已測試。
 txt_8_7_csv: CSV 分隔符
@@ -182,7 +182,7 @@ txt_8_5_intext: 提取到暫存資料夾，然後移至輸出（覆蓋前詢問�
 txt_8_5_listlarge: 列表（大圖示）
 txt_8_5_loadlayout: 啟動時載入佈局
 txt_8_5_samplescripts: 範例腳本
-txt_8_4_keepopenerrorslist: 停下檢查錯誤和列出的报告
+txt_8_4_keepopenerrorslist: 停下檢查錯誤和列出的報告
 txt_8_3_mbubin: 二進位
 txt_8_3_cw: 更改工作目錄？ 這將重置暫存檔案並重新啟動應用程式。
 txt_8_3_temperature: 色溫
@@ -203,7 +203,7 @@ txt_8_2_keep: 保留檔案
 txt_8_2_tm: 修改時間
 txt_8_2_skipet: 跳過加密測試
 txt_8_2_alltimes: 儲存所有時間戳
-txt_8_2_supportedby: 支援提供：
+txt_8_2_supportedby: 支援此欄位的格式：
 txt_8_1_preparse: 總是預解析壓縮檔
 txt_8_1_bo: 瀏覽優化
 txt_8_1_bop: 可從「選項」>「設定」的「一般」標籤設定瀏覽優化選項，以便允許瀏覽器顯示包含大量項目的檔案。
@@ -219,7 +219,7 @@ txt_8_0_forcebrowse: 瀏覽非規範壓縮檔類型（容器、磁碟映像、�
 txt_8_0_commonalgo: 常用演算法
 txt_8_0_forceconvert: 轉換非規範壓縮檔類型
 txt_8_0_defaultactionhint: 雙擊系統中與 PeaZip 關聯的文件的預設操作
-txt_8_0_defaultaction: 啟動時的預設操作
+txt_8_0_defaultaction: 輸入時的預設操作（開啟、自動解壓縮…）
 txt_8_0_enableextand: 啟用“解壓縮並開啟方式”子選單
 txt_8_0_forcetyping: 強制互動式輸入密碼
 txt_8_0_setpwopt: 設定密碼/金鑰檔案選項
@@ -250,7 +250,7 @@ txt_7_6_custenc: 自訂代碼頁
 txt_7_6_dark: 黑暗的
 txt_7_6_tno: 不要同步存檔樹
 txt_7_6_forcelocalenc: 強製使用本地編碼
-txt_7_6_forceutf8enc: 强制使用 UTF-8
+txt_7_6_forceutf8enc: 強制使用 UTF-8
 txt_7_6_cpnote: 如果不支援所選的自訂代碼頁，任務將始終以錯誤結束（很可能是記憶體分配錯誤）。 如果發生這種情況，請變更程式碼頁面或重設應用程式。
 txt_7_6_defaultenc: 本地，額外符號使用UTF-8
 txt_7_6_dim: 暗色
@@ -288,7 +288,7 @@ txt_7_4_swzipx: 為非 Deflate zip 壓縮檔切換到 zipx 副檔名
 txt_7_3_archiveerrors: [壓縮檔可能包含錯誤]
 txt_7_3_archiveerrorshint: 壓縮檔可能無效（由於遺失、損壞或不符合標準的資料），可以執行測試以取得詳細資訊。 如果檔案的目錄已加密，則在瀏覽之前需要密碼。
 txt_7_3_clickextall: 點擊“全部解壓縮”以啟用
-txt_7_3_noconfdel: 歸檔/提取後不要求確認刪​​除
+txt_7_3_noconfdel: 歸檔/提取後不要求確認刪除
 txt_7_3_profile7zfastest: 快速壓縮，7Z 最快
 txt_7_3_maxbr: 使用更多記憶體最大化 Brotli 壓縮（可能與某些提取器不相容）
 txt_7_3_maxzstd: 使用更多記憶體最大化 Zstandard 壓縮
@@ -454,8 +454,8 @@ txt_5_2_sdfree: 你想要安全刪除這個磁碟機上的可用空間嗎？
 txt_5_2_oext: 解壓縮到原始路徑
 txt_5_2_securedeletefree: 安全刪除可用空間
 txt_5_2_free: 此操作可能需要幾分鐘，如果經常進行，它可能迅速損壞快閃磁碟
-txt_5_2_zerofiles: Zero delete
-txt_5_2_zerofree: Zero delete 可用空間
+txt_5_2_zerofiles: 零填充刪除
+txt_5_2_zerofree: 零填充刪除可用空間
 txt_5_1_schedadd: 新增排程
 txt_5_1_schederr: 無法建立排程
 txt_5_1_daily: 每天
@@ -466,7 +466,7 @@ txt_5_1_every: 每天
 txt_5_1_w6: 星期五
 txt_5_1_hourly: 每小時
 txt_5_1_hours: 小時
-txt_5_1_last: Last
+txt_5_1_last: 最後
 txt_5_1_schedmanage: 工作排程器，管理儲存在PeaZip分支的工作
 txt_5_1_scriptmanage: 管理儲存的排定的腳本
 txt_5_1_w2: 星期一
@@ -508,7 +508,7 @@ txt_4_9_shadow: 陰影
 txt_4_9_style: 風格
 txt_4_8_attach25: 25MB（附件限制）
 txt_4_8_crop: 裁剪
-txt_4_8_detailsno: Light file browser
+txt_4_8_detailsno: 詳細資訊
 txt_4_8_details: 有縮圖的檔案瀏覽器
 txt_4_8_fit: 調整到
 txt_4_8_fitl: 調整到最大
@@ -545,7 +545,7 @@ txt_4_5_goupdate: 有新版本。開啟PeaZip官方網站下載更新嗎？
 txt_4_5_b: 底部
 txt_4_5_koupdate: 無法連接到更新伺服器，不能檢查更新
 txt_4_5_update: 檢查更新
-txt_4_5_dock: Dock
+txt_4_5_dock: 停靠
 txt_4_5_l: 左側
 txt_4_5_noupdate: PeaZip已經是最新版
 txt_4_5_properties: 屬性
@@ -563,7 +563,7 @@ txt_4_3_pwmanhint: 在密碼列表中，按兩下來編輯項目，按右鍵來�
 txt_4_3_exppl: 匯出密碼列表
 txt_4_3_expple: 加密（備份密碼管理器）
 txt_4_3_keeppw: 此次工作階段中不再詢問密碼/金鑰檔
-txt_4_3_pwmanpwhint: 建議設定密碼/金鑰檔來加密密碼列表（選擇性）。設定之後，需要認證才能執行密碼管理器。您可以隨時在此視窗中修改密碼/金鑰檔。
+txt_4_3_pwmanpwhint: 必須設定密碼/金鑰檔以加密密碼清單，存取密碼管理器時需要身分驗證。密碼/金鑰檔可隨時在此視窗中變更。
 txt_4_3_pwmanmaster: 設定/修改主密碼
 txt_4_3_pwmanlist: 密碼清單
 txt_4_3_pwman: 密碼管理器
@@ -585,7 +585,7 @@ txt_3_8_type_description_wim: WIM: Microsoft 的 磁碟映像格式
 txt_3_8_type_description_xz: XZ: 以 LZMA2 為基礎的強大的檔案壓縮格式
 txt_3_7_donations: 捐款
 txt_3_7_nameasparent: 如果有多個項目被添加，以選擇的項目的父文件夾命名壓縮檔
-txt_3_7_tracker: 問題 Tracker
+txt_3_7_tracker: 問題追蹤器
 txt_3_7_sort: 排序以
 txt_3_7_swapbars: 交換工具列 / 位址列
 txt_3_7_themedbars: 佈景主題列
@@ -641,7 +641,7 @@ txt_2_9_navbar: 導覽列
 txt_2_9_none: 無
 txt_2_9_organize: 組織
 txt_2_9_public: 公開
-txt_2_9_rec: Recursive: 搜尋子目錄, 可能要一點時間
+txt_2_9_rec: 遞迴：搜尋子目錄，可能需要一些時間
 txt_2_9_selected: 選取
 txt_2_9_setapps: 設定優先的應用程式
 txt_2_9_showmenu: 顯示功能表列
@@ -661,7 +661,7 @@ txt_2_8_convert: 轉換
 txt_2_8_convertexisting: 轉換已存在的壓縮檔
 txt_2_8_convertdelete: 轉換刪除的檔案及資料夾所建立的暫存檔?
 txt_2_8_details: 詳細內容
-txt_2_8_parallel: 可能的話在 parallel 執行工作
+txt_2_8_parallel: 盡可能並行執行作業
 txt_2_8_convertnote: 在任何情況下原始壓縮檔都不會變更, 讓使用者自行控制要保留或移除它們
 txt_2_8_custom: 不是由 PeaZip 直接支援, 但在解壓縮時您可以在 [進階] 標籤設定由 PeaZip 棧控制自訂檔案的類型. 要繼續開啟這個檔案?
 txt_2_8_unitrecommend: 這是建議的解壓縮方式 (滑鼠右鍵 > 解壓縮選取的) 或, 從電腦根目錄開啟檔案系統 (系統工具 > 開啟單位為壓縮檔)
@@ -703,9 +703,9 @@ txt_2_7_separateerror: 抱歉, 當使切換用 "新增每一個物件到分別�
 txt_2_7_noinput: 這個樣版是空的: 請使用新增檔案或載入壓縮檔樣板列表來解壓縮
 txt_2_7_dirsize: 這個資料夾的大小沒有核選來計算總大小
 txt_2_7_un7z_browse_flat: 嘗試平面檢視 (F6)
-txt_2_7_updating: 上傳, 新增到已存在的壓縮檔:
+txt_2_7_updating: [正在更新現有壓縮檔]
 txt_2_6_folders: (資料夾)
-txt_2_6_advanced: 進階 
+txt_2_6_advanced: 進階
 txt_2_6_plalways: 總是保持開啟以檢查作業報告
 txt_2_6_plsmart: 僅在需要時保持開啟 (錯誤, 清單或測試報告)
 txt_2_5_sessionio: (此工作階段)
@@ -864,7 +864,7 @@ txt_check_select: 要執行的校驗/雜湊
 txt_clear: 清除
 txt_clearlayout: 清除版面
 txt_pj_hint: 按到輸入作業, 重設變更並載入根據圖形使用者介面定義的資料
-txt_autoclose: 作業完成時關閉 PeaLauncher
+txt_autoclose: 從不停止以檢查作業報告
 txt_cl: 命令行:
 txt_compare: 比較檔案
 txt_compress: 壓縮
@@ -903,7 +903,7 @@ txt_theme_default: 預設佈景主題
 txt_hard_reset_hint: 刪除書籤檔案
 txt_desktop: 桌面
 txt_dictionary: 字典
-txt_dirs: 目錄, 
+txt_dirs: 目錄,
 txt_dis: 去除混淆:
 txt_disk_cleanup: 磁碟清理
 txt_disk_defrag: 磁碟重組
@@ -924,8 +924,8 @@ txt_encryption: 加密
 txt_note: 輸入備註/描述
 txt_random_keys: 按任意鍵
 txt_random_keys_hint: 按任意鍵 (無須記住)
-txt_ent: Enthropy 評估
-txt_ent_tools: Enthropy 範例工具
+txt_ent: 熵值評估
+txt_ent_tools: 移動滑鼠或使用其他熵取樣工具
 txt_eqorlarger: 等於或大於選取物件
 txt_eqorrecent: 等於或新於選取物件
 txt_eqorolder: 等於或舊於選取物件
@@ -967,7 +967,7 @@ txt_favformats: 偏好格式
 txt_file: 檔案
 txt_filebrowser: 檔案瀏覽器 / 壓縮檔瀏覽器
 txt_filetools: 檔案工具
-txt_files: 檔案, 
+txt_files: 檔案,
 txt_nfiles: 檔案
 txt_fs: 檔案系統
 txt_filters_recourse: 過濾器遞迴子目錄
@@ -1064,10 +1064,10 @@ txt_misc: 其他
 txt_modify: 修改
 txt_morecontrols: 更多控制(歷史, 書籤...)
 txt_morerecent: 更多比選取物件更近期的
-txt_ent_hint: 在編輯區域移動滑鼠, ENTER 鍵, 載入檔案以從系統中到蒐集 Enthropy...
+txt_ent_hint: 移動滑鼠、在編輯欄位輸入字元、載入檔案，以從系統收集熵值...
 txt_moveto: 移動到...
 txt_mypc: 電腦根目錄
-txt_list_na: n/a
+txt_list_na: 不適用
 txt_name: 名稱
 txt_naming: 命名協定
 txt_unit_remote: 網路硬碟
@@ -1204,7 +1204,7 @@ txt_sizeb: 大小 (B)
 txt_skip_existing: 跳過已存檔案
 txt_slowercomp: 壓縮較慢, 但相應地, 解壓縮快
 txt_smaller: 小於選取物件
-txt_solid: 實體 
+txt_solid: 實體
 txt_solid_block: 實體區塊
 txt_solid_auto: 實體, 自動調整
 txt_solid_extension: 實體, 依副檔名群組
@@ -1280,19 +1280,19 @@ txt_ramdompw_hint: 您可以從此處複製隨機生成的密碼
 txt_exe_hint: 您可以自由輸入可執行檔案名和參數來自訂壓縮, 並選擇語法結構。請注意您也可以在 "主控台" 標籤中手動修改指令的語法。
 txt_pj_hint2: 您可以在下面的備註區域從圖形使用者介面前端匯入作業定義。然後, 您可以編輯, 啟動或儲存它而不會變更或遺失圖形使用者介面前端的作業定義。
 txt_type_description_zip: ZIP: 快速封裝/壓縮格式,  Windows 系統的主流格式
-txt_zipcrypto_hint: ZipCrypto (legacy)
+txt_zipcrypto_hint: ZipCrypto (舊式)
 
 === end PeaZip text group ===
 
 === PeaLauncher text group ===
 
-txt_6_9_remaining: remaining
-txt_6_5_abort: Abort
-txt_6_5_error: Error
-txt_6_5_no: No
-txt_6_5_warning: Warning
-txt_6_5_yes: Yes
-txt_6_5_yesall: Yes to all
+txt_6_9_remaining: 剩餘
+txt_6_5_abort: 中止
+txt_6_5_error: 錯誤
+txt_6_5_no: 否
+txt_6_5_warning: 警告
+txt_6_5_yes: 是
+txt_6_5_yesall: 全部選是
 txt_5_6_update: 檢查更新
 txt_5_6_cml: 系統內容功能表語言
 txt_5_6_donations: 捐款
@@ -1380,7 +1380,7 @@ txt_normal: 標準優先順序
 txt_ok: 確定
 txt_output: 輸出:
 txt_pause: 暫停
-txt_paused: 暫停, 
+txt_paused: 暫停,
 txt_p_high: 優先順序設定為高
 txt_p_idle: 優先順序設定為閒置
 txt_p_normal: 優先順序設定為標準
@@ -1390,7 +1390,7 @@ txt_rt: 即時優先順序
 txt_report: 報告
 txt_resume: 繼續
 txt_priority: 右鍵設定作業優先順序
-txt_running: 執行, 
+txt_running: 執行,
 txt_isrunning: 執行...
 txt_saveas: 另存為
 txt_savejob: 儲存作業定義 (可以包含密碼!)
