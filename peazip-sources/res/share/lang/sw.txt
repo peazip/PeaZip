@@ -1403,9 +1403,9 @@ txt_bench: Kigezo cha mfumo
 txt_threads: Threads:
 txt_time: Saa:
 
-=== end PeaZip text group ===
+=== end PeaLauncher text group ===
 
-=== PeaLauncher text group ===
+=== about text group ===
 
 DONDOO YA Kumbukumbu
 Kutoka kwa mfumo
