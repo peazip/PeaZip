@@ -1492,7 +1492,7 @@ PeaZip on avoimen lähdekoodin tiedostojen- ja pakettien hallintaohjelma: järje
 
 PeaZip sallii useiden tehokkaiden hakuehtojen käytön paketin sisällössä; luoda ja purkaa useita paketteja kerralla; luoda itsepurkautuvia paketteja; viedä tehtävämääritelmiä komentorivinä; tallentaa paketointi- ja purkuasetteluja; kirjanmerkitä paketteja ja kansioita; skannata ja avata mukautetuilla sovelluksilla pakattuja ja pakkaamattomia tiedostoja jne....
 
-Muita ominaisuuksia: vahva salaus, vakaa tiedostokopiointi, tiedostojen jakaminen/liittäminen  (tiedostoalueella), turvallinen tietojen poisto, vertailu, varmistussumma- ja hajautusarvotiedostot, järjestelmän vertailutestit, satunnaisten ​​salasanojen ja avaintiedostojen generointi.
+Muita ominaisuuksia: vahva salaus, vakaa tiedostokopiointi, tiedostojen jakaminen/liittäminen  (tiedostoalueella), turvallinen tietojen poisto, vertailu, varmistussumma- ja hajautusarvotiedostot, järjestelmän vertailutestit, satunnaisten salasanojen ja avaintiedostojen generointi.
 
 Lataukset: https://peazip.github.io
 Lisätietoja: https://peazip.github.io/peazip-free-archiver.html
