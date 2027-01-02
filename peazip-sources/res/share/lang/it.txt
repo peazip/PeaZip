@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 Italian - Italiano
-11.5
+11.6
 Tradotto da: Giorgio Tani
 Ultima rev. di: Giorgio Tani
 Ultima rev.: 20260114
 
 === PeaZip text group ===
 
+txt_11_6_dp: Riquadro dettagli
+txt_11_6_special: Apri in modalità speciale
 txt_11_5_dest: La destinazione sembra contenere redirezioni fuori dal percorso stabilito. Procedere comunque? "No" per salvare i dati in una nuova cartella.
 txt_11_5_mc: Controllo forzato dei metacaratteri nei comandi
 txt_11_5_sh: Gruppi barra laterale

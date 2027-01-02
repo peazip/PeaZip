@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 Arabic - عربي
-11.5
+11.6
 Translated by: MFM Dawdeh
 Last rev. by: Jalal Al Rashdi - jssrom
 Last rev.: 20261223
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: يبدو أن مسار الوجهة يحتوي على إعادة توجيه خارج المجلدات المقصودة، هل تريد المتابعة على أي حال؟ عند اختيار "لا" ستُحفظ البيانات المستخرجة في مجلد جديد.
 txt_11_5_mc: فرض التحقق من الرموز الخاصة في الأوامر
 txt_11_5_sh: مجموعات الشريط الجانبي

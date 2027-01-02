@@ -1,12 +1,14 @@
 === PeaZip language file ===
 Русский
-11.5
+11.6
 Перевод: Rytikov Slava, Dmitry Tsvetkov, xoxmodav, ViktorOn, Aleksandr (Git- @Vertuhai), ashed
 Посл. пров.: ashed
 Посл. ред.: 13.12.2026
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: Кажется, что путь назначения содержит перенаправление(я) за пределы предполагаемых каталогов. Всё равно продолжить? "Нет" сохранит извлечённые данные в свежесозданный каталог.
 txt_11_5_mc: Форсировать проверку метасимволов в командах
 txt_11_5_sh: Группы боковой панели

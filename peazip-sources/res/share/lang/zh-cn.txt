@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 Chinese (Simplified)
-11.5
+11.6
 Translated by: Aerowolf, Junde Yhi, Dingzhong Chen, yangyangdaji, ddzzkunye, 無情天, 风之暇想, Booskz, gksj
 Last rev. by: heylumen
 Last rev.: 20261231
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: 目标路径似乎包含指向预定目录之外的重定向，是否仍要继续？选择“否”将把提取的数据保存到一个新建的文件夹中。
 txt_11_5_mc: 强制检查命令中的元字符
 txt_11_5_sh: 侧边栏分组

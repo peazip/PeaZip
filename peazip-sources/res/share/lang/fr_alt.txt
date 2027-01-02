@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 Français
-11.5
+11.6
 Translated by: Jean-Michel Coinus
 Last rev. by: Jean-Michel Coinus
 Last rev.: 20261205
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: Le chemin de destination semble comporter une ou plusieurs redirections vers des répertoires autres que celui défini. Continuer quand même ? En répondant “Non”, les données seront enregistrées dans un nouveau dossier.
 txt_11_5_mc: Forcer la vérification des méta-caractères dans les commandes
 txt_11_5_sh: Éléments de la barre latérale

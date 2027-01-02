@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 Korean - 한국어
-11.5
+11.6
 번역자: Sleepy, EhangB
 최근 교정: 20261214 by EhangB
 교정 일자: 20110531 by Sleep
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: 대상 경로에 의도한 디렉터리 외부의 리디렉션이 포함된 것 같습니다. 계속 진행하시겠습니까? "아니요"를 선택하면 추출된 데이터가 새 폴더에 저장됩니다.
 txt_11_5_mc: 명령어에서 메타문자 강제 확인
 txt_11_5_sh: 사이드바 그룹

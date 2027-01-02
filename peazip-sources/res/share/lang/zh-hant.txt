@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 Chinese Traditional - 繁體中文
-11.5
+11.6
 譯者: Sophina Liu, Hsiu-Ming Chang, @ifloppy, heylumen
 Last rev. by: heylumen
 Last rev.: 20261231
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: 目標路徑似乎包含指向預定目錄之外的重新導向，是否仍要繼續？選擇「否」將把解壓縮的資料儲存到新建立的資料夾中。
 txt_11_5_mc: 強制檢查命令中的元字元
 txt_11_5_sh: 側邊欄分組

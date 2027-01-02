@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 Ukrainian - Українська
-11.5
+11.6
 Переклад: Aleksandr (Git- @Vertuhai), Василь Мельник(GIT = VMelnikV), Решетнюк В.В.(IxI_JOKER_IxI), Міщенко О.С., sasha[at]mishchenko.tk, Пилипчук О.П., pilipchukap[at]rambler[dot]ru, ViktorOn
 Останній раз ред.: Aleksandr (Git- @Vertuhai)
 Останнє ред.: 18.04.2026
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
 txt_11_5_mc: Force checking metacharacters in commands
 txt_11_5_sh: Side bar groups

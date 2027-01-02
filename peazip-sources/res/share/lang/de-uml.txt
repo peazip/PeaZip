@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 German - Deutsch
-11.5
+11.6
 Translated by: Vacon
 Last rev. by: Andrain
 Last rev.: 20261207
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: Der Zielpfad scheint Umleitungen zu enthalten, die aus den vorgesehenen Verzeichnissen herausführen – trotzdem fortfahren? „Nein“ entpackt die Daten in einem neuen Ordner.
 txt_11_5_mc: Überprüfung der Metazeichen in Befehlen erzwingen
 txt_11_5_sh: Seitenleisten-Gruppen

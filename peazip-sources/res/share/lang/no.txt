@@ -1,12 +1,14 @@
 ﻿=== PeaZip language file ===
 Norwegian - Norsk
-11.5
+11.6
 Oversatt av: Rune C. Akselsen, Arne Hanssen og Imre Eilertsen
 Sist rev. av: Arne Hanssen
 Sist revidert: 20260816
 
 === PeaZip text group ===
 
+txt_11_6_dp: Details pane
+txt_11_6_special: Open in special mode
 txt_11_5_dest: Destination path seem containing redirection(s) outside intended directories, proceed anyway? "No" will save extracted data to a fresh new folder.
 txt_11_5_mc: Force checking metacharacters in commands
 txt_11_5_sh: Side bar groups
