@@ -136,6 +136,7 @@ unit list_utils;
                                 Improved sanitization of input file names, checking and rejecting non valid file names and sanitizing relative file names
  0.71     20261006  G.Tani      New cross-platform pure Pascal recoursive non-empty directory delete routine replaces use of system commands
  0.72     20261126  G.Tani      New safeguard function to detect junctions (Windows) and prevent possible path taversal evasion
+ 0.73     20261222  G.Tani      Added to known extensions .asif Apple Sparse Image Format
 
 (C) Copyright 2006 Giorgio Tani giorgio.tani.software@gmail.com
 The program is released under GNU LGPL http://www.gnu.org/licenses/lgpl.txt
@@ -1808,7 +1809,7 @@ begin
 result:=true;
 if s='' then begin result:=false; exit; end;
 if s[length(s)]=' ' then exit;
-if s[length(s)]='.' then exit;
+if (s[length(s)]='.') and (s<>'.') then exit; //allow exception for *x ./path form
 if pos(' /', s) > 0 then exit;
 if pos(' \', s) > 0 then exit;
 if pos(' '+directoryseparator, s) > 0 then exit;
@@ -2634,9 +2635,9 @@ begin
     '.rmskin': testext := 114;
     '.wal', '.wsz': testext := 115;
     '.wmz': testext := 116; //compressed Windows Media Player file
-    '.xip': testext := 117;//Apple signed zip files
+    '.xip': testext := 117; //Apple signed zip files
     '.mub': testext := 118; //mub compressed files
-    '.dmg': testext := 119;
+    '.dmg': testext := 119; //Apple disk image
     '.deb': testext := 120;
     '.rpm': testext := 121;
     '.pet', '.pup': testext := 122;//PuppyLinux packages
@@ -2664,7 +2665,7 @@ begin
     '.udf': testext := 201;
     '.hfs', '.hfsx': testext := 202;
     '.vhd', '.vhdx': testext := 203;//Microsoft Virtual PC Virtual Hard Disk
-    '.apm': testext := 204; //Apple Partition Map disk images
+    '.apm', '.asif': testext := 204; //Apple Partition Map and Apple Sparse Image Format disk images
     '.ima', '.img': testext := 205;
     '.imz': testext := 206;
     '.mdf': testext := 207; //Alchool 120 image file
@@ -3355,6 +3356,8 @@ var
   fext:AnsiString;
 begin
 result:='';
+if s='' then exit;
+if s='<none>' then exit;
 fext:='';
 try
 fext:=lowercase(ExtractFileExt(s));

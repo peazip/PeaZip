@@ -210,46 +210,51 @@ unit peach; //Main form of PeaZip, organized in file browser, archiving, extract
  1.89     20260924  G.Tani     11.3.0
  1.90     20261013  G.Tani     11.4.0
  1.91     20261129  G.Tani     11.5.0
+ 1.92     20271230  G.Tani     11.6.0
 
 BACKEND
-7z/p7zip 26.06
-McMilk 7-Zip ZS 26.05-v1.5.7-R1 codecs and 7zalt for Linux systems
- improved interoperability with McMilk 7-Zip ZS, added support for additional encryption and key derivation options
-  extra compression and encryption algorithms are available in Advanced archive creation tabs, the dropdown menus hint shows which options are available to vanilla 7z / p7zip
-Brotli 1.2.1
-Pea 1.35
+7z 26.07
+Pea 1.36
+Improved and updated plugin packages
+ New versions: UNACE Plugin v3, UNRAR5 Plugin v3, and Additional Formats Plugin v8
+  Plugin packages now contains binaries for all supported OS and platforms, and updated documentation
+  FreeArc, BCM, and LPAQ8 backend binaries are moved from the main package to the Additional Formats Plugin, to reduce base package footprint, dependencies, attack surface, and likelihood of false positives
+ PeaZip checks for plugins before operations requiring optional binaries
+ PeaZip About screen reports each single enabled backend for Additional Formats Plugin (backends can be enabled separately)
 
 CODE
-(Linux) Fixed handling of Samba shares file names
-Added option to checking metacharacters use in commands even if not strictly necessary (default off), from Options > Settings > General tab, "Privacy and Security" group
- this option can add a safety layer against unknow system bugs unexpectedly mishandling metacharacters, and can increase cross-platform interoperability preventing use of problematic characters, but will err on the safe likely preventing legitimate commands in some instances
-Added "Open with helpers" .bat scripts which can be used as aliases for most common PeaZip actions and be added to Windows' "Open with" menu; the scripts are available in (peazip)res\share\batch\Windows and works being copied to PeaZip's executable path
-Added safeguard routine to detect possible traversal path evasion on extraction with "Extract then move to destination" option enabled
- currently testing is limited to junctions on Windows systems
- this allows to override and uniform backend-specific behaviors
- on detection the user can accept to move the data anyway, or to abort the operation
-  in this case extracted data will be saved to a new folder in the output path, as with "Extract to new folder" option but with a random string attached to name for further security
-Range checking fully enabled in application's units
+(Windows) Enabled ASLR Address Space Layout Randomization (High-Entropy when applicable) and DEP/NX Data Execution Prevention
+(Windows) Improved dark mode support updating the metadarkstyle component
+(Windows) Improved drawing icons of executables
+Fixes
+ Fixed browsing error setting the app to use unrar5 plugin
+ Fixed invalid filename warning on Windows systems handling Unix-like ./ paths
+ Fixed pea crashing on some Windows systems
+ Fixed spurious warnings editing archives with some non-default options enabled
 
 FILE MANAGER
-(Windows) Added quick links to INetCache\Ie and CrossDevice directories in Filesystem subtree of navigation treeview, to quickly access to the cache of mounted Android devices
-Added archive name (for clarity) to the message asking to sync changes to archive, if files in archive have been edited
-Added option to selectively show/hide navigation side bar groups (Bookmarks, Filesystem, History) to focus on fewer user-selected items
-It is now possible to remove single entries from History, from status bar History view's context menu, to improve usability of History group
-Improved PeaUtils file utilities suite
- the app is now integrated with the file manager (Crtl+Shift+F12 shortcut key), automatically adds selected items to the input list
- the app now supports more file tools actions: check MoTW, save checksum/hash to file, search SHA256 online for known matches (Google, Iotti, VirusTotal...)
-Toggling "Use advanced filters" and "Apply advanced filters to archive browser" now automatically refresh browser content
+Added 7z / p7zip special modes from context menu, More submenu, allowing in-depth analysis of archives
+ * open only top level archive
+ # open in parser mode
+ #:a open file with unknown extensions in parser mode
+ #:e open file in parser mode scanning it entirely to find archives
+ the special mode is applied browsing the archive (open directory, go up, go back/forward using Session history, refreshing an internal directory, toggling flat mode) and launching extraction, list and test operations
+ the special mode is re-set leaving the archive for the filesystem, or another archive (open archive, History, Bookmarks), changing or refreshing tab, and refreshing in the archive root (reloads the archive)
+Added Details pane, optionally displayed on the right side of the file manager to show detailed information, icons or preview of selected items
+ the pane can be resized, and toggled on/off from Alt+3 keyboard shortcut, Style menu, context menu Navigation group, and main menu Organize submenu
+ the pane is available both while browsing the filesystem and archives
+ the Test dropdown submenu is replicated as context menu in the Details pane
+Reduced application resources and energy usage when not in foreground:
+ file manager stops querying the filesystem for updates in current directory
+ hints are deactivated
 
 EXTRACTION and ARCHIVING
-Added compression preset "Protect with password, PEA" using default .pea format encryption: cascaded AES+Twofish+Serpent in 256 bit EAX mode with scrypt key derivation
-Keyfile filed is now auto-hidden when creating sfx archives
-When a wrong password is provided to open an encrypted item inside an archive, the wrong password is reset and the password prompt is re-issued at following attempts to open encrypted items in the archive until a correct password is provided
+Archive format details are now correctly displayed in multiple Archive tasks sequences, and in Convert tasks
 
 INSTALLERS
-Improved macOS service menus, added entries for add to 7Z, ZIP, and Zpaq
 
-244 file extensions supported
+
+245 file extensions supported, added .asif Apple Sparse Image Format
 
 Translations updated and replaced in the package
 
@@ -286,32 +291,6 @@ relying on backend binaries only)
 This solution limits the conversion to either run with current PeaZip's default
 options (not requiring interaction, better for batch use), or to prompt the full
 GUI to let the user customize the task on the fly (requires interaction).
-
---------------------------------------------------------------------------------
-Pass parameters to TProcess instead of CommandLine
-
-It is possible to reliably split the TProcess CommandLine in a list of
-parameters with ParseCmdLine, enabling the option "Pass command line as separate
-parameters" in Options > Settings > Advanced.
-
-On Unix-like systems it is not possible to use backslash to escape characters in
-TProcess CommandLine, while it is possible to use it in the parameters list
-generated by ParseCmdLine procedure with ReadBackslash option, improving the
-program's ability to handle special characters and complex syntax.
-
-SECURITY MODEL OF COMMANDS
-TProcess does not support interpretation of metacharacters, so every character
-is treated as literal (unless the specific executable invoked decides otherwise)
-as in no step of the underlying code the command is passed to a real console
-instance.
-As second security gate (in case of unexpected interpretation of metacharacters
-from the target executable, or bugs with system routines invoking the process)
-every variable input string is quoted and checked against misuse of quote or
-line separator characters, to avoid unintended spanning of the string in
-multiple parameters and possible quoting evasion.
-As third security gate, before saving commands as scripts (which would be later
-executed through a real console instance) it is run a thorough check of
-metacharacters to warn user of potential risks.
 
 --------------------------------------------------------------------------------
 Performances
@@ -436,8 +415,40 @@ while slower ones need wider loops with sleep times to keep CPU usage low while
 expecting output from the backend.
 
 --------------------------------------------------------------------------------
-Mitigation of traversal path evasion on extraction due to existing redirections
-in the target filesystem path
+Pass parameters to TProcess instead of CommandLine
+
+It is possible to reliably split the TProcess CommandLine in a list of
+parameters with ParseCmdLine, enabling the option "Pass command line as separate
+parameters" in Options > Settings > Advanced.
+
+On Unix-like systems it is not possible to use backslash to escape characters in
+TProcess CommandLine, while it is possible to use it in the parameters list
+generated by ParseCmdLine procedure with ReadBackslash option, improving the
+program's ability to handle special characters and complex syntax.
+
+SECURITY MODEL OF COMMANDS
+TProcess does not support interpretation of metacharacters, so every character
+is treated as literal (unless the specific executable invoked decides otherwise)
+as in no step of the underlying code the command is passed to a real console
+instance.
+As second security gate (in case of unexpected interpretation of metacharacters
+from the target executable, or bugs with system routines invoking the process)
+every variable input string is quoted and checked against misuse of quote or
+line separator characters, to avoid unintended spanning of the string in
+multiple parameters and possible quoting evasion.
+As third security gate, before saving commands as scripts (which would be later
+executed through a real console instance) it is run a thorough check of
+metacharacters to warn user of potential risks.
+
+--------------------------------------------------------------------------------
+Mitigation of traversal path evasion on extraction
+
+A - due to redirections in paths in archive
+
+This class of attacks must be properly addressed by each backend binary, and
+cannot be properly fully addressed if deferred to the frontend.
+
+B - due to existing redirections in the target filesystem path
 
 1. On “Extract to new folder”, collision with existing filesystem items is
 prevented by design, each backend is immune to this class of issues. Please note
@@ -464,6 +475,8 @@ scripts etc), copy-paste extraction, and internal drag and drop extraction;
 other (Windows-only) drag and drop extraction cases are excluded as detailed in
 cases 3.
 The safeguard function currently only tests for junctions on Windows systems.
+Apart for this additional safeguard, the procedure is as resistant to traversal
+path evasion as the underlying copy/move function (system dependent).
 
 3. On drag and drop extraction:
 3.1. Internal drag and drop (cross-platform) is performed as standard
@@ -479,6 +492,72 @@ handled by the system and the application is not returned the destination path
 to efficiently test possible issues of this class.
 
 --------------------------------------------------------------------------------
+Hardening at compile and build -time
+
+Since release 10.5 peazip and pea sources apply range checking to improve data
+validation and memory safety on all supported platforms.
+
+LINUX / BSD
+It is possible to create hardened peazip and pea binaries at compile time,
+adding to the lazbuild command line the directive(s)
+--opt="-Cg -k-pie -k-zrelro -k-znow -k-znoexecstack"
+with pie providing memory address randomization, zrelro and znow resolving
+dynamic symbols at startup and marking global offset table read only, and
+znoexestack (which should enabled by default, and presented for completeness)
+marking the binary's memory stack as not executable.
+In case the internal Lazarus/FPC linker does not support desired functions, it
+is possible to use system's external linker adding the directive --opt="-Xe"
+(may be needed on some BSD systems).
+
+MACOS
+On macOS peazip and pea binaries are hardened by default, as macOS linker builds
+them as PIE Position Independent Executables, enforcing memory randomization.
+
+WINDOWS
+Since release 10.6 ASLR Address Space Layout Randomization (High-Entropy on
+Win64) and DEP/NX Data Execution Prevention / No-Execute are enabled, setting
+SetPEOptFlags directive in peazip and pea .lpr source files.
+
+--------------------------------------------------------------------------------
+Security notes
+
+Security and privacy -related options (as working directory, history, check for
+temp data leftovers) are collected in Options > Settings > General tab, in the
+"Security and privacy" group.
+
+Passwords are passed to process' stdin pipe, not in command lines, as cl history
+may not be private on some systems; alternatively pw can be mandatory typed in
+backend with "Force typing passwords interactively" in the password dialog.
+
+(Alongside proper validation for input) command lines are passed to TProcess,
+which lacks the functionalities to expand metacharacters, rather than to full
+console instances to avoid unintended or malicious exploiting of metachars
+expansion (as commands and variables injection, quoting evasion etc); it is
+possible to prevent at all the use of metachars from Options > Settings >
+General tab, "Force checking metacharacters in commands".
+
+Memory range checking, address randomization, and no-execution is set at compile
+and built -time, see "Hardening" section.
+
+Binaries invoked by peazip are checked on demand in internalbincheck procedure,
+known sha256 values are stored in externalprograms unit, to mitigate the risk of
+binaries being replaced by a malicious actor.
+At compile time, in const section it is possible to set options to mitigate this
+class of attacks: set mandatory path for binaries and configuration, use
+binaries in system path, avoid nonfree binaries, etc.
+At runtime, for non-Windows systems, it is possible to use binaries in system
+path from Option > Settings > Advanced tab, in "Backend binaries" group.
+As additional mitigation, Windows version dll is checked at startup in
+internaldllcheck procedure.
+
+Outdated and superseded backend binaries are moved in Additional Formats Plugin,
+which requires separate installation and allows to add/remove single backends,
+to reduce the attack surface of the base package.
+
+For handling and mitigation of traversal path evasion see the "Mitigation of
+traversal path evasion" section.
+
+---------------------------------------------------------------------------------
 
 (C) Copyright 2006 Giorgio Tani giorgio.tani.software@gmail.com
 Official PeaZip site: see const FIRSTDOM and SECONDDOM in pea_utils unit
@@ -508,7 +587,7 @@ interface
 
 uses
 {$IFDEF MSWINDOWS}
-Windows, activex, ShlObj, ComObj, shellapi, windirs,
+Windows, activex, ShlObj, ComObj, shellapi, windirs, CommCtrl,
 {$ELSE}
 {$IFDEF DARWIN}MacOSAll, CocoaAll, {$ENDIF}baseunix, {$ENDIF}
 LResources, Forms, Controls, Graphics, Dialogs, EditBtn, StdCtrls, Buttons,
@@ -616,9 +695,21 @@ type
    { TFormPeach }
 
    TFormPeach = class(TForm)
+     alt3: TAction;
+     ApplicationProperties1: TApplicationProperties;
      CheckBoxMetacharacters: TCheckBox;
+     ImageR: TImage;
+     LabelRSide: TLabel;
      mbksp: TMenuItem;
+     morganizedetialspane: TMenuItem;
+     MenuItemOrganizeDetailspane: TMenuItem;
+     mspecialparsee: TMenuItem;
+     mspecialparsea: TMenuItem;
+     mspecialparse: TMenuItem;
+     mspecialtop: TMenuItem;
+     mspecialbrowsemode: TMenuItem;
      mprofilepeaenc: TMenuItem;
+     PanelRSide: TPanel;
      Separator59: TMenuItem;
      mhremove: TMenuItem;
      mshowgroups: TMenuItem;
@@ -628,6 +719,7 @@ type
      Separator58: TMenuItem;
      pmdelfromarchive: TMenuItem;
      Separator52: TMenuItem;
+     Separator60: TMenuItem;
      shiftE: TMenuItem;
      owcustomapps: TMenuItem;
      pmappapps: TMenuItem;
@@ -1617,7 +1709,7 @@ type
      pmsoparch: TMenuItem;
      pmsoppath: TMenuItem;
      mshowsidebar: TMenuItem;
-     msidebar: TMenuItem;
+     mdetailspane: TMenuItem;
      Separator27: TMenuItem;
      mloadprofile: TMenuItem;
      msaveprofile: TMenuItem;
@@ -1647,6 +1739,7 @@ type
      smBookmarksa1: TMenuItem;
      smfsa1: TMenuItem;
      smHistorya1: TMenuItem;
+     SplitterRSide: TSplitter;
      StringGridTabsLast: TStringGrid;
      Timerrename1: TTimer;
      zencmore: TMenuItem;
@@ -3646,8 +3739,11 @@ type
       procedure abc6Click(Sender: TObject);
       procedure abc7Click(Sender: TObject);
       procedure abc8Click(Sender: TObject);
+      procedure alt3Execute(Sender: TObject);
       procedure altF10Execute(Sender: TObject);
       procedure altF1Execute(Sender: TObject);
+      procedure ApplicationProperties1Activate(Sender: TObject);
+      procedure ApplicationProperties1Deactivate(Sender: TObject);
       procedure cbcratioClick(Sender: TObject);
       procedure CheckBoxAutoBrowseClick(Sender: TObject);
       procedure CheckBoxMetacharactersClick(Sender: TObject);
@@ -3868,6 +3964,10 @@ type
       procedure mshowbClick(Sender: TObject);
       procedure mshowfsClick(Sender: TObject);
       procedure mshowhClick(Sender: TObject);
+      procedure mspecialparseaClick(Sender: TObject);
+      procedure mspecialparseClick(Sender: TObject);
+      procedure mspecialparseeClick(Sender: TObject);
+      procedure mspecialtopClick(Sender: TObject);
       procedure pmbatchtestClick(Sender: TObject);
       procedure pmdelfromarchiveClick(Sender: TObject);
       procedure pmextdeskClick(Sender: TObject);
@@ -4316,7 +4416,6 @@ type
       procedure mloadprofileClick(Sender: TObject);
       procedure msaveprofileClick(Sender: TObject);
       procedure mshowsidebarClick(Sender: TObject);
-      procedure msidebarClick(Sender: TObject);
       procedure msmartsortClick(Sender: TObject);
       procedure pmflatarchivesClick(Sender: TObject);
       procedure pmintddsmartClick(Sender: TObject);
@@ -4369,6 +4468,7 @@ type
       procedure po_sha256sumClick(Sender: TObject);
       procedure po_textpClick(Sender: TObject);
       procedure ComboBoxsecChange(Sender: TObject);
+      procedure SplitterRSideMoved(Sender: TObject);
       procedure StringGridBookmarksDragOver(Sender, Source: TObject; X,
         Y: Integer; State: TDragState; var Accept: Boolean);
       procedure TabBarDragOver(Sender, Source: TObject; X, Y: Integer;
@@ -6148,7 +6248,7 @@ const
   HSHAREPATH    = '';//hardcoded path for other data (non binary, non configuration)
   WS_EX_LAYERED = $80000;
   LWA_ALPHA     = $2;
-  PEAZIPVERSION = '11.5';
+  PEAZIPVERSION = '11.6';
   PEAZIPREVISION= '.0';
   SPECEXTCONST  = '001 bat exe htm html msi r01 z01';
   {$IFDEF MSWINDOWS}
@@ -6201,6 +6301,14 @@ const
   STR_WIM       = 'WIM';
   STR_XZ        = 'XZ';
   STR_ZSTD      = 'Zstd';
+  {$IFDEF MSWINDOWS}//extract Windows icons
+  IID_IImageList: TGUID = '{46EB5926-582E-4017-9FDF-E8998DAA0950}';
+  SHIL_LARGE      = $0; // 32x32
+  SHIL_SMALL      = $1; // 16x16
+  SHIL_EXTRALARGE = $2; // 48x48
+  SHIL_SYSSMALL   = $3;
+  SHIL_JUMBO      = $4; // 256x256
+  {$ENDIF}
 
 var
    FormPeach: TFormPeach;
@@ -6319,7 +6427,8 @@ var
    move_out_param,lcmethod,langstrhint,plistfile,statushint,infocpu,inforam,infomem,
    statushintar,statushintex,typehint,origout,origoutnf,origouttf,origoutmf,
    prefixd,prefixf,prefixdaz,prefixdza,prefixfaz,alias7z,rarcommentfilename,mddtarget,pipepw,
-   specbrowse,pspecbrowse,syntaxstring7z,renorig,browserwarningmsg,browserwarningmsg1,browserwarningmsg2,sstr,sprevdir:ansistring;
+   specbrowse,pspecbrowse,syntaxstring7z,renorig,browserwarningmsg,browserwarningmsg1,
+   browserwarningmsg2,sstr,sprevdir,specialflag:ansistring;
 
    tvolumes,tdirs,tfiles,psize,tvol,tsize,sc:qword;
    sizefreeout,sizefreewrk,sizefreeint: int64;
@@ -6329,7 +6438,7 @@ var
    appdb2:array [1..8] of integer;
    imlistindex,imtodo,exelistindex,exetodo:array of integer;
    listrow,listsortcol,listsortcol1,listsortcol2,listsortbook,title_lines_7z,
-   currow1,browsingmode7z,splittersize,splitter2size,lastbar,lasttoolbar,prevbar,splitter3size,splitsearchsize,
+   currow1,browsingmode7z,splittersize,detailspanewidth,showdetailspane,splitter2size,lastbar,lasttoolbar,prevbar,splitter3size,splitsearchsize,
    barheight,mbarheight,mmbarheight,intcellhw,expandfs,expandroot,expandbook,expandhistory,expandmore,expandrun,expandapps,expandfun,
    secgroupheight,listcol,ares,esna,euns,col1size,col2size,col3size,col4size,col5size,col6size,col7size,colmethodsize,colcommentsize,
    toolsize,ptoolsize,navbar,addressbar,ptabbar,psidebar,work_dir,rootdirrecord,mappeddrivesinfo,session_mappeddrivesinfo,
@@ -6379,12 +6488,12 @@ var
    dontsavecustomzip,forceopenasarchive,skipapstatus,browserbusy,fromtree,spinchanged,
    swapbars,swaptab,treeonbutton,rightdropbutton,popupclosed,done_quickfunctions,contextconvert_switch,
    funflag,endflag,setbs,launchwithsemaphore,disable_twofactor,extselall,tmpenumd,uacneeded,
-   cancellingarchive,nffromdrag,unrar5shown,unaceshown,restartingapp,needsave,is_searching,
+   cancellingarchive,nffromdrag,unrar5shown,pluginwarningshown,restartingapp,needsave,is_searching,
    h_folders,nomatch,set_archivetree,aisexpanded,tmpextnf,settmpextnf,
    keeppreview,loadadvdefaults,havewinrar,singleextract,specialopen,pclicked,
    willbemoved,forcewillbemoved,forcenotwillbemoved,pdrop,prebrowsing,imported_tarbeforejob,
    darwinsimulatedrop,starttaberror,updatingconf,intdd,consolecl,piperar,settingadv,
-   navbarhidden,pshowhidden,oafromgrid,frompc,dolistupdate,countingunits,kfhidden,kfvisible:boolean;
+   navbarhidden,pshowhidden,oafromgrid,frompc,dolistupdate,countingunits,kfhidden,kfvisible,gettinginfodetails:boolean;
 
    activelabel_options,activelabel_add,activelabel_extract,activelabel_apps:TLabel;
 
@@ -6401,6 +6510,7 @@ var
 
    lang_file:ansistring;
    //text strings
+   txt_11_6_special,txt_11_6_dp,
    txt_11_5_sh,txt_11_5_mc,txt_11_5_st,txt_11_5_dest,
    txt_11_4_mc,txt_11_4_maxsize,
    txt_11_3_cr,txt_11_3_showcr,
@@ -6980,6 +7090,68 @@ exitlabel_options(LabelTitleoptions8,ShapeOptions8);
 end;
 end;
 
+function testplugin(pl:ansistring):integer;
+var
+   plup,pldir,plbin,plname:ansistring;
+begin
+result:=-1;
+plup:=upcase(pl);
+pldir:='';
+case plup of
+   'UNACE':
+   begin
+   pldir:='unace';
+   plbin:='unace';
+   plname:='UNACE';
+   end;
+   'UPX':
+   begin
+   pldir:='upx';
+   plbin:='upx';
+   plname:='Additional Formats';
+   end;
+   'UNARC':
+   begin
+   pldir:='arc';
+   plbin:='arc';
+   plname:='Additional Formats';
+   end;
+   'UNPAQ':
+   begin
+   pldir:='paq';
+   plbin:='paq8o';
+   plname:='Additional Formats';
+   end;
+   'UNLPAQ':
+   begin
+   pldir:='lpaq';
+   plbin:='lpaq8';
+   plname:='Additional Formats';
+   end;
+   'UNQUAD':
+   begin
+   pldir:='quad';
+   plbin:='bcm';
+   plname:='Additional Formats';
+   end;
+end;
+if pldir='' then
+   begin
+   result:=0;
+   exit;
+   end;
+if not(fileexists((binpath+pldir+directoryseparator+plbin+EXEEXT))) then
+   begin
+   if pluginwarningshown=false then
+      begin
+      pMessageInfoOK('['+pldir+directoryseparator+plbin+'] PeaZip '+plname+' '+txt_5_7_plugin);
+      pluginwarningshown:=true;
+      end;
+   exit;
+   end;
+result:=0;
+end;
+
 procedure updatepluginstatus;
 begin
 if fileexists(binpath+'unrar'+DirectorySeparator+UNRARNAME+EXEEXT) then
@@ -7002,10 +7174,17 @@ else
    unacepluginstatus:=txt_5_7_pmissing;
    FormPeach.baboutremoveunace.Visible:=false;
    end;
-if fileexists(binpath+'lpaq'+DirectorySeparator+'lpaq1'+EXEEXT) then
-addformatspluginstatus:=txt_5_7_pinstalled
-else
-addformatspluginstatus:=txt_5_7_pmissing;
+
+addformatspluginstatus:='';
+pluginwarningshown:=true;
+if testplugin('UNARC')=0 then addformatspluginstatus:='ARC ';
+if testplugin('UNLPAQ')=0 then addformatspluginstatus:=addformatspluginstatus+'LPAQ ';
+if testplugin('UNPAQ')=0 then addformatspluginstatus:=addformatspluginstatus+'PAQ ';
+if testplugin('UNQUAD')=0 then addformatspluginstatus:=addformatspluginstatus+'QUAD ';
+if testplugin('UPX')=0 then addformatspluginstatus:=addformatspluginstatus+'UPX';
+pluginwarningshown:=false;
+if addformatspluginstatus='' then addformatspluginstatus:=txt_5_7_pmissing;
+
 FormPeach.LabelAbout.caption:=APPMAIN+' '+txt_release+' '+PEAZIPVERSION+PEAZIPREVISION+' - '+caption_build+char($0d)+char($0a)
         +txt_license+' LGPLv3, '+txt_projectadmin+' Giorgio Tani'+char($0d)+char($0a)
         +char($0d)+char($0a)
@@ -7015,9 +7194,6 @@ FormPeach.LabelAbout.caption:=APPMAIN+' '+txt_release+' '+PEAZIPVERSION+PEAZIPRE
         +APPLICATION_PEA+char($0d)+char($0a)
         +APPLICATION_7Z+char($0d)+char($0a)
         +APPLICATION_ZPAQ+char($0d)+char($0a)
-        +APPLICATION_STRIP+char($0d)+char($0a)
-        +APPLICATION_QUAD+char($0d)+char($0a)
-        +APPLICATION_FREEARC+char($0d)+char($0a)
         +APPLICATION_BROTLI+char($0d)+char($0a)
         +APPLICATION_ZSTD+char($0d)+char($0a)
         +char($0d)+char($0a)
@@ -7545,6 +7721,7 @@ end;
 
 function pgetbitmap(i:integer):TBitmap;
 begin
+result:=Bunsupported;
 case i of
    0: result:=Barchivesupported;
    1: result:=Bexesupported;
@@ -7588,7 +7765,52 @@ case i of
   48: result:=Barcblock;
   49: result:=Barcdisk;
   50: result:=Barcinstaller;
-   else result:=Bunsupported;
+   end;
+end;
+
+function pgetbitmap96(i:integer):TBitmap;
+begin
+result:=Bexesupported96;
+case i of
+   0: result:=BArchiveSupported96;
+   1: result:=Bexesupported96;
+   2: result:=Bfilesupported96;
+   3: result:=Bfolder96;
+   4: result:=Blink96;
+   5: result:=Bunsupported96;
+   6: result:=Bdvd_supported96;
+   7: result:=Bfd_supported96;
+   8: result:=Bhd_supported96;
+   9: result:=Bram_supported96;
+  10: result:=Bremote_supported96;
+  11: result:=Bremovable_supported96;
+  12: result:=Baudio96;
+  13: result:=Bspreadsheet96;
+  14: result:=Btxt96;
+  15: result:=Bvideo96;
+  16: result:=Bweb96;
+  17: result:=Bimage96;
+  18: result:=Bpresentation96;
+  19: result:=Bpdf96;
+  20: result:=Bbat96;
+  21: result:=Bsupported96;
+  22: result:=Bdll96;
+  23: result:=Bmail96;
+  24: result:=Bdb96;
+  25: result:=Bgif96;
+  26: result:=Bico96;
+  27: result:=Bvector96;
+  35: result:=Bjpeg96;
+  36: result:=Bdesk96;
+  42: result:=Bhomefolder96;
+  43: result:=Bdownloadfolder96;
+  44: result:=Bcloudfolder96;
+  45: result:=Barc7z96;
+  46: result:=Barcrar96;
+  47: result:=Barczip96;
+  48: result:=Barcblock96;
+  49: result:=Barcdisk96;
+  50: result:=Barcinstaller96;
    end;
 end;
 
@@ -7812,6 +8034,82 @@ if FormPeach.StringGridList.Cells[1,arow]<>'' then
       end
    else
       result:=geticon(fullname,fulltype,pc);
+end;
+
+function drawdetailsicon(s:ansistring):integer;
+var
+   s1,fulltype:ansistring;
+   i:integer;
+begin
+with FormPeach do
+begin
+result:=-1;
+if s='' then exit;
+if s=txt_mypc then
+   begin
+   result:=3;//no special large icon for Windows PC root
+   exit;
+   end;
+if s[length(s)]<>directoryseparator then s1:=s+directoryseparator else s1:=s;
+if mntmediaunits(s1)=true then
+   begin
+   result:=11;
+   exit;
+   end;
+if s1 = desktop_path then
+   begin
+   result:=36;
+   exit;
+   end;
+if s1 = home_path then
+   begin
+   result:=42;
+   exit;
+   end;
+if s1 = usr_documents then
+   begin
+   result:=2;
+   exit;
+   end;
+if s1 = usr_downloads then
+   begin
+   result:=43;
+   exit;
+   end;
+if s1 = usr_music then
+   begin
+   result:=12;
+   exit;
+   end;
+if s1 = usr_pictures then
+   begin
+   result:=17;
+   exit;
+   end;
+if s1 = usr_videos then
+   begin
+   result:=15;
+   exit;
+   end;
+if (s1 = shared_dropbox) or (s1 = shared_googledrive)
+   or (s1 = shared_onedrive) or (s1 = shared_sharepointwork) or (s1 = shared_yandex)then
+   begin
+   result:=44;
+   exit;
+   end;
+{$IFDEF MSWINDOWS}
+if length(s) = 3 then
+   begin
+   i:=ord(s[1])-64;
+   result:=getpcmenuicon(devicon[i]);
+   exit;
+   end;
+{$ENDIF}
+if s<>'' then
+   if s[length(s)]=directoryseparator then fulltype:=txt_list_isfolder
+else fulltype:=extractfileext(s);
+result:=geticon(s,fulltype,false);
+end;
 end;
 
 function drawtabicon(arow:integer):integer;
@@ -8346,7 +8644,7 @@ end;
 
 procedure load_icons; //load icons from bitmaps
 var
-   i:integer;
+   i,f16res,f96res:integer;
    thpath:ansistring;
 
 procedure loadlighticons;
@@ -8974,20 +9272,24 @@ with FormPeach do
    mAdmin.Bitmap:=Bav;
    ctrlext.Glyph:=Bflat;
    ctrlarc.Glyph:=Bflat;
-   Imageopenadvf.Width:=i16res;
-   Imageopenadvf.Height:=i16res;
+   f16res:=(16*qscale) div 100; //not using qscaleimages as zoom is automatically applied to itmes on form
+   f96res:=(96*qscale) div 100;
+   ImageR.Width:=f96res;
+   ImageR.Height:=f96res;
+   Imageopenadvf.Width:=f16res;
+   Imageopenadvf.Height:=f16res;
    Imageopenadvf.Picture.Bitmap:=Bfilter;
-   ImageExtractAdvf.Width:=i16res;
-   ImageExtractAdvf.Height:=i16res;
+   ImageExtractAdvf.Width:=f16res;
+   ImageExtractAdvf.Height:=f16res;
    ImageExtractAdvf.Picture.Bitmap:=Bfilter;
-   ImageAddAdvf.Width:=i16res;
-   ImageAddAdvf.Height:=i16res;
+   ImageAddAdvf.Width:=f16res;
+   ImageAddAdvf.Height:=f16res;
    ImageAddAdvf.Picture.Bitmap:=Bfilter;
-   imagesp.Width:=i16res;
-   imagesp.Height:=i16res;
+   imagesp.Width:=f16res;
+   imagesp.Height:=f16res;
    imagesp.Picture.Bitmap:=Bcollapse;
-   imagesp1.Width:=i16res;
-   imagesp1.Height:=i16res;
+   imagesp1.Width:=f16res;
+   imagesp1.Height:=f16res;
    imagesp1.Picture.Bitmap:=Bcollapse;
    setpbitmap(Bdetailsf,i16res);
    setpbitmap(Blistf,i16res);
@@ -14165,7 +14467,7 @@ procedure prepare_GUI;
 var
    i:integer;
 begin
-if showguihints=1 then FormPeach.ShowHint:=true else FormPeach.ShowHint:=false;
+if showguihints=1 then Application.ShowHint:=true else Application.ShowHint:=false;
 with FormPeach.PanelArchive do begin Top:=0; Left:=0; Width:=FormPeach.Width; end;
 with FormPeach.PanelOpen do begin Top:=0; Left:=0; Width:=FormPeach.Width; end;
 with FormPeach.PanelOptions do begin Top:=0; Left:=0; Width:=FormPeach.Width; end;
@@ -17687,6 +17989,7 @@ H7ZRARSO_LIN_X,
 HARC_LIN_X,
 HLPAQ8_LIN_X,
 HPAQ8O_LIN_X,
+HUNRARNONFREE,
 //aarch64
 HPEA_LIN_A_GTK2,
 H7Z_LIN_A,
@@ -17713,6 +18016,8 @@ checkchash(binpath+'7z'+DirectorySeparator+alias7z+EXEEXT,s,fexe);//in case of a
 checkchash(binpath+'arc'+DirectorySeparator+'arc'+EXEEXT,s,fexe);
 checkchash(binpath+'brotli'+DirectorySeparator+'brotli'+EXEEXT,s,fexe);
 checkchash(binpath+'unace'+DirectorySeparator+'unace'+EXEEXT,s,fexe);
+checkchash(binpath+'unrar'+DirectorySeparator+'unrar'+EXEEXT,s,fexe);
+checkchash(binpath+'unrar'+DirectorySeparator+'unrar-nonfree'+EXEEXT,s,fexe);
 checkchash(binpath+'upx'+DirectorySeparator+'upx'+EXEEXT,s,fexe);
 checkchash(binpath+'quad'+DirectorySeparator+'bcm'+EXEEXT,s,fexe);
 checkchash(binpath+'lpaq'+DirectorySeparator+'lpaq8'+EXEEXT,s,fexe);
@@ -18510,6 +18815,8 @@ begin
 valorize_text:=-1;
 try
 readln(t,s);
+readln(t,s); txt_11_6_dp:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
+readln(t,s); txt_11_6_special:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
 readln(t,s); txt_11_5_dest:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
 readln(t,s); txt_11_5_mc:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
 readln(t,s); txt_11_5_sh:=copy(s,pos(':',s)+2,length(s)-pos(':',s));
@@ -19896,6 +20203,7 @@ csbdoc.Hint:=txt_2_4_documents;
 csbmusic.Hint:=txt_5_0_music;
 csbpic.Hint:=txt_5_0_pictures;
 csbvid.Hint:=txt_5_0_videos;
+mspecialbrowsemode.Caption:=txt_11_6_special+' (7z / p7zip)';
 cbRARmanual.Caption:=txt_9_3_mrar;
 Labelsetwork.Caption:=txt_settings+' > '+txt_3_1_workingdir;
 pmtoolsmall.Caption:=txt_2_9_st;
@@ -21196,7 +21504,9 @@ mshowtoolbar.Caption:=txt_4_5_shtool;
 MenuItemOrganizeNavbar.Caption:=txt_4_5_shnav;
 mshownavbar.Caption:=txt_4_5_shnav;
 mshowsidebar.Caption:=txt_9_6_scside;
-msidebar.Caption:=txt_9_6_cside;
+mdetailspane.Caption:=txt_11_6_dp;
+MenuItemOrganizeDetailspane.Caption:=txt_11_6_dp;
+morganizedetialspane.Caption:=txt_11_6_dp;
 MenuItemOrganizeStatusbar.Caption:=txt_4_5_shstatus;
 mshowstatusbar.Caption:=txt_4_5_shstatus;
 mshowgroups.Caption:=txt_11_5_sh;
@@ -21663,6 +21973,8 @@ end;
 
 procedure load_default_texts;
 begin
+txt_11_6_dp:='Details pane';
+txt_11_6_special:='Open in special mode';
 txt_11_5_dest:='Destination seem containing redirection(s) outside the intended path. Proceed anyway? "No" will save extracted data to a fresh new folder.';
 txt_11_5_mc:='Force checking metacharacters in commands';
 txt_11_5_sh:='Side bar groups';
@@ -23015,6 +23327,7 @@ max_cl:=131072;
 {$ENDIF} //customized later in configuration
 pmode:=0;//0 pass command line to process 1 pass parameters list to process
 metacharsmode:=0;//default do not test for metachars in command if not strictly needed
+gettinginfodetails:=false;
 kfhidden:=false;
 kfvisible:=false;
 poslastobj:=-1;
@@ -23180,7 +23493,7 @@ convertpw:=0;
 libre_directive:=HLIBRE_DIR;
 privacy_mode:=HPRIVACY_MODE;
 unrar5shown:=false;
-unaceshown:=false;
+pluginwarningshown:=false;
 restartingapp:=false;
 needsave:=true;
 updatingcontent:=0;
@@ -23468,6 +23781,8 @@ mappeddrivesinfo:=0; //(Windows) 0 skip, 1 get volume information for mapped net
 lastoutpath:=''; //last output path, saved only if save history feature is on (default)
 splittersize:=220; FormPeach.SplitterBottom.Cursor:=crSizeNS;
 splitter2size:=180; FormPeach.SplitterSide.Cursor:=crSizeWE;
+detailspanewidth:=256; FormPeach.SplitterRSide.Cursor:=crSizeWE;
+showdetailspane:=0;
 splitter3size:=180; FormPeach.SplitterOptions.Cursor:=crSizeWE;
 splitsearchsize:=800; FormPeach.splitsearch.Cursor:=crSizeWE;
 lastbar:=0;//status bar
@@ -23882,6 +24197,8 @@ if local_desktop<>'' then
    if local_desktop[length(local_desktop)]<>directoryseparator then local_desktop:=local_desktop+directoryseparator;
 if (splittersize<0) then splittersize:=220;
 if (splitter2size<0) then splitter2size:=180;
+if (detailspanewidth<128) then detailspanewidth:=256;
+if (showdetailspane<0) or (showdetailspane>1) then showdetailspane:=0;
 if (splitter3size<1) then splitter3size:=180;
 if (splitsearchsize<0) then splitsearchsize:=800;
 if (lastbar<0) or (lastbar>5) then lastbar:=0;
@@ -24476,6 +24793,7 @@ FormComment.Color:=FormPeach.Color;
 FormGwrap.Color:=FormPeach.Color;
 FormPeach.PanelInfoGeneral.Color:=StringToColor(colbtnhigh);
 FormPeach.SplitterSide.Color:=StringToColor(colmid);
+FormPeach.SplitterRSide.Color:=StringToColor(colmid);
 FormPeach.shapecsb.Pen.Color:=StringToColor(colmid);
 FormPeach.PanelClipboard.Color:=StringToColor(collow);
 FormPeach.ShapeThemes.Brush.Color:=StringToColor(collow);
@@ -26130,6 +26448,10 @@ readln(conf,s); try metacharsmode:=strtoint(s); except metacharsmode:=0; end; li
 readln(conf,s);
 readln(conf,s);
 readln(conf,s); algo_7zenc:=strtoint(s);
+readln(conf,s);
+readln(conf,s);
+readln(conf,s); detailspanewidth:=strtoint(s);
+readln(conf,s); showdetailspane:=strtoint(s);
 end;
 
 procedure conf_overrides;//optional hardcoded directives are evaluated later than configuration
@@ -27095,6 +27417,10 @@ writeln(conf,inttostr(metacharsmode));
 writeln(conf,'');
 writeln(conf,'[encryption algorithm for 7Z 0 AES256 (default), 1 XChaCha20, 2 XChaCha20-Poly1305, 3 AES+XChaCha20-Poly1305, 4 AES+XChaCha20+Ascon, 5 XChaCha20+AES+AEGIS; methods other than AES256 require a 7-Zip-zstd-crypto backend]');
 writeln(conf,inttostr(algo_7zenc));
+writeln(conf,'');
+writeln(conf,'[details sidebar, width and show status]');
+writeln(conf,inttostr(detailspanewidth));
+writeln(conf,inttostr(showdetailspane));
 end;
 
 procedure updateconf;
@@ -27154,7 +27480,7 @@ else
 if skipenctest=1 then FormPeach.CheckBoxSkipenc.State:=cbChecked else FormPeach.CheckBoxSkipenc.State:=cbUnChecked;
 if nameaspartent=1 then FormPeach.CheckBoxnameasparentfolder.State:=cbChecked else FormPeach.CheckBoxnameasparentfolder.State:=cbUnChecked;
 if showguihints=1 then FormPeach.CheckBoxShowHints.State:=cbChecked else FormPeach.CheckBoxShowHints.State:=cbUnChecked;
-if showguihints=1 then FormPeach.ShowHint:=true else FormPeach.ShowHint:=false;
+if showguihints=1 then Application.ShowHint:=true else Application.ShowHint:=false;
 FormPeach.ComboBoxOverwrite.Itemindex:=extopt7z;
 FormPeach.cbDeleteInputModeExt.ItemIndex:=favdelete;
 FormPeach.cbDeleteInputModeAdd.ItemIndex:=favdelete;
@@ -33038,6 +33364,40 @@ end;
 end;
 end;
 
+procedure getarccaptionconvert(s:ansistring);
+begin
+UnitGwrap.parcstr:='';
+case s of
+STR_7Z,STR_ZIP:
+   begin
+   UnitGwrap.parcstr:=', '+compression_level+', '+compression_method;
+   if (FormPW.EditPWpass.Caption<>'') or (FormPW.EditPWkeyfile.Caption<>'') then UnitGwrap.parcstr:=UnitGwrap.parcstr+' | '+FormPeach.ComboBox7zalgo.Text;
+   end;
+STR_BZIP2, STR_GZIP, STR_WIM, STR_XZ, STR_TAR:
+   begin
+   UnitGwrap.parcstr:=', '+compression_level;
+   end;
+STR_BROTLI, STR_ZSTD:
+   begin
+   UnitGwrap.parcstr:=', '+txt_level+' '+FormPeach.cbLevel.Caption;
+   end;
+else
+begin
+if (s=txt_custom) or (s=txt_custom+'/RAR') then
+   if (userar=1) and (havewinrar=true) then
+      begin
+      UnitGwrap.parcstr:=', '+FormPeach.cbLevel.Caption;
+      if (FormPW.EditPWpass.Caption<>'') or (FormPW.EditPWkeyfile.Caption<>'') then UnitGwrap.parcstr:=UnitGwrap.parcstr+' | '+txt_encrypt;
+      end;
+if s=txt_sfx+' '+STR_7Z then
+   begin
+   UnitGwrap.parcstr:=', '+compression_level+', '+compression_method;
+   if (FormPW.EditPWpass.Caption<>'') then UnitGwrap.parcstr:=UnitGwrap.parcstr+' | '+FormPeach.ComboBox7zalgo.Text;
+   end;
+end;
+end;
+end;
+
 procedure TFormPeach.pcustmakecabClick(Sender: TObject);
 begin
 {$IFDEF MSWINDOWS}if FormPeach.PanelArchive.visible=true{$ELSE}if FormPeach.PanelArchive.top=0{$ENDIF} then
@@ -33904,9 +34264,9 @@ var
    s1,s2:ansistring;
 begin
 s1:=FormPeach.EditUn7zaFilterExclude.Text;
-if pos('*'+directoryseparator+'*',s1)<>0 then s1:=copy(s1,1,pos('*'+directoryseparator+'*',s1)-2);
+//if pos('*'+directoryseparator+'*',s1)<>0 then s1:=copy(s1,1,pos('*'+directoryseparator+'*',s1)-2);
 s2:=FormPeach.EditUn7zaFilter.Text;
-if FormPeach.EditUn7zaFilterExclude.Text<>'' then cl:=cl+' '+stringdelim('-x'+escapefilename(s1,desk_env)+directoryseparator+'**'+directoryseparator+'**'+directoryseparator)+' '+stringdelim('-x'+escapefilename(s1,desk_env)+directoryseparator+'**'+directoryseparator+'*');
+if FormPeach.EditUn7zaFilterExclude.Text<>'' then cl:=cl+' '+stringdelim('-x*'+escapefilename(s1,desk_env));
 if FormPeach.EditUn7zaFilter.Text<>'' then cl:=cl+' -- '+stringdelim(escapefilename(s2,desk_env));
 end;
 
@@ -36796,7 +37156,7 @@ else
    pw:='-pdefault';
    pipepw:='default';
    end;
-cl:=bin_name+' l';
+cl:=bin_name+' l'+specialflag;
 {$IFDEF MSWINDOWS}
 case enc7zscc of
    0: cl:=cl+' -sccUTF-8';
@@ -36931,7 +37291,7 @@ if result=1 then
    result:=0;
    if unrar5shown=false then
       begin
-      pMessageInfoOK('PeaZip UNRAR5 '+txt_5_7_plugin);
+      pMessageInfoOK('[unrar'+DirectorySeparator+UNRARNAME+'] PeaZip UNRAR5 '+txt_5_7_plugin);
       unrar5shown:=true;
       end;
    end;
@@ -38233,6 +38593,14 @@ except
 end;
 testarctype(FormPeach.OpenDialogArchive.Filename,open_inputselect,fun);
 setbuttonmenus;
+
+if testplugin(fun)<>0 then
+   begin
+   fun:='FILEBROWSER';
+   listingdir:=false;
+   exit;
+   end;
+
 case fun of
 'UNCUSTOM', 'UNPAQ', 'UNZPAQ', 'UNLPAQ', 'UNQUAD', 'UNBROTLI', 'UNZSTD' :
    begin
@@ -38257,19 +38625,7 @@ case fun of
    end;
 'UNACE' :
    begin
-   if libre_directive>0 then begin reportnotsupported('ACE'); exit; end
-   else
-      if not(fileexists((binpath+'unace'+directoryseparator+'unace'+EXEEXT))) then
-         begin
-         if unaceshown=false then
-            begin
-            pMessageInfoOK('PeaZip UNACE '+txt_5_7_plugin);
-            unaceshown:=true;
-            end;
-         FormPeach.Visible:=false;
-         saverestartclosepeaapp;
-         exit;
-         end;
+   if libre_directive>0 then begin reportnotsupported('ACE'); exit; end;
    open_supported;
    open_prepare_reduced;
    end;
@@ -38320,6 +38676,7 @@ end;
 function open_archive:integer;
 begin
 result:=0;
+specialflag:='';
 FormPeach.OpenDialogArchive.Filename:=''; //clear filename
 if FormPeach.OpenDialogArchive.Execute then
    begin
@@ -38331,6 +38688,7 @@ end;
 
 procedure open_archive_fromname(s:ansistring);
 begin
+specialflag:='';
 if check7zvolume(s)=true then
 else
 if not(fileexists(s)) then
@@ -38349,6 +38707,36 @@ if FormPeach.StringGridList.Cells[2,FormPeach.StringGridList.Row]=txt_list_isfol
 if checklistanysel<>0 then exit;
 forceopenasarchive:=true;
 if fun='FILEBROWSER' then open_archive_fromname(FormPeach.StringGridList.Cells[12,FormPeach.StringGridList.Row])
+else
+   begin
+   oafromgrid:=true;
+   grid_obj_open;
+   oafromgrid:=false;
+   end;
+//forceopenasarchive:=false;
+end;
+
+procedure open_archive_specialflag(s:ansistring);
+begin
+//do not remove specialflag
+if check7zvolume(s)=true then
+else
+if not(fileexists(s)) then
+   begin
+      exit;
+   end;
+FormPeach.OpenDialogArchive.Filename:=s;
+open_archive_do;
+end;
+
+procedure do_openasarchive_specialflag;
+begin
+if FormPeach.StringGridList.RowCount<2 then exit;
+if FormPeach.StringGridList.Cells[1,1]='' then exit;
+//if FormPeach.StringGridList.Cells[2,FormPeach.StringGridList.Row]=txt_list_isfolder then exit; //allow opening internal folders in special browse modes
+if checklistanysel<>0 then exit;
+forceopenasarchive:=true;
+if fun='FILEBROWSER' then open_archive_specialflag(FormPeach.StringGridList.Cells[12,FormPeach.StringGridList.Row])
 else
    begin
    oafromgrid:=true;
@@ -40445,6 +40833,148 @@ end;
 testrarlocked;
 end;
 
+{$IFDEF MSWINDOWS}
+function GetLargeFileIcon(const s:ansistring; ImageListType:Integer = SHIL_EXTRALARGE): TIcon;
+var
+   SFI: TSHFileInfo;
+   aImgList: HIMAGELIST;
+   HIconHandle: HICON;
+begin
+Result:=nil;
+ZeroMemory(@SFI, SizeOf(SFI));
+if SHGetFileInfo(PChar(s),0,SFI,SizeOf(SFI),SHGFI_SYSICONINDEX)=0 then Exit; //SHGetFileInfo is not threadsafe
+if Succeeded(SHGetImageList(ImageListType,IID_IImageList,@aImgList)) then
+   begin
+   HIconHandle:=ImageList_GetIcon(aImgList,SFI.iIcon,ILD_TRANSPARENT);
+   if HIconHandle<>0 then
+      begin
+      Result:=TIcon.Create;
+      Result.Handle:=HIconHandle;
+      end;
+   end;
+end;
+{$ENDIF}
+
+procedure getinfodetails;
+var
+   s:ansistring;
+   i:integer;
+   abitmap:TBitmap;
+   aicon:TIcon;
+   {$IFDEF MSWINDOWS}fileinfo: SHFILEINFO;{$ENDIF}
+begin
+if showdetailspane=0 then exit;
+if gettinginfodetails=true then exit;
+gettinginfodetails:=true;
+with FormPeach do
+begin
+if ListViewBrowser.SelCount>1 then
+   begin //checklisttotsel(i,s); crashes if used here
+   imageR.Picture.Bitmap:=Bunsupported96;
+   LabelRSide.Caption:=inttostr(ListViewBrowser.SelCount)+' '+txt_selected_objects;
+   gettinginfodetails:=false;
+   exit;
+   end;
+s:='';
+i:=-1;
+if ListViewBrowser.Selected<>nil then i:=ListViewBrowser.Selected.Index;
+if i>-1 then
+   if ListViewBrowser.Items[i].Caption<>'' then
+     begin
+     s:=ListViewBrowser.Items[i].Caption;
+     if ListViewBrowser.Items[i].SubItems[0]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[1].Caption+' - '+ListViewBrowser.Items[i].SubItems[0];
+     if ListViewBrowser.Items[i].SubItems[0]=txt_list_isfolder then
+        begin
+        if ListViewBrowser.Items[i].SubItems[9]<>'' then s:=s+char($0D)+char($0A)+txt_content+' - '+ListViewBrowser.Items[i].SubItems[9];
+        end
+     else
+        begin
+        if ListViewBrowser.Items[i].SubItems[1]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[2].Caption+' - '+ListViewBrowser.Items[i].SubItems[1];
+        if ListViewBrowser.Items[i].SubItems[2]<>'' then
+           case ListViewBrowser.Items[i].SubItems[2] of
+           '.': s:=s+char($0D)+char($0A)+ListViewBrowser.Column[3].Caption+' - '+txt_6_2_container;
+           '+': s:=s+char($0D)+char($0A)+ListViewBrowser.Column[3].Caption+' - '+txt_6_2_archive;
+           else
+              s:=s+char($0D)+char($0A)+ListViewBrowser.Column[3].Caption+' - '+ListViewBrowser.Items[i].SubItems[2];
+           end;
+        if ListViewBrowser.Items[i].SubItems[9]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[10].Caption+' - '+ListViewBrowser.Items[i].SubItems[9];
+        end;
+     if ListViewBrowser.Items[i].SubItems[6]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[7].Caption+' - '+ListViewBrowser.Items[i].SubItems[6];
+     if ListViewBrowser.Items[i].SubItems[8]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[9].Caption+' - '+ListViewBrowser.Items[i].SubItems[8];
+     if ListViewBrowser.Items[i].SubItems[3]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[4].Caption+' - '+ListViewBrowser.Items[i].SubItems[3];
+     if ListViewBrowser.Items[i].SubItems[4]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[5].Caption+' - '+ListViewBrowser.Items[i].SubItems[4];
+     if ListViewBrowser.Items[i].SubItems[5]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[6].Caption+' - '+ListViewBrowser.Items[i].SubItems[5];
+     if ListViewBrowser.Items[i].SubItems[7]<>'' then s:=s+char($0D)+char($0A)+ListViewBrowser.Column[8].Caption+' - '+ListViewBrowser.Items[i].SubItems[7];
+     if status0<>txt_list_browsing then
+        if ListViewBrowser.Items[i].SubItems[10]<>'' then
+           if extractfilepath(ListViewBrowser.Items[i].SubItems[10])<>'' then s:=s+char($0D)+char($0A)+txt_path+' - '+extractfilepath(ListViewBrowser.Items[i].SubItems[10]);
+     end;
+if s<>'' then //single item selected
+   begin
+   LabelRSide.Caption:=s;
+   if ListViewBrowser.Items[i].SubItems[0]=txt_list_isfolder then
+      imageR.Picture.Bitmap:=BFolder96
+   else
+      if supportedimgtype(ListViewBrowser.Items[i].SubItems[0])=true then
+         begin
+         abitmap:=Tbitmap.Create;
+         load_bitmap(abitmap, ListViewBrowser.Items[i].SubItems[10], i96res, DECO_NONE, s);
+         imageR.Picture.Bitmap:=abitmap;
+         LabelRSide.Caption:=LabelRSide.Caption+char($0D)+char($0A)+s;
+         abitmap.free;
+         end
+      else
+         {$IFDEF MSWINDOWS}
+         if lowercase(ListViewBrowser.Items[i].SubItems[0])='.exe' then
+            begin
+               try
+               abitmap:=Tbitmap.Create;
+               aicon:=TIcon.Create;
+               s:=ListViewBrowser.Items[i].SubItems[10];
+               aicon:=GetLargeFileIcon(s);
+               abitmap.PixelFormat:=pf32bit;
+               abitmap.SetSize(aicon.Width, aicon.Height);
+               abitmap.Canvas.Brush.Color:=clWindow;//clNone;
+               abitmap.Canvas.FillRect(0,0,abitmap.Width,abitmap.Height);
+               abitmap.Canvas.Draw(0,0,aicon);
+               setpbitmap(abitmap,i96res);
+               imageR.Picture.Bitmap:=abitmap;
+               finally
+               abitmap.free;
+               aicon.Free;
+               end;
+            end
+         else
+         {$ENDIF}
+            imageR.Picture.Bitmap:=pgetbitmap96(drawdetailsicon(ListViewBrowser.Items[i].SubItems[10]));
+   end
+else // no item selected
+   begin
+   i:=pos('|',FormPeach.Caption);
+   if i=0 then
+      begin //filesystem
+      LabelRSide.Caption:=FormPeach.Caption+char($0D)+char($0A)+status1;
+      imageR.Picture.Bitmap:=pgetbitmap96(drawdetailsicon(EditOpenIn.Text));
+      end
+   else //archive
+      begin
+      s:=copy(FormPeach.Caption,1,i-1);
+      if editun7zafilter.Caption='*' then
+         begin //root
+         LabelRSide.Caption:=s;
+         imageR.Picture.Bitmap:=pgetbitmap96(geticon(EditOpenIn.Caption,ExtractFileExt(EditOpenIn.Caption),false));
+         end
+      else
+         begin //subfolder
+         LabelRSide.Caption:=s+char($0D)+char($0A)+editun7zafilter.Caption+char($0D)+char($0A)+status1; //inclusion filter instead of folder name
+         imageR.Picture.Bitmap:=Bfolder96;
+         end;
+      end;
+   end;
+end;
+gettinginfodetails:=false;
+end;
+
 procedure update_selstatus;
 var
    i,rc:integer;
@@ -40477,6 +41007,7 @@ if selsize<>0 then selper:=(selcsize*100) div selsize;
 if (selper>0) and (selper<101) then if selcsize<>0 then FormPeach.LabelStatus.Caption:=FormPeach.LabelStatus.Caption+' ('+inttostr(selper)+'%)';
 if (selfolders=0) and (selfiles=0) then FormPeach.LabelStatus.Caption:='';
 if FormPeach.LabelStatus.Caption<>'' then FormPeach.LabelStatus.Visible:=true else FormPeach.LabelStatus.Visible:=false;
+getinfodetails;
 end;
 
 procedure update_addressbar(apath:ansistring);
@@ -41395,7 +41926,7 @@ else
    try
    poslastobj:=i-1;
    FormPeach.ListViewBrowser.Items[poslastobj].MakeVisible(false);
-   //FormPeach.ListViewBrowser.Selected:=FormPeach.ListViewBrowser.Items[poslastobj]; //forcing item selection can lead to unintebnded behaviour
+   //FormPeach.ListViewBrowser.Selected:=FormPeach.ListViewBrowser.Items[poslastobj]; //forcing item selection can lead to unintended behaviour
    except
    end;
    end;
@@ -42418,7 +42949,7 @@ end;
 procedure forcethumbnails; //show thubnails in file manager on request, cross platform
 var
    i,eisize:integer;
-   abitmap:tbitmap;
+   abitmap,bbitmap:tbitmap;
    fs,inidir:ansistring;
 begin
 if FormPeach.StringGridList.RowCount<2 then exit;
@@ -42433,8 +42964,9 @@ for i:=1 to FormPeach.StringGridList.Rowcount-1 do
    if supportedimgtype(FormPeach.StringGridList.Cells[2,i])=true then
       begin
       abitmap:=Tbitmap.Create;
+      bbitmap:=Tbitmap.Create;
       load_bitmap(abitmap, FormPeach.StringGridList.Cells[12,i], scalediconsize, deco_style, fs);
-      setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+      loadlargeicon(abitmap,bbitmap,spacedscalediconsize);
       case browsertype of
          2: eisize:=largeiconsize;
          1: eisize:=smalliconsize;
@@ -42442,17 +42974,18 @@ for i:=1 to FormPeach.StringGridList.Rowcount-1 do
       end;
       if eisize=16 then
          begin
-         il16.Add(abitmap,nil);
+         il16.Add(bbitmap,nil);
          FormPeach.ListViewBrowser.Items[i-1].ImageIndex:=il16.Count-1;
          end
       else
          begin
-         il96.Add(abitmap,nil);
+         il96.Add(bbitmap,nil);
          FormPeach.ListViewBrowser.Items[i-1].ImageIndex:=il96.Count-1;
          end;
       //FormPeach.StringGridList.Cells[4,i]:=fs;
       //FormPeach.StringGridList.Cells[15,i]:=fs;
       abitmap.free;
+      bbitmap.free;
       Application.ProcessMessages;
       if (inidir<>FormPeach.EditOpenIn.Caption) or (endflag=true)
          or (fun<>'FILEBROWSER') or (prevpanel<>'open') or (fthumbs=false) then
@@ -42570,6 +43103,7 @@ if s<>prevarchive then //restore default refresh when browsing a new directory
 statuss:='';
 piperar:=false;
 set_archivetree:=false;
+specialflag:='';
 FormPeach.PanelLCA8.Color:=clNone;
 FormPeach.ImageListSearch.Enabled:=true;
 forceopenasarchive:=false;
@@ -47351,7 +47885,6 @@ procedure setnav(i:integer);
 begin
 navbar:=i;
 psidebar:=0;
-FormPeach.msidebar.Checked:=false;
 FormPeach.mshowsidebar.Checked:=false;
 FormPeach.Panelside.Width:=0;
 FormPeach.Panelside.visible:=false;
@@ -47378,7 +47911,6 @@ case i of
    2: begin
       FormPeach.pmscompact.Checked:=true;
       psidebar:=1;
-      FormPeach.msidebar.Checked:=true;
       FormPeach.mshowsidebar.Checked:=true;
       FormPeach.Panelside.Width:=FormPeach.BtnPassword.Width+16;
       FormPeach.Panelside.visible:=true;
@@ -49854,6 +50386,7 @@ var
    bin_name,compression_level,encalgo,recovery_option,work_path,wpt:ansistring;
 begin
 result:=-1;
+if testplugin('UNARC')<>0 then exit;
 fun:='ARC';
 subfun:='archive';
 btfun:='arc';
@@ -50285,6 +50818,7 @@ var
    contains_folder,checksel:boolean;
 begin
 result:=-1;
+if testplugin('UNARC')<>0 then exit;
 subfun:='extract';
 btfun:='unarc';
 set_output_option(out_param);
@@ -52042,7 +52576,7 @@ if (archive_function='x') or (archive_function='e') or (archive_function='d') th
 if out_param<>'' then out_param:=stringdelim('-o'+escapefilename(notrailingsep(out_param),desk_env));
 bin_name:=stringdelim(escapefilename(binpath,desk_env)+'7z'+DirectorySeparator+alias7z+EXEEXT);
 if sys7zlin>0 then bin_name:=alias7z+EXEEXT;
-cl:=bin_name+' '+archive_function;
+cl:=bin_name+' '+archive_function+specialflag;
 if archive_function='l' then
    case syntaxstring7z of
    '23','21','17','16': begin end;
@@ -52516,6 +53050,7 @@ var
    s1,out_param,in_param,bin_name,lpaq_ver:ansistring;
 begin
 result:=-1;
+if testplugin('UNLPAQ')<>0 then exit;
 subfun:='extract';
 btfun:='unlpaq';
 set_output_option(out_param);
@@ -52576,6 +53111,7 @@ var
    out_param,in_param,bin_name,paq_ver:ansistring;
 begin
 result:=-1;
+if testplugin('UNPAQ')<>0 then exit;
 fun:='PAQ';
 subfun:='extract';
 btfun:='unpaq';
@@ -52653,6 +53189,7 @@ fun:='PAQ';
 btfun:='zpaq';
 case FormPeach.RadioGroupPaq.ItemIndex of
    0: begin
+      if testplugin('UNLPAQ')<>0 then exit;
       subfun:='archive';
       updatecontent(FormPeach.StringGridAdd,tvolumes,tdirs,tfiles,tsize,false);
       setspecialtsize;
@@ -52693,6 +53230,7 @@ case FormPeach.RadioGroupPaq.ItemIndex of
          end;
       end;
    1: begin
+      if testplugin('UNPAQ')<>0 then exit;
       paq_ver:='paq8o';
       subfun:='archive';
       updatecontent(FormPeach.StringGridAdd,tvolumes,tdirs,tfiles,tsize,false);
@@ -52925,6 +53463,7 @@ var
    in_param,bin_name,compression_level,s,sl,clstrip:ansistring;
 begin
 result:=-1;
+if testplugin('UPX')<>0 then exit;
 fun:='UPX';
 subfun:='archive';
 btfun:='upx';
@@ -53230,6 +53769,7 @@ var
    s,out_param,in_param,bin_name,compression_level,exetype:ansistring;
 begin
 result:=-1;
+if testplugin('UNQUAD')<>0 then exit;
 fun:='QUAD';
 subfun:='archive';
 updatecontent(FormPeach.StringGridAdd,tvolumes,tdirs,tfiles,tsize,false);
@@ -53285,6 +53825,7 @@ var
    s1,s_in,out_param,in_param,bin_name:ansistring;
 begin
 result:=-1;
+if testplugin('UNQUAD')<>0 then exit;
 subfun:='extract';
 set_output_option(out_param);
 if mode='preview' then
@@ -53358,6 +53899,7 @@ var
    out_param,in_param,bin_name,archive_function:ansistring;
 begin
 result:=-1;
+if testplugin('UNACE')<>0 then exit;
 //libre_directive level 1 and 2: disallow calls for non-free software (unace calls are discarded)
 if libre_directive>0 then begin reportnotsupported_info('ACE'); exit; end;
 subfun:='extract';
@@ -57814,6 +58356,7 @@ begin
          launch_cl(cl,jobcode,out_param);
          end;
       5: begin
+         if testplugin('UNPAQ')<>0 then exit;
          fun:='UNPAQ';
          fun_status:=fun;
          jobcode:=formatdatetime('yyyymmdd_hh.nn.ss.ms',now)+fun;
@@ -57829,6 +58372,7 @@ begin
          launch_cl(cl,jobcode,outname);
          end;
       6: begin
+         if testplugin('UNQUAD')<>0 then exit;
          fun:='UNQUAD';
          fun_status:=fun;
          jobcode:=formatdatetime('yyyymmdd_hh.nn.ss.ms',now)+fun;
@@ -57851,19 +58395,8 @@ begin
          launch_cl(cl,jobcode,outname);
          end;
       7: begin
-         if not(fileexists((binpath+'unace'+directoryseparator+'unace'+EXEEXT))) then
-            begin
-            if libre_directive>0 then begin reportnotsupported('ACE'); exit; end
-            else
-            if unaceshown=false then
-               begin
-               pMessageInfoOK('PeaZip UNACE '+txt_5_7_plugin);
-               unaceshown:=true;
-               end;
-            FormPeach.Visible:=false;
-            saverestartclosepeaapp;
-            exit;
-            end;
+         if testplugin('UNACE')<>0 then exit;
+         if libre_directive>0 then begin reportnotsupported('ACE'); exit; end;
          fun:='UNACE';
          fun_status:=fun;
          jobcode:=formatdatetime('yyyymmdd_hh.nn.ss.ms',now)+fun;
@@ -57876,6 +58409,7 @@ begin
          launch_cl(cl,jobcode,outname);
          end;
       8: begin
+         if testplugin('UNLPAQ')<>0 then exit;
          fun:='UNLPAQ';
          fun_status:=fun;
          jobcode:=formatdatetime('yyyymmdd_hh.nn.ss.ms',now)+fun;
@@ -57897,6 +58431,7 @@ begin
          launch_cl(cl,jobcode,outname);
          end;
       9: begin
+         if testplugin('UNARC')<>0 then exit;
          fun:='UNARC';
          fun_status:=fun;
          testencrypted_fromname(in_param,'closed');
@@ -58292,19 +58827,8 @@ for i:=2 to paramcount do
          break;
          end;
       7: begin
-         if not(fileexists((binpath+'unace'+directoryseparator+'unace'+EXEEXT))) then
-            begin
-            if libre_directive>0 then begin reportnotsupported('ACE'); exit; end
-            else
-            if unaceshown=false then
-               begin
-               pMessageInfoOK('PeaZip UNACE '+txt_5_7_plugin);
-               unaceshown:=true;
-               end;
-            FormPeach.Visible:=false;
-            saverestartclosepeaapp;
-            exit;
-            end;
+         if testplugin('UNACE')<>0 then exit;
+         if libre_directive>0 then begin reportnotsupported('ACE'); exit; end;
          fun:='UNACE';
          fun_status:=fun;
          if ltfun='l' then subfun:='list'
@@ -58321,6 +58845,7 @@ for i:=2 to paramcount do
          launch_cl(cl,jobcode,out_param);
          end;
       9: begin
+         if testplugin('UNARC')<>0 then exit;
          fun:='UNARC';
          fun_status:=fun;
          testencrypted_fromname(in_param,'closed');
@@ -59059,6 +59584,7 @@ if FormPeach.CheckBoxConvert.State=cbChecked then
    FormPeach.Caption:=dummytitle;
    FormPeach.PanelProgressAdd.Width:=0;
    subfun:='archive';
+   getarccaptionconvert(FormPeach.cbType.Text);
    end;
 if precheckaddinarchive=false then
    begin
@@ -59163,7 +59689,7 @@ if FormPeach.CheckBoxTarBefore.State=cbUnChecked then //deletion of original fil
  if FormPeach.CheckBoxDeleteInputAdd.Checked=true then
    begin
    checklistarchive(nsel, strsel);
-   if FormPeach.cbType.Text<>STR_UPX then
+   if (FormPeach.cbType.Text<>STR_UPX) and (strsel<>'*') then //disable delete after archiving for upx, and for edit file in archive
    if (setsequenceerror<>0) or (UnitGwrap.perrors>0) then
       dosequerrmsg
    else
@@ -63793,6 +64319,27 @@ if FormPeach.PanelIntro.Top=0 then FormPeach.PanelIntro.Top:=10000;
 FormPeach.Repaint;
 end;
 
+procedure setdetailspane;
+begin
+if showdetailspane=1 then //show details pane
+   begin
+   FormPeach.SplitterRSide.Left:=FormPeach.Width-((detailspanewidth*qscale) div 100);
+   FormPeach.SplitterRSide.Enabled:=true;
+   FormPeach.mdetailspane.Checked:=true;
+   FormPeach.MenuItemOrganizeDetailspane.Checked:=true;
+   FormPeach.morganizedetialspane.Checked:=true;
+   getinfodetails;
+   end
+else
+   begin //hide details pane
+   FormPeach.SplitterRSide.Left:=FormPeach.Width;
+   FormPeach.SplitterRSide.Enabled:=false;
+   FormPeach.mdetailspane.Checked:=false;
+   FormPeach.MenuItemOrganizeDetailspane.Checked:=false;
+   FormPeach.morganizedetialspane.Checked:=false;
+   end;
+end;
+
 procedure finishlistview;
 begin
 if listviewcompleted=true then exit;
@@ -63879,6 +64426,7 @@ listviewcompleted:=true;
       5: showbar('clip');
    end;
    FormPeach.SplitterSide.Left:=(splitter2size*qscale) div 100;
+   setdetailspane;
    FormPeach.splitsearch.Left:=splitsearchsize;
    setshowthumbnails(showthumbnails);
    setbrowser_crchash(browserch);
@@ -64187,6 +64735,13 @@ EditUn7zaFilterInteractive.Caption:=abc8.Caption;
 kp_EditUn7zaFilterInteractive_nonrecursive;
 end;
 
+procedure TFormPeach.alt3Execute(Sender: TObject);
+begin
+{$IFDEF MSWINDOWS}if PanelOpen.Visible=false{$ELSE}if PanelOpen.top<>0{$ENDIF} then exit;
+if showdetailspane=1 then showdetailspane:=0 else showdetailspane:=1;
+setdetailspane;
+end;
+
 procedure TFormPeach.altF10Execute(Sender: TObject);
 begin
 winUACelevation;
@@ -64195,6 +64750,16 @@ end;
 procedure TFormPeach.altF1Execute(Sender: TObject);
 begin
 cp_open(sharepath+'peazip_help.pdf',desk_env);
+end;
+
+procedure TFormPeach.ApplicationProperties1Activate(Sender: TObject);
+begin
+if showguihints=1 then Application.ShowHint:=true else Application.ShowHint:=false;
+end;
+
+procedure TFormPeach.ApplicationProperties1Deactivate(Sender: TObject);
+begin
+Application.ShowHint:=false;
 end;
 
 procedure TFormPeach.cbcratioClick(Sender: TObject);
@@ -66039,6 +66604,30 @@ if pshowhistory=0 then pshowhistory:=1 else pshowhistory:=0;
 populatetree;
 end;
 
+procedure TFormPeach.mspecialparseaClick(Sender: TObject);
+begin
+specialflag:=' -t#:a ';
+do_openasarchive_specialflag;
+end;
+
+procedure TFormPeach.mspecialparseClick(Sender: TObject);
+begin
+specialflag:=' -t# ';
+do_openasarchive_specialflag;
+end;
+
+procedure TFormPeach.mspecialparseeClick(Sender: TObject);
+begin
+specialflag:=' -t#:e ';
+do_openasarchive_specialflag;
+end;
+
+procedure TFormPeach.mspecialtopClick(Sender: TObject);
+begin
+specialflag:=' -t* ';
+do_openasarchive_specialflag;
+end;
+
 procedure TFormPeach.pmbatchtestClick(Sender: TObject);
 begin
 filebrowser_funall('batchtest');
@@ -66649,6 +67238,7 @@ if FormPeach.Width <> 0 then
    if PanelProgress.Visible=true then
       PanelProgress.Width:=(FormPeach.Width*pperc) div 100;
 if altbread=1 then setfontsbreadcrumb;
+if showdetailspane=1 then SplitterRSide.left:=FormPeach.Width-((detailspanewidth*qscale) div 100);
 end;
 
 procedure TFormPeach.ImageInfoConsoleClick(Sender: TObject);
@@ -67951,107 +68541,7 @@ if FormPeach.StringGridList.Cells[16,Item.Index+1]='1' then
    except
    end;
 Item.ImageIndex:=drawlisticon(Item.Index+1);
-{
 //loading exe icons and images thumbnails needs to be performed in separate threads for performances
-//in this case treeview is set in non-virtual mode at runtime
-{$IFDEF MSWINDOWS}
-if fun='FILEBROWSER' then
-   begin
-   //load exe icons
-   if FormPeach.StringGridList.Cells[2,Item.Index+1]='.exe' then
-      if strtoint(FormPeach.StringGridList.Cells[3,Item.Index+1])<64000000 then //don't search for icons if exe is large, for performance reasons
-      begin
-      case browsertype of
-         2: eisize:=largeiconsize;
-         1: eisize:=smalliconsize;
-         0: eisize:=smalliconsize;
-      end;
-      if eisize>0 then
-         begin
-         try
-            abitmap:=Tbitmap.Create;
-            bbitmap:=Tbitmap.Create;
-            icon1:=TIcon.Create;
-            s:=FormPeach.StringGridList.Cells[12,Item.Index+1];
-            k:=0;
-            if eisize=16 then k:=SHGetFileInfo(pchar(s), 0, fileinfo, sizeof(fileinfo), SHGFI_ICON or SHGFI_SMALLICON)
-            else k:=SHGetFileInfo(pchar(s), 0, fileinfo, sizeof(fileinfo), SHGFI_ICON or SHGFI_LARGEICON);
-            if k<>0 then
-               begin
-               icon1.Handle:=fileinfo.hIcon;
-               abitmap.Height:=icon1.Height;
-               abitmap.Width:=icon1.Width;
-               abitmap.Canvas.draw(0,0,icon1);
-               p:=0;
-               for y:=0 to icon1.Height-1 do
-                  for x:=0 to icon1.Width-1 do
-                     if (icon1.Canvas.Pixels[x,y]<>$FFFFFF) and (icon1.Canvas.Pixels[x,y]<>$000000) then
-                        begin
-                        p:=p+1;
-                        Break;
-                        end;
-               if p<>0 then
-                  begin
-                  abitmap.TransparentColor:=clBlack;
-                  abitmap.Transparent:=true;
-                  end;
-               DestroyIcon(fileinfo.hIcon);
-               end
-            else
-               begin
-               abitmap:=Tbitmap.Create;
-               abitmap.Assign(FormPeach.ListViewBrowser.Items[1]);
-               end;
-            if eisize=16 then
-               begin
-               setpbitmap(abitmap, (icon1.Width*pzoom) div 100);
-               setsize_bitmap(abitmap, icon_sizeplus, DECO_NONE);
-               il16.Add(abitmap,nil);
-               Item.ImageIndex:=il16.Count-1;
-               end
-            else
-               begin
-               setpbitmap(abitmap,scalediconsize);
-               loadlargeicon(abitmap,bbitmap,spacedscalediconsize);
-               il96.Add(bbitmap,nil);
-               Item.ImageIndex:=il96.Count-1;
-               end;
-         finally
-            abitmap.free;
-            bbitmap.free;
-            icon1.Free;
-         end;
-         end;
-      end;
-   //load thumbnails of images
-   if showthumbnails=1 then
-   if supportedimgtype(FormPeach.StringGridList.Cells[2,Item.Index+1])=true then
-      begin
-      abitmap:=Tbitmap.Create;
-      load_bitmap(abitmap, FormPeach.StringGridList.Cells[12,Item.Index+1], scalediconsize, deco_style, fs);
-      setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
-      case browsertype of
-         2: eisize:=largeiconsize;
-         1: eisize:=smalliconsize;
-         0: eisize:=smalliconsize;
-      end;
-      if eisize=16 then
-         begin
-         il16.Add(abitmap,nil);
-         Item.ImageIndex:=il16.Count-1;
-         end
-      else
-         begin
-         il96.Add(abitmap,nil);
-         Item.ImageIndex:=il96.Count-1;
-         end;
-      FormPeach.StringGridList.Cells[4,Item.Index+1]:=fs;
-      FormPeach.StringGridList.Cells[15,Item.Index+1]:=fs;
-      abitmap.free;
-      end;
-   end;
-{$ENDIF}
-}
 //updatinglistview:=false;
 updatingsel:=false;
 end;
@@ -68232,6 +68722,7 @@ if TabBar.Sections.Items[Section.Index].ID<>0 then
    atabid:=TabBar.Sections.Items[selptab].ID;
    StringGridSessionHistory.Rows[StringGridSessionHistory.RowCount-1]:=StringGridTabs.Rows[Section.ID];
    StringGridSessionHistory.Row:=StringGridSessionHistory.RowCount-1;
+   specialflag:='';
    browsehistory;
    end
 else
@@ -74568,11 +75059,6 @@ begin
 if psidebar=1 then setnav(0) else setnav(2);
 end;
 
-procedure TFormPeach.msidebarClick(Sender: TObject);
-begin
-if psidebar=1 then setnav(0) else setnav(2);
-end;
-
 procedure TFormPeach.msmartsortClick(Sender: TObject);
 begin
 smartsortenabled:=not(smartsortenabled);
@@ -74769,6 +75255,11 @@ end;
 procedure TFormPeach.ComboBoxsecChange(Sender: TObject);
 begin
 on_ComboBoxsecChange;
+end;
+
+procedure TFormPeach.SplitterRSideMoved(Sender: TObject);
+begin
+detailspanewidth:=(FormPeach.Width-SplitterRSide.left)*100 div qscale;
 end;
 
 procedure TFormPeach.StringGridBookmarksDragOver(Sender, Source: TObject; X,
@@ -79956,12 +80447,10 @@ if FormPeach.StringGridList.RowCount<2 then exit;
 {$IFDEF MSWINDOWS}if panelopen.visible=true then{$ELSE}if panelopen.top=0 then{$ENDIF}
    if fun='FILEBROWSER' then
       begin
-      {$IFNDEF MSWINDOWS}
-      {$IFNDEF DARWIN}//with GTK and Qt builds, updating the file browser results in stealing the focus (or notification if app is minimized) in most DE
+      //with GTK and Qt builds, updating the file browser results in stealing the focus (or notification if app is minimized) in most DE
+      //on other widgetsets is however a good practice to pause the filesystem querying when the application is not in foreground
       if Application.Active=false then exit;
       if FormPeach.WindowState=wsMinimized then exit;
-      {$ENDIF}
-      {$ENDIF}
       if listingdir=true then exit; //skip if a directory is being listed
       if EditOpenInInteractive.Caption<>EditOpenIn.Caption then exit;
       if control_listingdir=true then begin TimerBrowser.enabled:=false; exit; end;
@@ -80100,6 +80589,7 @@ end;
 procedure TFormPeach.TimerHintStartTimer(Sender: TObject);
 begin
 if checkboxshowhints.Checked=false then exit;
+if Application.Active=false then exit;
 {$IFDEF MSWINDOWS}if GetForegroundWindow <> Handle then exit;{$ENDIF}
 if shint=prevshint then exit;
 prevshint:=shint;
@@ -80351,15 +80841,15 @@ end;
 
 procedure TMyThreadexe.ReadStatus;
 var
-   i,p,x,y,k,eisize:integer;
+   i,eisize:integer;
    abitmap,bbitmap:Tbitmap;
-   icon:TIcon;
+   aicon:TIcon;
    s:AnsiString;
    {$IFDEF MSWINDOWS}fileinfo: SHFILEINFO;{$ENDIF}
 begin
 {$IFDEF MSWINDOWS}
 for i:=1 to FormPeach.StringGridList.rowcount-1 do
-   if lowercase(FormPeach.StringGridList.Cells[2,i])='.exe' then //SHGetFileInfo not threadsafe
+   if lowercase(FormPeach.StringGridList.Cells[2,i])='.exe' then
    if strtoint(FormPeach.StringGridList.Cells[3,i])<64000000 then //don't search for icons if exe is large, for performance reasons
       begin
       Application.ProcessMessages;
@@ -80373,42 +80863,20 @@ for i:=1 to FormPeach.StringGridList.rowcount-1 do
          try
             abitmap:=Tbitmap.Create;
             bbitmap:=Tbitmap.Create;
-            icon:=TIcon.Create;
+            aicon:=TIcon.Create;
             s:=FormPeach.StringGridList.Cells[12,i];
-            k:=0;
-            if eisize=16 then k:=SHGetFileInfo(pchar(s), 0, fileinfo, sizeof(fileinfo), SHGFI_ICON or SHGFI_SMALLICON)
-            else k:=SHGetFileInfo(pchar(s), 0, fileinfo, sizeof(fileinfo), SHGFI_ICON or SHGFI_LARGEICON);
-            if k<>0 then
-               begin
-               icon.Handle:=fileinfo.hIcon;
-               abitmap.Height:=icon.Height;
-               abitmap.Width:=icon.Width;
-               abitmap.Canvas.draw(0,0,icon);
-               p:=0;
-               for y:=0 to icon.Height-1 do
-                  for x:=0 to icon.Width-1 do
-                     if (icon.Canvas.Pixels[x,y]<>$FFFFFF) and (icon.Canvas.Pixels[x,y]<>$000000) then
-                        begin
-                        p:=p+1;
-                        Break;
-                        end;
-               if p<>0 then
-                  begin
-                  abitmap.TransparentColor:=clBlack;
-                  abitmap.Transparent:=true;
-                  end;
-               DestroyIcon(fileinfo.hIcon);
-               end
-            else
-               begin
-               abitmap:=Tbitmap.Create;
-               abitmap.Assign(FormPeach.ListViewBrowser.Items[1]);
-               end;
+            if eisize=16 then aicon:=GetLargeFileIcon(s,SHIL_SMALL)
+            else aicon:=GetLargeFileIcon(s);
+            abitmap.PixelFormat:=pf32bit;
+            abitmap.SetSize(aicon.Width, aicon.Height);
+            abitmap.Canvas.Brush.Color:=clWindow;//clNone;
+            abitmap.Canvas.FillRect(0,0,abitmap.Width,abitmap.Height);
+            abitmap.Canvas.Draw(0,0,aicon);
             if eisize=16 then
                begin
-               setpbitmap(abitmap, (icon.Width*pzoom) div 100);
-               setsize_bitmap(abitmap, icon_sizeplus, DECO_NONE);
-               il16.Add(abitmap,nil);
+               setpbitmap(abitmap, (aicon.Width*pzoom) div 100);
+               loadlargeicon(abitmap,bbitmap,icon_sizeplus);
+               il16.Add(bbitmap,nil);
                FormPeach.ListViewBrowser.Items[i-1].ImageIndex:=il16.Count-1;
                end
             else
@@ -80421,7 +80889,7 @@ for i:=1 to FormPeach.StringGridList.rowcount-1 do
          finally
             abitmap.free;
             bbitmap.free;
-            icon.Free;
+            aicon.Free;
          end;
       end;
       end;
@@ -80472,7 +80940,7 @@ end;
 procedure TMyThread1.Execute;
 var
   s : ansistring;
-  abitmap:tbitmap;
+  abitmap,bbitmap:tbitmap;
   i,threadsyncid:integer;
 begin
 threadsyncid:=sync;
@@ -80485,18 +80953,21 @@ for i:=1 to imindex do
    begin
    fi:=i;
    abitmap:=Tbitmap.Create;
+   bbitmap:=Tbitmap.Create;
    if sync<>threadsyncid then begin abitmap.free; exit; end;
    Synchronize(@Readstatus);
    load_bitmap(abitmap, fread, scalediconsize, deco_style, s);
-   setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+   //setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+   loadlargeicon(abitmap,bbitmap,spacedscalediconsize);
    fs:=s;
    fbitmap:=Tbitmap.Create;
-   fbitmap.Width:=abitmap.Width;
-   fbitmap.Height:=abitmap.Height;
-   fbitmap.Assign(abitmap);
+   fbitmap.Width:=bbitmap.Width;
+   fbitmap.Height:=bbitmap.Height;
+   fbitmap.Assign(bbitmap);
    if sync<>threadsyncid then begin abitmap.free; fbitmap.free; exit; end;
    Synchronize(@Showstatus);
    abitmap.free;
+   bbitmap.free;
    fbitmap.free;
    imtodo[i]:=0;
    end
@@ -80556,7 +81027,7 @@ end;
 procedure TMyThread2.Execute;
 var
   s : ansistring;
-  abitmap:tbitmap;
+  abitmap,bbitmap:tbitmap;
   i,threadsyncid:integer;
 begin
 threadsyncid:=sync;
@@ -80569,18 +81040,21 @@ for i:=1 to imindex do
    begin
    fi:=i;
    abitmap:=Tbitmap.Create;
+   bbitmap:=Tbitmap.Create;
    if sync<>threadsyncid then begin abitmap.free; exit; end;
    Synchronize(@Readstatus);
    load_bitmap(abitmap, fread, scalediconsize, deco_style, s);
-   setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+   //setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+   loadlargeicon(abitmap,bbitmap,spacedscalediconsize);
    fs:=s;
    fbitmap:=Tbitmap.Create;
-   fbitmap.Width:=abitmap.Width;
-   fbitmap.Height:=abitmap.Height;
-   fbitmap.Assign(abitmap);
+   fbitmap.Width:=bbitmap.Width;
+   fbitmap.Height:=bbitmap.Height;
+   fbitmap.Assign(bbitmap);
    if sync<>threadsyncid then begin abitmap.free; fbitmap.free; exit; end;
    Synchronize(@Showstatus);
    abitmap.free;
+   bbitmap.free;
    fbitmap.free;
    imtodo[i]:=0;
    end
@@ -80640,7 +81114,7 @@ end;
 procedure TMyThread3.Execute;
 var
   s : ansistring;
-  abitmap:tbitmap;
+  abitmap,bbitmap:tbitmap;
   i,threadsyncid:integer;
 begin
 threadsyncid:=sync;
@@ -80653,18 +81127,21 @@ for i:=1 to imindex do
    begin
    fi:=i;
    abitmap:=Tbitmap.Create;
+   bbitmap:=Tbitmap.Create;
    if sync<>threadsyncid then begin abitmap.free; exit; end;
    Synchronize(@Readstatus);
    load_bitmap(abitmap, fread, scalediconsize, deco_style, s);
-   setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+   //setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+   loadlargeicon(abitmap,bbitmap,spacedscalediconsize);
    fs:=s;
    fbitmap:=Tbitmap.Create;
-   fbitmap.Width:=abitmap.Width;
-   fbitmap.Height:=abitmap.Height;
-   fbitmap.Assign(abitmap);
+   fbitmap.Width:=bbitmap.Width;
+   fbitmap.Height:=bbitmap.Height;
+   fbitmap.Assign(bbitmap);
    if sync<>threadsyncid then begin abitmap.free; fbitmap.free; exit; end;
    Synchronize(@Showstatus);
    abitmap.free;
+   bbitmap.free;
    fbitmap.free;
    imtodo[i]:=0;
    end
@@ -80724,7 +81201,7 @@ end;
 procedure TMyThread4.Execute;
 var
   s : ansistring;
-  abitmap:tbitmap;
+  abitmap,bbitmap:tbitmap;
   i,threadsyncid:integer;
 begin
 threadsyncid:=sync;
@@ -80737,18 +81214,21 @@ for i:=1 to imindex do
    begin
    fi:=i;
    abitmap:=Tbitmap.Create;
+   bbitmap:=Tbitmap.Create;
    if sync<>threadsyncid then begin abitmap.free; exit; end;
    Synchronize(@Readstatus);
    load_bitmap(abitmap, fread, scalediconsize, deco_style, s);
-   setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+   //setsize_bitmap(abitmap, spacedscalediconsize, DECO_NONE);
+   loadlargeicon(abitmap,bbitmap,spacedscalediconsize);
    fs:=s;
    fbitmap:=Tbitmap.Create;
-   fbitmap.Width:=abitmap.Width;
-   fbitmap.Height:=abitmap.Height;
-   fbitmap.Assign(abitmap);
+   fbitmap.Width:=bbitmap.Width;
+   fbitmap.Height:=bbitmap.Height;
+   fbitmap.Assign(bbitmap);
    if sync<>threadsyncid then begin abitmap.free; fbitmap.free; exit; end;
    Synchronize(@Showstatus);
    abitmap.free;
+   bbitmap.free;
    fbitmap.free;
    imtodo[i]:=0;
    end

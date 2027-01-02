@@ -45,12 +45,13 @@
         <MinVersion Major="1" Valid="True"/>
       </Item4>
     </RequiredPackages>
-    <Units Count="222">
+    <Units Count="224">
       <Unit0>
         <Filename Value="project_peach.lpr"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="20"/>
-        <CursorPos X="25" Y="3"/>
+        <TopLine Value="12"/>
+        <CursorPos X="17" Y="22"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -62,11 +63,11 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <IsVisibleTab Value="True"/>
-        <TopLine Value="211"/>
-        <CursorPos X="132" Y="200"/>
+        <TopLine Value="196"/>
+        <CursorPos X="19" Y="213"/>
         <UsageCount Value="200"/>
         <Bookmarks Count="1">
-          <Item0 X="9" Y="52647" ID="8"/>
+          <Item0 X="9" Y="53183" ID="8"/>
         </Bookmarks>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -74,7 +75,8 @@
       <Unit2>
         <Filename Value="list_utils.pas"/>
         <EditorIndex Value="17"/>
-        <CursorPos X="47" Y="12"/>
+        <TopLine Value="128"/>
+        <CursorPos X="90" Y="139"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit2>
@@ -124,7 +126,7 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="UnitAdvf"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="68"/>
+        <TopLine Value="65"/>
         <CursorPos Y="51"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
@@ -459,8 +461,8 @@
       <Unit57>
         <Filename Value="img_utils.pas"/>
         <EditorIndex Value="18"/>
-        <TopLine Value="49"/>
-        <CursorPos X="25" Y="53"/>
+        <TopLine Value="103"/>
+        <CursorPos X="29" Y="105"/>
         <UsageCount Value="100"/>
         <Loaded Value="True"/>
       </Unit57>
@@ -468,8 +470,8 @@
         <Filename Value="C:\lazarus\lcl\forms.pp"/>
         <UnitName Value="Forms"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="683"/>
-        <CursorPos X="15" Y="705"/>
+        <TopLine Value="874"/>
+        <CursorPos X="14" Y="886"/>
         <UsageCount Value="10"/>
       </Unit58>
       <Unit59>
@@ -1236,8 +1238,8 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="UnitGwrap"/>
         <EditorIndex Value="5"/>
-        <TopLine Value="855"/>
-        <CursorPos Y="868"/>
+        <TopLine Value="145"/>
+        <CursorPos X="17" Y="22"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -1532,9 +1534,9 @@
       <Unit205>
         <Filename Value="externalprograms.pas"/>
         <EditorIndex Value="16"/>
-        <TopLine Value="144"/>
-        <CursorPos X="66" Y="148"/>
-        <UsageCount Value="75"/>
+        <TopLine Value="127"/>
+        <CursorPos X="13" Y="138"/>
+        <UsageCount Value="80"/>
         <Loaded Value="True"/>
       </Unit205>
       <Unit206>
@@ -1658,128 +1660,139 @@
         <CursorPos X="6" Y="2994"/>
         <UsageCount Value="10"/>
       </Unit221>
+      <Unit222>
+        <Filename Value="C:\lazarus\fpc\3.2.2\source\packages\winunits-base\src\comobj.pp"/>
+        <UnitName Value="ComObj"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="266"/>
+        <CursorPos X="15" Y="286"/>
+        <UsageCount Value="10"/>
+      </Unit222>
+      <Unit223>
+        <Filename Value="C:\lazarus\fpc\3.2.2\source\packages\winunits-base\src\commctrl.pp"/>
+        <UnitName Value="CommCtrl"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="7"/>
+        <UsageCount Value="10"/>
+      </Unit223>
     </Units>
-    <JumpHistory Count="30" HistoryIndex="29">
+    <JumpHistory Count="29" HistoryIndex="28">
       <Position1>
         <Filename Value="peach.pas"/>
-        <Caret Line="79543" Column="48" TopLine="79533"/>
+        <Caret Line="699" Column="12" TopLine="678"/>
       </Position1>
       <Position2>
         <Filename Value="peach.pas"/>
-        <Caret Line="231" Column="6" TopLine="218"/>
+        <Caret Line="2931" Column="14" TopLine="2898"/>
       </Position2>
       <Position3>
         <Filename Value="peach.pas"/>
-        <Caret Line="60146" Column="51" TopLine="60133"/>
+        <Caret Line="2932" Column="14" TopLine="2899"/>
       </Position3>
       <Position4>
         <Filename Value="peach.pas"/>
-        <Caret Line="60147" Column="53" TopLine="60134"/>
+        <Caret Line="40870" Column="40" TopLine="40859"/>
       </Position4>
       <Position5>
         <Filename Value="peach.pas"/>
-        <Caret Line="458" Column="22" TopLine="446"/>
+        <Caret Line="67323" Column="35" TopLine="67289"/>
       </Position5>
       <Position6>
         <Filename Value="peach.pas"/>
-        <Caret Line="6011" Column="27" TopLine="5989"/>
+        <Caret Line="2256" Column="19" TopLine="2236"/>
       </Position6>
       <Position7>
         <Filename Value="peach.pas"/>
-        <Caret Line="58133" Column="20" TopLine="58112"/>
+        <Caret Line="4787" Column="30" TopLine="4754"/>
       </Position7>
       <Position8>
         <Filename Value="peach.pas"/>
-        <Caret Line="212" Column="46" TopLine="208"/>
+        <Caret Line="9268" Column="41" TopLine="9250"/>
       </Position8>
       <Position9>
         <Filename Value="peach.pas"/>
-        <Caret Line="6404" Column="47" TopLine="6392"/>
+        <Caret Line="9273" Column="10" TopLine="9250"/>
       </Position9>
       <Position10>
         <Filename Value="peach.pas"/>
-        <Caret Line="18513" Column="27" TopLine="18491"/>
+        <Caret Line="9274" Column="10" TopLine="9250"/>
       </Position10>
       <Position11>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="562" Column="61" TopLine="552"/>
+        <Filename Value="peach.pas"/>
+        <Caret Line="40869" Column="10" TopLine="40850"/>
       </Position11>
       <Position12>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="772" Column="40" TopLine="750"/>
+        <Filename Value="peach.pas"/>
+        <Caret Line="40913" Column="99" TopLine="40907"/>
       </Position12>
       <Position13>
         <Filename Value="peach.pas"/>
-        <Caret Line="436" Column="38" TopLine="433"/>
+        <Caret Line="40918" Column="16" TopLine="40907"/>
       </Position13>
       <Position14>
         <Filename Value="peach.pas"/>
-        <Caret Line="439" Column="24" TopLine="433"/>
+        <Caret Line="40912" Column="7" TopLine="40904"/>
       </Position14>
       <Position15>
         <Filename Value="peach.pas"/>
-        <Caret Line="448" Column="67" TopLine="433"/>
+        <Caret Line="40869" Column="4" TopLine="40848"/>
       </Position15>
       <Position16>
         <Filename Value="peach.pas"/>
-        <Caret Line="451" Column="19" TopLine="433"/>
+        <Caret Line="9269" Column="43" TopLine="9262"/>
       </Position16>
       <Position17>
         <Filename Value="peach.pas"/>
-        <Caret Line="458" Column="39" TopLine="436"/>
+        <Caret Line="9273" Column="10" TopLine="9262"/>
       </Position17>
       <Position18>
         <Filename Value="peach.pas"/>
-        <Caret Line="6014" Column="74" TopLine="5993"/>
+        <Caret Line="9274" Column="10" TopLine="9262"/>
       </Position18>
       <Position19>
         <Filename Value="peach.pas"/>
-        <Caret Line="6015" Column="31" TopLine="5993"/>
+        <Caret Line="40928" Column="89" TopLine="40902"/>
       </Position19>
       <Position20>
         <Filename Value="peach.pas"/>
-        <Caret Line="6016" Column="24" TopLine="5994"/>
+        <Caret Line="40918" Column="10" TopLine="40902"/>
       </Position20>
       <Position21>
         <Filename Value="peach.pas"/>
-        <Caret Line="60071" Column="24" TopLine="60055"/>
+        <Caret Line="40912" Column="7" TopLine="40902"/>
       </Position21>
       <Position22>
         <Filename Value="peach.pas"/>
-        <Caret Line="60074" Column="13" TopLine="60055"/>
+        <Caret Line="40869" Column="4" TopLine="40848"/>
       </Position22>
       <Position23>
         <Filename Value="peach.pas"/>
-        <Caret Line="60079" Column="10" TopLine="60066"/>
+        <Caret Line="9273" Column="58" TopLine="9254"/>
       </Position23>
       <Position24>
         <Filename Value="peach.pas"/>
-        <Caret Line="60080" Column="40" TopLine="60066"/>
+        <Caret Line="8645" Column="19" TopLine="8633"/>
       </Position24>
       <Position25>
         <Filename Value="peach.pas"/>
-        <Caret Line="60081" Column="13" TopLine="60066"/>
+        <Caret Line="3" Column="87"/>
       </Position25>
       <Position26>
         <Filename Value="peach.pas"/>
-        <Caret Line="213" Column="19" TopLine="202"/>
+        <Caret Line="198" Column="64" TopLine="182"/>
       </Position26>
       <Position27>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="138" Column="86" TopLine="133"/>
+        <Filename Value="externalprograms.pas"/>
+        <Caret Line="55" Column="23" TopLine="48"/>
       </Position27>
       <Position28>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="398" Column="25" TopLine="367"/>
+        <Filename Value="externalprograms.pas"/>
+        <Caret Line="61" Column="29" TopLine="48"/>
       </Position28>
       <Position29>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="2" Column="4"/>
+        <Filename Value="externalprograms.pas"/>
+        <Caret Line="77" Column="37" TopLine="48"/>
       </Position29>
-      <Position30>
-        <Filename Value="list_utils.pas"/>
-        <Caret Line="398" Column="25" TopLine="364"/>
-      </Position30>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>

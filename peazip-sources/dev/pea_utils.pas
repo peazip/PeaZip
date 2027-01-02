@@ -1925,7 +1925,7 @@ var
    Ctr: TCtrRec;
    TS:TTimeStamp;
    {$IFDEF MSWINDOWS}
-   i:integer;
+   i:qword;
    freq,mutime:int64;
    {$ENDIF}
    {$IFDEF LINUX}

@@ -17,6 +17,11 @@ uses
 {$IFDEF MSWINDOWS}
 {$R pea.res}
 {$R manifest.res}
+{$IFDEF WIN64}//High-Entropy ASLR ($0020), ASLR ($0040), DEP/NX ($0100)
+{$SetPEOptFlags $0160}
+{$ELSE} // ASLR ($0040), DEP/NX ($0100)
+{$SetPEOptFlags $0140}
+{$ENDIF}
 {$ENDIF}
 
 {$R *.res}

@@ -1287,7 +1287,8 @@ if psubfun='archive' then
       FormGwrap.LabelAction.Caption:=upcase(ExtractFileExt(poutname))+parcstr //new archive (implicit)
 else
    FormGwrap.LabelAction.Caption:=paction;
-parcstr:='';
+if (psubfun='archive') and (pprogn<>'') then //do no reset archive type details string for archive/convert sequences
+else parcstr:='';
 FormGwrap.l2.Hint:='';
 FormGwrap.l4.Hint:='';
 case modeofuse of

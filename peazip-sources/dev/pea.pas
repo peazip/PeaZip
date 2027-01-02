@@ -264,6 +264,9 @@ unit pea; //Main form of pea executable, providing GUI to file tools, pea/unpea 
                                 NONE mode in wipe routine adapted for background file deletion, previously alias of QUICK mode
  1.35     20261128  G.Tani      PeaUtils now supports check MoTW, save checksum/hash, search SHA256 online
                                 Improved range checking
+ 1.36     20261226  G.Tani      Recompiled with updated metadarkstyle component for imporved dark mode support (Windows)
+                                Fixed range checking errors on some operations
+                                Enabled ASLR and DEP
 
 (C) Copyright 2006 Giorgio Tani giorgio.tani.software@gmail.com
 
@@ -453,7 +456,7 @@ type
   Type fileofbyte = file of byte;
 
 const
-  P_RELEASE          = '1.35'; //declares release version for the entire build
+  P_RELEASE          = '1.36'; //declares release version for the entire build
   //PEAUTILS_RELEASE   = '1.3'; //declares for reference last peautils release
   PEA_FILEFORMAT_VER = 1;
   PEA_FILEFORMAT_REV = 6; //version and revision declared to be implemented must match with the ones in pea_utils, otherwise a warning will be raised (form caption)

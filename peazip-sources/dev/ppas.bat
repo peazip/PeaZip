@@ -1,7 +1,7 @@
 @echo off
 SET THEFILE=C:\local\PeaZip\dev\peazip.exe
 echo Linking %THEFILE%
-C:\lazarus\fpc\3.2.2\bin\x86_64-win64\ld.exe -b pei-x86-64  --gc-sections  -s --subsystem windows --entry=_WinMainCRTStartup    -o C:\local\PeaZip\dev\peazip.exe C:\local\PeaZip\dev\link16684.res
+C:\lazarus\fpc\3.2.2\bin\x86_64-win64\ld.exe -b pei-x86-64  --gc-sections  -s --subsystem windows --entry=_WinMainCRTStartup    -o C:\local\PeaZip\dev\peazip.exe C:\local\PeaZip\dev\link14404.res
 if errorlevel 1 goto linkend
 goto end
 :asmend
