@@ -22,8 +22,25 @@
         <UnitName Value="uMetaDarkStyle"/>
       </Item>
       <Item>
+        <Filename Value="src\umetadarkstylecomponent.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="uMetaDarkStyleComponent"/>
+      </Item>
+      <Item>
         <Filename Value="src\udarkstyleparams.pas"/>
         <UnitName Value="uDarkStyleParams"/>
+      </Item>
+      <Item>
+        <Filename Value="src\ucontrolbordersframe.pas"/>
+        <UnitName Value="uControlBordersFrame"/>
+      </Item>
+      <Item>
+        <Filename Value="src\udarkstyleschemes.pas"/>
+        <UnitName Value="uDarkStyleSchemes"/>
+      </Item>
+      <Item>
+        <Filename Value="src\udarkstyleschemesloader.pas"/>
+        <UnitName Value="uDarkStyleSchemesLoader"/>
       </Item>
       <Item>
         <Filename Value="src\udarkstyleschemesadditional.pas"/>
@@ -44,6 +61,7 @@
     <UsageOptions>
       <UnitPath Value="$(PkgOutDir)"/>
     </UsageOptions>
+    <LazDoc Paths="docs"/>
     <PublishOptions>
       <Version Value="2"/>
       <UseFileFilters Value="True"/>

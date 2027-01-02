@@ -1,0 +1,196 @@
+object DarkStyleDSGNOptionsFrame: TDarkStyleDSGNOptionsFrame
+  Left = 0
+  Height = 420
+  Top = 0
+  Width = 500
+  ClientHeight = 420
+  ClientWidth = 500
+  ParentBackground = False
+  ParentFont = False
+  TabOrder = 0
+  object RestartLabel: TLabel
+    Align = alBottom
+    BorderSpacing.Around = 8
+    Caption = 'Changes take effect after restarting Lazarus.'
+  end
+  object SettingsPages: TPageControl
+    Align = alClient
+    ActivePage = AppearanceTab
+    TabOrder = 0
+    object AppearanceTab: TTabSheet
+      Caption = 'Appearance'
+      object AppAppearanceGroup: TRadioGroup
+        Left = 8
+        Height = 46
+        Top = 8
+        Width = 352
+        AutoFill = False
+        Caption = 'App appearance'
+        ChildSizing.EnlargeVertical = crsHomogenousChildResize
+        ChildSizing.HorizontalSpacing = 16
+        ChildSizing.LeftRightSpacing = 8
+        Columns = 3
+        TabOrder = 0
+        TabStop = True
+      end
+      object ColorSchemeLabel: TLabel
+        Left = 8
+        Top = 68
+        Caption = 'Color scheme'
+        FocusControl = CSComboBox
+      end
+      object CSComboBox: TComboBox
+        Left = 104
+        Height = 23
+        Top = 64
+        Width = 256
+        OnChange = IndicatorStyleChange
+        Style = csDropDownList
+        TabOrder = 1
+      end
+      object ButtonIndicatorGroup: TRadioGroup
+        Left = 8
+        Height = 46
+        Top = 97
+        Width = 352
+        AutoFill = False
+        Caption = 'Checkbox and radio button style'
+        ChildSizing.EnlargeVertical = crsHomogenousChildResize
+        ChildSizing.HorizontalSpacing = 16
+        ChildSizing.LeftRightSpacing = 8
+        Columns = 3
+        OnSelectionChanged = IndicatorStyleChange
+        TabOrder = 2
+        TabStop = True
+      end
+      object CheckMarkGroup: TRadioGroup
+        Left = 8
+        Height = 46
+        Top = 151
+        Width = 352
+        AutoFill = False
+        Caption = 'Windows check mark'
+        ChildSizing.EnlargeVertical = crsHomogenousChildResize
+        ChildSizing.HorizontalSpacing = 16
+        ChildSizing.LeftRightSpacing = 8
+        Columns = 3
+        TabOrder = 3
+        TabStop = True
+      end
+      object AlwaysUseNativeCheckBox: TCheckBox
+        Left = 8
+        Top = 207
+        Caption = 'Always use native'
+        Hint = 'Prefer native controls where the platform supports them.'
+        OnChange = NativeStyleChange
+        ShowHint = True
+        TabOrder = 4
+      end
+      object LightFormDesignerCheckBox: TCheckBox
+        Left = 8
+        Top = 233
+        Caption = 'Use light form designer'
+        Hint = 'Show designed forms and controls in the native Windows light style.'
+        ShowHint = True
+        TabOrder = 5
+      end
+    end
+    object BordersTab: TTabSheet
+      Caption = 'Borders and tabs'
+      object ControlBorderGroup: TRadioGroup
+        Left = 8
+        Height = 82
+        Top = 8
+        Width = 352
+        AutoFill = False
+        Caption = 'Default control border'
+        ChildSizing.EnlargeVertical = crsHomogenousChildResize
+        ChildSizing.HorizontalSpacing = 16
+        ChildSizing.LeftRightSpacing = 8
+        Columns = 2
+        TabOrder = 0
+        TabStop = True
+      end
+      object PopupMenuBorderGroup: TRadioGroup
+        Left = 8
+        Height = 64
+        Top = 98
+        Width = 352
+        AutoFill = False
+        Caption = 'Popup menu border'
+        ChildSizing.EnlargeVertical = crsHomogenousChildResize
+        ChildSizing.HorizontalSpacing = 16
+        ChildSizing.LeftRightSpacing = 8
+        Columns = 2
+        TabOrder = 1
+        TabStop = True
+      end
+      object TabSurfaceGroup: TRadioGroup
+        Left = 8
+        Height = 64
+        Top = 170
+        Width = 352
+        AutoFill = False
+        Caption = 'Tab surface'
+        ChildSizing.EnlargeVertical = crsHomogenousChildResize
+        ChildSizing.HorizontalSpacing = 16
+        ChildSizing.LeftRightSpacing = 8
+        Columns = 2
+        TabOrder = 2
+        TabStop = True
+      end
+    end
+    object PerControlBordersTab: TTabSheet
+      Caption = 'Per-control borders'
+      object BorderScroll: TScrollBox
+        Align = alClient
+        AutoScroll = True
+        BorderStyle = bsNone
+        TabOrder = 0
+        inline BorderSettings: TControlBordersFrame
+          Width = 368
+          TabOrder = 0
+          inherited EditStyle: TComboBox
+            Width = 212
+          end
+          inherited SpinEditStyle: TComboBox
+            Width = 212
+          end
+          inherited MemoStyle: TComboBox
+            Width = 212
+          end
+          inherited ComboBoxStyle: TComboBox
+            Width = 212
+          end
+          inherited ComboListStyle: TComboBox
+            Width = 212
+          end
+          inherited ListBoxStyle: TComboBox
+            Width = 212
+          end
+          inherited ListViewStyle: TComboBox
+            Width = 212
+          end
+          inherited TreeViewStyle: TComboBox
+            Width = 212
+          end
+          inherited ScrollBoxStyle: TComboBox
+            Width = 212
+          end
+          inherited GridStyle: TComboBox
+            Width = 212
+          end
+          inherited GroupBoxStyle: TComboBox
+            Width = 212
+          end
+          inherited TabsStyle: TComboBox
+            Width = 212
+          end
+          inherited OtherStyle: TComboBox
+            Width = 212
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,243 @@
+object ControlBordersFrame: TControlBordersFrame
+  Left = 0
+  Height = 355
+  Top = 0
+  Width = 450
+  ClientHeight = 355
+  ClientWidth = 450
+  TabOrder = 0
+  object EditLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 7
+    Width = 132
+    Caption = 'Edit boxes'
+    FocusControl = EditStyle
+  end
+  object EditStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 3
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 0
+  end
+  object SpinEditLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 34
+    Width = 132
+    Caption = 'Spin edits'
+    FocusControl = SpinEditStyle
+  end
+  object SpinEditStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 30
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 1
+  end
+  object MemoLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 61
+    Width = 132
+    Caption = 'Memos'
+    FocusControl = MemoStyle
+  end
+  object MemoStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 57
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 2
+  end
+  object ComboBoxLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 88
+    Width = 132
+    Caption = 'Combo boxes'
+    FocusControl = ComboBoxStyle
+  end
+  object ComboBoxStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 84
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 3
+  end
+  object ComboListLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 115
+    Width = 132
+    Caption = 'Combo dropdowns'
+    FocusControl = ComboListStyle
+  end
+  object ComboListStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 111
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 4
+  end
+  object ListBoxLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 142
+    Width = 132
+    Caption = 'List boxes'
+    FocusControl = ListBoxStyle
+  end
+  object ListBoxStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 138
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 5
+  end
+  object ListViewLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 169
+    Width = 132
+    Caption = 'List views'
+    FocusControl = ListViewStyle
+  end
+  object ListViewStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 165
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 6
+  end
+  object TreeViewLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 196
+    Width = 132
+    Caption = 'Tree views'
+    FocusControl = TreeViewStyle
+  end
+  object TreeViewStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 192
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 7
+  end
+  object ScrollBoxLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 223
+    Width = 132
+    Caption = 'Scroll boxes'
+    FocusControl = ScrollBoxStyle
+  end
+  object ScrollBoxStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 219
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 8
+  end
+  object GridLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 250
+    Width = 132
+    Caption = 'Grids'
+    FocusControl = GridStyle
+  end
+  object GridStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 246
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 9
+  end
+  object GroupBoxLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 277
+    Width = 132
+    Caption = 'Group boxes'
+    FocusControl = GroupBoxStyle
+  end
+  object GroupBoxStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 273
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 10
+  end
+  object TabsLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 304
+    Width = 132
+    Caption = 'Tabs'
+    FocusControl = TabsStyle
+  end
+  object TabsStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 300
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 11
+  end
+  object OtherLabel: TLabel
+    Left = 8
+    Height = 15
+    Top = 331
+    Width = 132
+    Caption = 'Other controls'
+    FocusControl = OtherStyle
+  end
+  object OtherStyle: TComboBox
+    Left = 148
+    Height = 23
+    Top = 327
+    Width = 294
+    Anchors = [akTop, akLeft, akRight]
+    OnChange = StyleChanged
+    Style = csDropDownList
+    TabOrder = 12
+  end
+end
